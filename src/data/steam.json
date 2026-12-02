@@ -1,0 +1,632 @@
+{
+  "avatar": "https://avatars.fastly.steamstatic.com/74cc2af85f68b8e3d3eb67ea092b08cb32e3a106_full.jpg",
+  "insignias": [
+    {
+      "titulo": "Director of Acquisitions",
+      "detalle": "1,071 XP",
+      "imagen": "https://community.fastly.steamstatic.com/public/images/badges/13_gamecollector/500_80.png?v=4"
+    },
+    {
+      "titulo": "Steam Awards Nomination Committee 2026",
+      "detalle": "100 XP",
+      "imagen": "https://community.fastly.steamstatic.com/public/images/badges/71_steamawardnominations/level_04.png"
+    },
+    {
+      "titulo": "V",
+      "detalle": "500 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/739630/dd25d5184dba1fc4b05e49a5e5b3172432d94f49.png"
+    },
+    {
+      "titulo": "Pandemic",
+      "detalle": "500 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/550/9c05f08e59bd520e6136a980e35f7065ec88f5da.png"
+    },
+    {
+      "titulo": "Defender Of Arstotzka",
+      "detalle": "500 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/239030/ea256eda995298455a2ef4e5fefc7b59dc2d9d3d.png"
+    },
+    {
+      "titulo": "Green Herb",
+      "detalle": "100 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/254700/8758162ab291389b6513d3f59517b370ff19497b.png"
+    },
+    {
+      "titulo": "Grenade",
+      "detalle": "500 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/254700/b94c50b436dbdbdcd49cbc437fa1763cdfc2351b.png"
+    },
+    {
+      "titulo": "Carrier of Life",
+      "detalle": "100 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/225080/df74d007d84379aa81d1bcf38fb2ea4a4b05666f.png"
+    },
+    {
+      "titulo": "Florid Postern",
+      "detalle": "100 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/322330/b64f07251fc8483aa88f668c5f61b790e4fd1e9f.png"
+    },
+    {
+      "titulo": "Ancient Pseudoscience Station",
+      "detalle": "500 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/322330/1521ee2dd67db9d5824b5ac444854462474ce577.png"
+    },
+    {
+      "titulo": "Summer Sale 2026 - Level 3",
+      "detalle": "300 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/4761370/e5432ff48851845781a022ae96927220dc0bfe56.png"
+    },
+    {
+      "titulo": "Years of Service",
+      "detalle": "650 XP",
+      "imagen": "https://community.fastly.steamstatic.com/public/images/badges/02_years/steamyears13_80.png"
+    },
+    {
+      "titulo": "Casual reader",
+      "detalle": "100 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/1738610/a2ac3f86656eb5a14f2e190b2073c3b8bb163338.png"
+    },
+    {
+      "titulo": "The Tutorial Badge",
+      "detalle": "100 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/2879840/f6c8215857622b2257d53d3cd347416b50b0f664.png"
+    },
+    {
+      "titulo": "Summer Collection - 2026 - Level 40",
+      "detalle": "4,000 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/4844660/b4859432b1026c6fd3d41b9d406fe85625980641.png"
+    },
+    {
+      "titulo": "Craftsman",
+      "detalle": "200 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/252490/76f0ce9d1aa87ae25ffb127e82353f427247fb5b.png"
+    },
+    {
+      "titulo": "Diamond",
+      "detalle": "500 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/1672970/5a52d1495afff4058cd7f3764da733ad6e07d958.png"
+    },
+    {
+      "titulo": "Winter Collection - 2025 - Level 40",
+      "detalle": "4,000 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/4228010/4e15fa1bd8f95725778163b13106ffa40649e08b.png"
+    },
+    {
+      "titulo": "Muddy Scarab",
+      "detalle": "100 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/418530/f827d53f13f6a1d6fbce30b2187924ccf3fefce8.png"
+    },
+    {
+      "titulo": "MARCO ROSSI",
+      "detalle": "100 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/366250/696a22e1b5b16b2d60eb2d59df2f3b8c3f536e3e.png"
+    },
+    {
+      "titulo": "Winter Sale 2025 - Level 6",
+      "detalle": "600 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/3558940/1b2ae16bb449d1c6ce1bfbb8762deefd2b79713d.png"
+    },
+    {
+      "titulo": "Steam Replay 2025",
+      "detalle": "50 XP",
+      "imagen": "https://community.fastly.steamstatic.com/public/images/badges/generic/YIR2025_80.png"
+    },
+    {
+      "titulo": "Steam Awards Nomination Committee 2025",
+      "detalle": "100 XP",
+      "imagen": "https://community.fastly.steamstatic.com/public/images/badges/70_steamawardnominations/level_04.webp"
+    },
+    {
+      "titulo": "VGI Pixcellerator 2 AGP",
+      "detalle": "100 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/223850/89e6cccbd8cd5bc7ccd8d126a0ca2d0bdc192920.png"
+    },
+    {
+      "titulo": "Summer Collection - 2025 - Level 1",
+      "detalle": "100 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/3812610/47ae1e24d0854c7931252c6c24c7f4d4931ad51d.png"
+    },
+    {
+      "titulo": "Summer Sale 2025 - Level 1",
+      "detalle": "100 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/3558920/101a35c86b333a5e14753069874fe88d01036a3a.png"
+    },
+    {
+      "titulo": "Winter Collection - 2024 - Level 1",
+      "detalle": "100 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/3412320/e8e230d4b8498a1a9cbf28a6c25ac0a82d3bfa7f.png"
+    },
+    {
+      "titulo": "Steam Replay 2024",
+      "detalle": "50 XP",
+      "imagen": "https://community.fastly.steamstatic.com/public/images/badges/generic/YIR2024_80.png"
+    },
+    {
+      "titulo": "Summer Collection - 2024 - Level 1",
+      "detalle": "100 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/3027110/3539d2c2316de3816df05f4e32a124439d19b469.png"
+    },
+    {
+      "titulo": "Steam Awards Nomination Committee 2024",
+      "detalle": "100 XP",
+      "imagen": "https://community.fastly.steamstatic.com/public/images/badges/67_steamawardnominations/level_04.png"
+    },
+    {
+      "titulo": "Community Contributor - Legacy",
+      "detalle": "10 XP",
+      "imagen": "https://community.fastly.steamstatic.com/public/images/badges/48_communitycontributor/1_80.png?v=2"
+    },
+    {
+      "titulo": "Summer Sale 2024 - Level 2",
+      "detalle": "200 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/2861690/2530658c2c3590f7fc7b755cd20285cef9335833.png"
+    },
+    {
+      "titulo": "Green Knight",
+      "detalle": "100 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/204360/9c777b1778eaf35d485a6435e98c7d5bd9725c7c.png"
+    },
+    {
+      "titulo": "Zombie Driver HD Veteran",
+      "detalle": "100 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/220820/f6c9cbf9ed9684ec6146d78669f02e441b366913.png"
+    },
+    {
+      "titulo": "Forward Scout",
+      "detalle": "100 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/648800/9e213c5faf997aeaabdc310c258eaab8889c371d.png"
+    },
+    {
+      "titulo": "Hexagon",
+      "detalle": "100 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/221640/58d721e7a48e188c2dc48edf27e59c68c2d3a150.png"
+    },
+    {
+      "titulo": "Followed",
+      "detalle": "200 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/1274570/2b058bf78019626c679b26a7c646de81b574783e.png"
+    },
+    {
+      "titulo": "Absolute Zero",
+      "detalle": "100 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/960090/1709780a6826b3d9ca35cddfb7c70f4f6b711c58.png"
+    },
+    {
+      "titulo": "The Prison Ward",
+      "detalle": "100 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/677160/8a7814e6ad610b58901c4abf22e778a18f9c1538.png"
+    },
+    {
+      "titulo": "No cat",
+      "detalle": "100 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/1925320/8f223c490a7c7380f161bb8e4b80e495fa902d12.png"
+    },
+    {
+      "titulo": "Winter Sale 2023 - Level 1",
+      "detalle": "100 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/2640280/a1d466e31c6b4f8e2ed5b583f391ee03b5f7b57b.png"
+    },
+    {
+      "titulo": "Steam Replay 2023",
+      "detalle": "50 XP",
+      "imagen": "https://community.fastly.steamstatic.com/public/images/badges/generic/YIR2023_80.png"
+    },
+    {
+      "titulo": "Steam Awards Nomination Committee 2023",
+      "detalle": "100 XP",
+      "imagen": "https://community.fastly.steamstatic.com/public/images/badges/65_steamawardnominations/level_04.png"
+    },
+    {
+      "titulo": "Vampire Survivors: Silver Experience",
+      "detalle": "200 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/1794680/2e9bfa4cc95dceed36f9e9e5baae40f1929627c9.png"
+    },
+    {
+      "titulo": "Dirty Coin",
+      "detalle": "100 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/1196590/a7052f8e145a81684c33190a758a34bff51c389a.png"
+    },
+    {
+      "titulo": "Summer In The City - Level 2",
+      "detalle": "200 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/2459330/1ad6cd57cfbdd51a82e84c806f966c9b904952f9.png"
+    },
+    {
+      "titulo": "Bronze key",
+      "detalle": "200 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/1435790/31b6bdb69bd366fca0916d5e5290f67b2408803d.png"
+    },
+    {
+      "titulo": "Voodoo Doll",
+      "detalle": "100 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/1515210/4f804a64a4f4cbc9a0d7b0d9abd4246b2e5a7edc.png"
+    },
+    {
+      "titulo": "Maze Explorer",
+      "detalle": "200 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/1302240/cf843ef1b84f2f36a38067816ec16dc970770170.png"
+    },
+    {
+      "titulo": "U Did It Again",
+      "detalle": "200 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/945360/395c5572f535d5b365584ccebf045f674d07d62f.png"
+    },
+    {
+      "titulo": "Steam Awards 2022 - 4",
+      "detalle": "400 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/2243720/567f6818b0257a4a068f93702dddc74e8e9eeffe.png"
+    },
+    {
+      "titulo": "Light's Bane",
+      "detalle": "100 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/105600/4cc825733e25d574c7935e53a68a4e5a5fd688ad.png"
+    },
+    {
+      "titulo": "Steam Replay 2022",
+      "detalle": "50 XP",
+      "imagen": "https://community.fastly.steamstatic.com/public/images/badges/generic/Replay2022_80.png"
+    },
+    {
+      "titulo": "Little Pig!",
+      "detalle": "100 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/238320/47893f41922ce1aeb7d19c40e8fc53ce6ce40de6.png"
+    },
+    {
+      "titulo": "Sniper Private",
+      "detalle": "100 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/3700/5d8160018524fea814cebea74438afbcf200f2ee.png"
+    },
+    {
+      "titulo": "Knight/Dame",
+      "detalle": "100 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/368230/8bd91aaab1efbef508193c589bce6b771b2c1137.png"
+    },
+    {
+      "titulo": "Ostrich",
+      "detalle": "100 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/1028570/3cc86341475ba93849d46f60b973c0b649994914.png"
+    },
+    {
+      "titulo": "Big Brother",
+      "detalle": "200 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/225080/d8eb69ed3f510b9b5029d626e6bbe08669ceeccb.png"
+    },
+    {
+      "titulo": "Steam Awards Nomination Committee 2022",
+      "detalle": "100 XP",
+      "imagen": "https://community.fastly.steamstatic.com/public/images/badges/63_steamawardnominations/level04_184.png"
+    },
+    {
+      "titulo": "Elite Crewman",
+      "detalle": "100 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/730/8203d824739e19c69aa4e33d761ce53a16159d19.png"
+    },
+    {
+      "titulo": "2022 Steam Next Fest October Edition",
+      "detalle": "100 XP",
+      "imagen": "https://community.fastly.steamstatic.com/public/images/badges/62_nextfestautumn2022/80/badge_3.png?t=11294299"
+    },
+    {
+      "titulo": "Newbie",
+      "detalle": "100 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/609420/f15c87cf93a591e802bfc0fc0383d264c32bf04b.png"
+    },
+    {
+      "titulo": "Intermediate Rafter",
+      "detalle": "200 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/648800/31743e3fab1e3a93cd8fc4646061d63e62a5c6aa.png"
+    },
+    {
+      "titulo": "I'm A Potato!",
+      "detalle": "100 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/620/6e7f7d3e3d10ade95dc82b937ea23161500ebdca.png"
+    },
+    {
+      "titulo": "Officer",
+      "detalle": "100 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/431960/ec58b98ce8d12107b192f4a3cabdb96f6cc55dd1.png"
+    },
+    {
+      "titulo": "Steam 3000 - Level 3",
+      "detalle": "300 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/2021850/41d697e767196727427837bb4ae30fcd38602e09.png"
+    },
+    {
+      "titulo": "O",
+      "detalle": "200 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/48000/ec58ffeeeb7111e91ce2499bf2c001fbf4e41b8d.png"
+    },
+    {
+      "titulo": "Apprentice",
+      "detalle": "100 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/391720/560780bf16d4a047347c8b840e91e1a280b6076d.png"
+    },
+    {
+      "titulo": "Champion",
+      "detalle": "100 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/399820/8a706f5727f95f1a0ce87597c43037d3cb793e72.png"
+    },
+    {
+      "titulo": "Clorthax's Paradox Party Badge",
+      "detalle": "250 XP",
+      "imagen": "https://community.fastly.steamstatic.com/public/images/badges/61_summersale_minigame2022/80/badge_clorthax_3.png?t=11294299"
+    },
+    {
+      "titulo": "2022 Steam Next Fest June Edition",
+      "detalle": "20 XP",
+      "imagen": "https://community.fastly.steamstatic.com/public/images/badges/60_nextfestsummer2022/80/badge_1.png?t=11294299"
+    },
+    {
+      "titulo": "2022 Steam Racing Fest Cup",
+      "detalle": "100 XP",
+      "imagen": "https://community.fastly.steamstatic.com/public/images/badges/generic/RacingSale2022_80.png"
+    },
+    {
+      "titulo": "Steam Awards 2021 - 3",
+      "detalle": "300 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/1797760/824e959e2bee1b8e762b0154d9d6eb646793a42d.png"
+    },
+    {
+      "titulo": "A Bad Feeling",
+      "detalle": "100 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/599080/1d099f12a4fab08cb8c332667acd5c692904c4d3.png"
+    },
+    {
+      "titulo": "Infected Policemen",
+      "detalle": "100 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/251570/dda9ab92252ccaf75832da5c836bee23cb2c2a66.png"
+    },
+    {
+      "titulo": "Rookie",
+      "detalle": "100 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/556050/6a295a3214b04d3ae2c8aa0c1c1bf4444627a293.png"
+    },
+    {
+      "titulo": "Ceramic Teacup",
+      "detalle": "100 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/268910/9bbda220bd7c4c8786d84f4034822da98ebe3206.png"
+    },
+    {
+      "titulo": "You have to start somewhere",
+      "detalle": "100 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/613100/3eb42958813cb00060fd0a7f2050857f7a6da945.png"
+    },
+    {
+      "titulo": "Agent",
+      "detalle": "100 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/427820/80662c0ad9df8103a743bfb6ec52fc12602d0642.png"
+    },
+    {
+      "titulo": "Spammer",
+      "detalle": "100 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/4000/598fe834149bbf068de7fa0a71e3b35f5b8e0e8d.png"
+    },
+    {
+      "titulo": "Scratching",
+      "detalle": "100 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/381210/71c1fe9ecaa101d28c2998fce8d35982f96e181d.png"
+    },
+    {
+      "titulo": "Steam Awards Nomination Committee 2021 Classic Edition",
+      "detalle": "0 XP",
+      "imagen": "https://community.fastly.steamstatic.com/public/images/badges/57_steamawardnominationsclassic/2021_nomination_classic_level04.png"
+    },
+    {
+      "titulo": "Steam Awards Nomination Committee 2021",
+      "detalle": "100 XP",
+      "imagen": "https://community.fastly.steamstatic.com/public/images/badges/56_steamawardnominations/level04_80.png"
+    },
+    {
+      "titulo": "Summer Sale 2021 - Lvl 1",
+      "detalle": "100 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/1658760/8f0e64bc09450d894522e19d87e4b916b53e9ac9.png"
+    },
+    {
+      "titulo": "The Gorilla Scientist",
+      "detalle": "100 XP",
+      "imagen": "https://community.fastly.steamstatic.com/public/images/badges/51_summer2021/53.png"
+    },
+    {
+      "titulo": "Steam Awards 2020 - 3",
+      "detalle": "300 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/1465680/0184d6a8a9ff4bbc68099d16da39561e394ce496.png"
+    },
+    {
+      "titulo": "Steam Awards Nomination Committee 2020",
+      "detalle": "100 XP",
+      "imagen": "https://community.fastly.steamstatic.com/public/images/badges/50_steamawardnominations/level04_184.png"
+    },
+    {
+      "titulo": "Summer Road Trip Lvl 1",
+      "detalle": "100 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/1343890/03d07e6fd185d9773b8ff2602cb6c5c051c063e7.png"
+    },
+    {
+      "titulo": "Spring Cleaning Event 2020",
+      "detalle": "500 XP",
+      "imagen": "https://community.fastly.steamstatic.com/public/images/badges/47_springcleaning2020/dewey_badge_3.0_80x80.png?v=2"
+    },
+    {
+      "titulo": "Basic Forager",
+      "detalle": "100 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/751780/2169c2688c3660befb26e8b7723bb129f05bd554.png"
+    },
+    {
+      "titulo": "Winter 2019 Badge",
+      "detalle": "500 XP",
+      "imagen": "https://community.fastly.steamstatic.com/public/images/badges/44_winter2019/level2_80.png"
+    },
+    {
+      "titulo": "Steamville 2019 Badge",
+      "detalle": "200 XP",
+      "imagen": "https://community.fastly.steamstatic.com/public/images/badges/45_steamville2019/key_to_city_80.png"
+    },
+    {
+      "titulo": "Steam Awards 2019 - 1",
+      "detalle": "100 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/1195670/838359e853bef11dec69d4826bce11469af2ff13.png"
+    },
+    {
+      "titulo": "Steam Awards Nomination Committee 2019",
+      "detalle": "100 XP",
+      "imagen": "https://community.fastly.steamstatic.com/public/images/badges/43_steamawardnominations/level04_80.png"
+    },
+    {
+      "titulo": "Steam Grand Prix 2019",
+      "detalle": "14,900 XP",
+      "imagen": "https://community.fastly.steamstatic.com/public/images/badges/37_summer2019/level100_80.png"
+    },
+    {
+      "titulo": "Steam Grand Prix 2019 - Team Cockatiel",
+      "detalle": "100 XP",
+      "imagen": "https://community.fastly.steamstatic.com/public/images/badges/37_summer2019/cockatiel_normal_80.png"
+    },
+    {
+      "titulo": "Steam Grand Prix 2019 - Team Corgi",
+      "detalle": "100 XP",
+      "imagen": "https://community.fastly.steamstatic.com/public/images/badges/37_summer2019/corgi_gold_80.png"
+    },
+    {
+      "titulo": "Spring Cleaning Event 2019",
+      "detalle": "500 XP",
+      "imagen": "https://community.fastly.steamstatic.com/public/images/badges/36_springcleaning2019/gold_80x80.png"
+    },
+    {
+      "titulo": "Cuddly Cub",
+      "detalle": "100 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/221040/57ff517973bf5e75bb2e2d580731a09243570a3e.png"
+    },
+    {
+      "titulo": "Hacker",
+      "detalle": "100 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/365450/126b26d97bffb20b166757eda37b5d7396e92784.png"
+    },
+    {
+      "titulo": "CSEC",
+      "detalle": "500 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/365450/dedcecf260365445edaee1ce3d235e964dbb6a38.png"
+    },
+    {
+      "titulo": "Global Sentinel",
+      "detalle": "500 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/730/400f2cdf69db174f5616038edbb7a3f8e917ae00.png"
+    },
+    {
+      "titulo": "Clay Idol",
+      "detalle": "100 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/239350/670ca3e97e3fe28c7b1a3c3ab92b702a630dc051.png"
+    },
+    {
+      "titulo": "Bronze Eagle",
+      "detalle": "100 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/206420/414025ce11feb15a9bd7d3334de31a899ef6c913.png"
+    },
+    {
+      "titulo": "Aspiring Crook",
+      "detalle": "100 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/218620/d7ba194fac98cc5755fe7f08a8a7e2400acac43e.png"
+    },
+    {
+      "titulo": "The yellow one",
+      "detalle": "100 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/323850/02b5bc59461913f91a8c90b9b0d68e3cc208b40c.png"
+    },
+    {
+      "titulo": "Novice",
+      "detalle": "100 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/319630/b5fce3f9e49cef9ce81bcab69b64dfcf44d0afb3.png"
+    },
+    {
+      "titulo": "Initiate",
+      "detalle": "100 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/322170/033036b4e91b445919aedae5de2ec27183067f4a.png"
+    },
+    {
+      "titulo": "Single",
+      "detalle": "100 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/292600/2a9051f1b9c78f81ec280372781ade59a9107007.png"
+    },
+    {
+      "titulo": "Rock",
+      "detalle": "100 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/312530/d5d8239ccea416265916e4e45bc96fa21faa8e92.png"
+    },
+    {
+      "titulo": "Hooner",
+      "detalle": "100 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/321040/592f0ac909f2feff071b13741fb75c8477127b3e.png"
+    },
+    {
+      "titulo": "Sticky Snorf",
+      "detalle": "100 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/269670/a4814ab5bb21c66093caad2fa3e1f5ee5490ad5c.png"
+    },
+    {
+      "titulo": "Winter 2018 Knick-Knack Collector",
+      "detalle": "261 XP",
+      "imagen": "https://community.fastly.steamstatic.com/public/images/badges/33_cozycottage2018/25_80.png"
+    },
+    {
+      "titulo": "Steam Awards 2018 - 5",
+      "detalle": "500 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/991980/c3e07fd56ee6c86c66908a1bebc6ffc04ba607c5.png"
+    },
+    {
+      "titulo": "Steam Awards Nomination Committee 2018",
+      "detalle": "100 XP",
+      "imagen": "https://community.fastly.steamstatic.com/public/images/badges/30_steamawardnominations/level04_80.png"
+    },
+    {
+      "titulo": "Salien Rank 4",
+      "detalle": "125 XP",
+      "imagen": "https://community.fastly.steamstatic.com/public/images/badges/29_salien/4_80.png?v=1"
+    },
+    {
+      "titulo": "Intergalactic - Lvl 7",
+      "detalle": "700 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/876740/fb57fbd99aefa59967a6aba639e4cbb61fc77546.png"
+    },
+    {
+      "titulo": "Spring Cleaning Event 2018",
+      "detalle": "500 XP",
+      "imagen": "https://community.fastly.steamstatic.com/public/images/badges/28_springcleaning2018/gold_80.png"
+    },
+    {
+      "titulo": "Connector",
+      "detalle": "100 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/257510/6a4b4bf135d1ec9365f63216c42cf872e1db1a78.png"
+    },
+    {
+      "titulo": "Steam Awards 2017 - Lvl 1",
+      "detalle": "100 XP",
+      "imagen": "https://shared.fastly.steamstatic.com/community_assets/images/items/762800/d467ec8eaed4643c47fbed43ed781daef2525963.png"
+    },
+    {
+      "titulo": "Gem Maker",
+      "detalle": "100 XP",
+      "imagen": "https://community.fastly.steamstatic.com/public/images/badges/21_auction/scrapper_80.png?v=2"
+    },
+    {
+      "titulo": "Steam Awards Nomination Committee 2017",
+      "detalle": "100 XP",
+      "imagen": "https://community.fastly.steamstatic.com/public/images/badges/27_steamawardnominations/level04_80.png"
+    },
+    {
+      "titulo": "Community Leader",
+      "detalle": "500 XP",
+      "imagen": "https://community.fastly.steamstatic.com/public/images/badges/01_community/communityleader_80.png"
+    }
+  ],
+  "juegos": [
+    {
+      "titulo": "Where Winds Meet",
+      "detalle": "4.8 h",
+      "imagen": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3564740/8ee4ce23171b8704c0a791682b5716e458f1c3be/capsule_184x69.jpg?t=1794552485"
+    },
+    {
+      "titulo": "Counter-Strike 2",
+      "detalle": "2,045 h",
+      "imagen": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/730/942c04efaa5bc87afb6f2a97dbf17ac614c8a84d/capsule_184x69.jpg?t=1793054556"
+    }
+  ]
+}

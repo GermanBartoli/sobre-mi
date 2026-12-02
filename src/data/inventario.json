@@ -1,0 +1,1826 @@
+[
+  {
+    "titulo": "Alpha DOOMmega",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "Arachnomancer",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "Arcana Invoker",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "ArchFiend",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "ArchMage",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "ArchPaladin",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "Barber",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "Battle Bard",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "Battle Healer",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "Battle Warrior",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "Blaze Binder",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "Blood Sorceress",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "Blood Titan",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "Chaos Avenger",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "Chaos Shaper",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "Chaos Slayer Berserker",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "Chaos Slayer Cleric",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "Chaos Slayer Mystic",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "Chaos Slayer Thief",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "Chrono ShadowHunter",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "Classic Exalted Soul Cleaver",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "Classic Legion DoomKnight",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "Cryomancer",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "Dark Legendary Hero",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "Dark Lord",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "Debris Highlord",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "Doom Metal Necro",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "DoomKnight",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "Dragon of Time",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "Dragonslayer",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "Dragonslayer General",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "DragonSoul Shinobi",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "Enforcer",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "Eternal Inversionist",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "Evolved Leprechaun",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "Evolved Shaman",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "Exalted Harbinger",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "Exalted Soul Cleaver",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "Healer",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "HighSeas Commander",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "Horc Evader",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "Imperial Chunin",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "Infinite Legion Dark Caster",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "Infinity Hero",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "Infinity Titan",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "King's Echo",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "Legendary Hero",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "Legion DoomKnight",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "Legion DoomKnight",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "Legion Revenant",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "Legion SwordMaster Assassin",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "LightCaster",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "LightMage",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "Lord of Order",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "Lycan",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "Mage",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "Martial Artist",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "Master Ranger",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "Necromancer",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "Neo Metal Necro",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "No Class",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "Northlands Monk",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "Nu Metal Necro",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "Obsidian No Class",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "Oracle",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "Prismatic ClawSuit",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "ProtoSartorium",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "PvP Test - Healer",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "Pyromancer",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "Rogue",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "Royal BattleMage",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "Royal Vampire Lord",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "Rustbucket",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "Scarlet Sorceress",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "Sentinel",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "ShadowScythe General",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "Shaman",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "StoneCrusher",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "SwordMaster",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "The Collector",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "Thief of Hours",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "TimeKeeper",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "Troll Spellsmith",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "Ultra OmniKnight",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "Unundead Goat",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "Verus DoomKnight",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "Vindicator Of They",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "Void Highlord",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "Warrior",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "WarriorScythe General",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "Yami no Ronin",
+    "grupo": "Class"
+  },
+  {
+    "titulo": "Awescended",
+    "grupo": "Armor"
+  },
+  {
+    "titulo": "Black Forest Cake Armor",
+    "grupo": "Armor"
+  },
+  {
+    "titulo": "Classic Hollowborn DoomKnight",
+    "grupo": "Armor"
+  },
+  {
+    "titulo": "Classic Hollowborn Paladin Armor",
+    "grupo": "Armor"
+  },
+  {
+    "titulo": "Cybernetic WitchBlade",
+    "grupo": "Armor"
+  },
+  {
+    "titulo": "Darkon's Debris 1",
+    "grupo": "Armor"
+  },
+  {
+    "titulo": "Empowered Drakath Armor",
+    "grupo": "Armor"
+  },
+  {
+    "titulo": "Fire Champion's Armor",
+    "grupo": "Armor"
+  },
+  {
+    "titulo": "Infernal ArchFiend",
+    "grupo": "Armor"
+  },
+  {
+    "titulo": "Kathool Acolyte",
+    "grupo": "Armor"
+  },
+  {
+    "titulo": "Legion Wedding Outfit",
+    "grupo": "Armor"
+  },
+  {
+    "titulo": "Sepulchure's DoomKnight Armor",
+    "grupo": "Armor"
+  },
+  {
+    "titulo": "Vath's Chaotic Shadow",
+    "grupo": "Armor"
+  },
+  {
+    "titulo": "Void Beetle Warlord",
+    "grupo": "Armor"
+  },
+  {
+    "titulo": "13th Captain's Hair",
+    "grupo": "Helm"
+  },
+  {
+    "titulo": "13th Captain's Locks",
+    "grupo": "Helm"
+  },
+  {
+    "titulo": "Awescended Omni Cowl",
+    "grupo": "Helm"
+  },
+  {
+    "titulo": "Blackout Lamp Shade",
+    "grupo": "Helm"
+  },
+  {
+    "titulo": "Casual Minion Hood",
+    "grupo": "Helm"
+  },
+  {
+    "titulo": "Casual Minion Locks",
+    "grupo": "Helm"
+  },
+  {
+    "titulo": "Guardian Rage",
+    "grupo": "Helm"
+  },
+  {
+    "titulo": "Head of the Legion Beast",
+    "grupo": "Helm"
+  },
+  {
+    "titulo": "Sepulchure's Original Helm",
+    "grupo": "Helm"
+  },
+  {
+    "titulo": "Stikini Witch Hair",
+    "grupo": "Helm"
+  },
+  {
+    "titulo": "Ultra CEO is Watching",
+    "grupo": "Helm"
+  },
+  {
+    "titulo": "Winter Assassin Hair",
+    "grupo": "Helm"
+  },
+  {
+    "titulo": "14 Years Played",
+    "grupo": "Cape"
+  },
+  {
+    "titulo": "AFK Back Mounted Hologram",
+    "grupo": "Cape"
+  },
+  {
+    "titulo": "Awescended Omni Wings",
+    "grupo": "Cape"
+  },
+  {
+    "titulo": "Chrono ShadowHunter Reaper",
+    "grupo": "Cape"
+  },
+  {
+    "titulo": "Enchanted Cape of Awe",
+    "grupo": "Cape"
+  },
+  {
+    "titulo": "Kurilian Kitty Drone",
+    "grupo": "Cape"
+  },
+  {
+    "titulo": "Total Solar Eclipse",
+    "grupo": "Cape"
+  },
+  {
+    "titulo": "8th Betrayal Blade of Nulgath Pet",
+    "grupo": "Pet"
+  },
+  {
+    "titulo": "Beetle Warlord Pet",
+    "grupo": "Pet"
+  },
+  {
+    "titulo": "Crag & Bamboozle",
+    "grupo": "Pet"
+  },
+  {
+    "titulo": "Drudgen the Assistant",
+    "grupo": "Pet"
+  },
+  {
+    "titulo": "Frostval Sepulchure & Baby Gravelyn Bank Buddies",
+    "grupo": "Pet"
+  },
+  {
+    "titulo": "Hollowborn Paragon Quest Pet",
+    "grupo": "Pet"
+  },
+  {
+    "titulo": "Pirate King Skull Head",
+    "grupo": "Pet"
+  },
+  {
+    "titulo": "Platinum Coin of Nulgath: 2500",
+    "grupo": "Pet"
+  },
+  {
+    "titulo": "Platinum Coin of Nulgath: 300",
+    "grupo": "Pet"
+  },
+  {
+    "titulo": "Polly Roger",
+    "grupo": "Pet"
+  },
+  {
+    "titulo": "Swindle Bilk's To Go Hut",
+    "grupo": "Pet"
+  },
+  {
+    "titulo": "Tendurrr The Assistant",
+    "grupo": "Pet"
+  },
+  {
+    "titulo": "Black Wrapping Paper Sword",
+    "grupo": "Sword"
+  },
+  {
+    "titulo": "Broadsword of Bane",
+    "grupo": "Sword"
+  },
+  {
+    "titulo": "Cursed Bone Blade",
+    "grupo": "Sword"
+  },
+  {
+    "titulo": "Dark Sword of Dragon Control",
+    "grupo": "Sword"
+  },
+  {
+    "titulo": "Empowered Higure",
+    "grupo": "Sword"
+  },
+  {
+    "titulo": "Exalted Apotheosis",
+    "grupo": "Sword"
+  },
+  {
+    "titulo": "Greatblade of the Entwined Eclipse",
+    "grupo": "Sword"
+  },
+  {
+    "titulo": "Half-Off Necrotic Sword of Doom",
+    "grupo": "Sword"
+  },
+  {
+    "titulo": "Higure",
+    "grupo": "Sword"
+  },
+  {
+    "titulo": "Necrotic Blade of Doom",
+    "grupo": "Sword"
+  },
+  {
+    "titulo": "Necrotic Blade of the Underworld",
+    "grupo": "Sword"
+  },
+  {
+    "titulo": "Necrotic Broadsword of Bane",
+    "grupo": "Sword"
+  },
+  {
+    "titulo": "Necrotic Sword of Doom",
+    "grupo": "Sword"
+  },
+  {
+    "titulo": "Purified Claymore of Destiny",
+    "grupo": "Sword"
+  },
+  {
+    "titulo": "Royal ShadowScythe Blade",
+    "grupo": "Sword"
+  },
+  {
+    "titulo": "Shadow Broadsword of Bane",
+    "grupo": "Sword"
+  },
+  {
+    "titulo": "Shadow DoomReaver",
+    "grupo": "Sword"
+  },
+  {
+    "titulo": "Shadowscythe Venom Head",
+    "grupo": "Sword"
+  },
+  {
+    "titulo": "Silver Rapier of the Alpha Pirate (Infinity)",
+    "grupo": "Sword"
+  },
+  {
+    "titulo": "Tainted Claymore",
+    "grupo": "Sword"
+  },
+  {
+    "titulo": "Unidentified 29",
+    "grupo": "Staff"
+  },
+  {
+    "titulo": "Void Avenger Scythe",
+    "grupo": "Staff"
+  },
+  {
+    "titulo": "Awescended Omni Armblades",
+    "grupo": "Dagger"
+  },
+  {
+    "titulo": "Ciseaux Gothiques Blades",
+    "grupo": "Dagger"
+  },
+  {
+    "titulo": "Cost Cutter Scythes",
+    "grupo": "Dagger"
+  },
+  {
+    "titulo": "Dark Chaos Dragonlord Maces",
+    "grupo": "Dagger"
+  },
+  {
+    "titulo": "Dark Cost Cutter Scythes",
+    "grupo": "Dagger"
+  },
+  {
+    "titulo": "Dark Purgatorio Coins",
+    "grupo": "Dagger"
+  },
+  {
+    "titulo": "Dark Sterling Purgatorio Coins",
+    "grupo": "Dagger"
+  },
+  {
+    "titulo": "Demolition Technician Shivs",
+    "grupo": "Dagger"
+  },
+  {
+    "titulo": "Dual Darkon's Debris 2",
+    "grupo": "Dagger"
+  },
+  {
+    "titulo": "Dual Exalted Apotheosis",
+    "grupo": "Dagger"
+  },
+  {
+    "titulo": "Dual Necrotic Swords of Doom",
+    "grupo": "Dagger"
+  },
+  {
+    "titulo": "Dual Silver Blusters of Alpha Piracy (Infinity)",
+    "grupo": "Dagger"
+  },
+  {
+    "titulo": "Dual Unarmed",
+    "grupo": "Dagger"
+  },
+  {
+    "titulo": "Duel Silver Rapiers of Alpha Piracy (Infinity)",
+    "grupo": "Dagger"
+  },
+  {
+    "titulo": "Necrotic Daggers of Destruction",
+    "grupo": "Dagger"
+  },
+  {
+    "titulo": "Shadow Daggers of Destruction",
+    "grupo": "Dagger"
+  },
+  {
+    "titulo": "The Hostile Takeover",
+    "grupo": "Dagger"
+  },
+  {
+    "titulo": "Blinding Light of Destiny",
+    "grupo": "Axe"
+  },
+  {
+    "titulo": "Dene's Axe",
+    "grupo": "Axe"
+  },
+  {
+    "titulo": "Unidentified 14",
+    "grupo": "Axe"
+  },
+  {
+    "titulo": "Dark Chaotic Dragon Lance",
+    "grupo": "Polearm"
+  },
+  {
+    "titulo": "Dark Cost Cutter Scythe",
+    "grupo": "Polearm"
+  },
+  {
+    "titulo": "Unhallowed Queen's Glaive",
+    "grupo": "Polearm"
+  },
+  {
+    "titulo": "Black Forest Cake Mace",
+    "grupo": "Mace"
+  },
+  {
+    "titulo": "Blinding Mace of Destiny",
+    "grupo": "Mace"
+  },
+  {
+    "titulo": "Ciseaux Gothiques Blade",
+    "grupo": "Mace"
+  },
+  {
+    "titulo": "Dark Purgatorio Coin",
+    "grupo": "Mace"
+  },
+  {
+    "titulo": "Dark Sterling Purgatorio Coin",
+    "grupo": "Mace"
+  },
+  {
+    "titulo": "Demolition Technician Shiv",
+    "grupo": "Mace"
+  },
+  {
+    "titulo": "Unidentified 15",
+    "grupo": "Mace"
+  },
+  {
+    "titulo": "Unidentified 17",
+    "grupo": "Mace"
+  },
+  {
+    "titulo": "Algie's Bow",
+    "grupo": "Bow"
+  },
+  {
+    "titulo": "Bow to the Shadows",
+    "grupo": "Bow"
+  },
+  {
+    "titulo": "Necrotic Bow of the Shadow",
+    "grupo": "Bow"
+  },
+  {
+    "titulo": "ShadowBow of the Shadows",
+    "grupo": "Bow"
+  },
+  {
+    "titulo": "(Necro) Scroll of Dark Arts",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "2024 Timelock Key",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Aluminum",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Arcane Quill",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Archfiend's Favor",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Armor of Awe Pass",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Avatar Tyndarius Insignia",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Barium",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Battle Elixir",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Blinding Aura",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Body Tonic",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Brilliant Aura",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Building Material",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Champion Drakath Insignia",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Chaoroot",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Combat Trophy",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Copper Scale",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Corrupt Spirit Orb",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Dage the Evil Insignia",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Dage's Approval",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Dage's Favor",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Darkon Insignia",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Death's Power",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Diabolical Aura",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Diamond Token of Dage",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Divine Elixir",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Divorare Horn",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Doom Heart",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Doom Lily",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Doomatter",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "DoomCoin",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "DoomSoldier Weapon Kit",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "DoomSquire Weapon Kit",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Dragon Scales",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "DwaToken X",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Dwobo Coin",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Enchanted Dark Blood",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Epic Pet Choice Token",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Evil Token",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Fabric",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Fate Tonic",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Felicitous Philtre",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Flibbitigiblets",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Generosity Coin",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Golden 8th Birthday Candle",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Goredon Defeated",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Gramiel the Graceful's Insignia",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Grimskull's Favor",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Hallow Ink",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Iron",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Isthmian Seashell",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "King Drago Insignia",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Kraken Doubloon",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Legion Seal",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Legion Token",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Malgor Insignia",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Melons",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Mirror Token",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Mystic Parchment",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Mystic Shards",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Necrot",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Nulgath Insignia",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Nulgath's Approval",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Ominous Aura",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Potent Battle Elixir",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Potent Destruction Elixir",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Potent Revitalize Elixir",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Primarch's Hilt",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Pumpkin Spice",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Pumpkin Spice Elixir",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Scroll of Decay",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Scroll of Enrage",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Scroll of Life Steal",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Tainted Core",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Tainted Soul",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Treasure Potion",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Undead Essence",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Unidentified 10",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Unidentified 22",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Unidentified 23",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Unidentified 24",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Unidentified 25",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Unidentified 34",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Unstable Battle Elixir",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Unstable Malevolence Elixir",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Unstable Sage Tonic",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Vigil",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Void Aura",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Weapon Reflection",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Zealous Ink",
+    "grupo": "Item"
+  },
+  {
+    "titulo": "Blinding Light Fragments",
+    "grupo": "Quest Item"
+  },
+  {
+    "titulo": "Bone Dust",
+    "grupo": "Quest Item"
+  },
+  {
+    "titulo": "Bounty Hunter Dubloon",
+    "grupo": "Quest Item"
+  },
+  {
+    "titulo": "Cubes",
+    "grupo": "Quest Item"
+  },
+  {
+    "titulo": "Defeated Makai",
+    "grupo": "Quest Item"
+  },
+  {
+    "titulo": "Elemental Binding",
+    "grupo": "Quest Item"
+  },
+  {
+    "titulo": "Emblem of Nulgath",
+    "grupo": "Quest Item"
+  },
+  {
+    "titulo": "Empowered Essence",
+    "grupo": "Quest Item"
+  },
+  {
+    "titulo": "Fragment of the Queen",
+    "grupo": "Quest Item"
+  },
+  {
+    "titulo": "Ingredients?",
+    "grupo": "Quest Item"
+  },
+  {
+    "titulo": "Malignant Essence",
+    "grupo": "Quest Item"
+  },
+  {
+    "titulo": "Tooth",
+    "grupo": "Quest Item"
+  },
+  {
+    "titulo": "Treasure Chest",
+    "grupo": "Quest Item"
+  },
+  {
+    "titulo": "Vital Exanima",
+    "grupo": "Quest Item"
+  },
+  {
+    "titulo": "Void Essence",
+    "grupo": "Quest Item"
+  },
+  {
+    "titulo": "Weapon Imprint",
+    "grupo": "Quest Item"
+  },
+  {
+    "titulo": "Wisdom Tooth",
+    "grupo": "Quest Item"
+  },
+  {
+    "titulo": "A Melody",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Acquiescence",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Adeptus Relic",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Ancient Remnant",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Beast Soul",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Blood Gem of the Archfiend",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Bones",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Broken RAM Stick",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Burnt Feather",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Dark Crystal Shard",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Dark Energy",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Dark Fragment",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Dark Spirit Orb",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Dark Token",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Darkness Rune",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Darkon's Receipt",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Diamond of Nulgath",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Doom Fragment",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Doomed Victory",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Dragon Eye",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Dwarven Emerald",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Emergency Rations",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Empress' Finger's Ring",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Essence of Nulgath",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Flux Sigil",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Fresh Soul",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Gem of Nulgath",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Giftbox Ribbon",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Gilded Gem",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Gleaming Ore",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Gnarled Wood",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Gold Flake",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Gold Voucher 100k",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Gold Voucher 25k",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Gold Voucher 500k",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Golden Anniversary Gift ",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Goredon's Zard Sauce",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Gorillaphant Defeated",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Gramiel's Emblem",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Hans' Chore Voucher",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Harvest Golem Parfait",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Hollow Essence",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Hollow Soul",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Hollyhock Brew",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Hydra Scale Piece",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Iota of Eternity",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Iron Ore",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "La's Gratitude",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Lae's Hardcore Contract",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Love Token",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Mana Orb",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Maple Leaf",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Moeda Real do Sol",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Mourning Flower",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Mystic Quills",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Nightmare Medal",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Overgourd Seed",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Receipt of Swindle",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Remnant of the Deep",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Seized Destiny",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Shurpu Blaze Token",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Silver Stake",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Soul Sand",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Star Sapphire Fragment",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Stymphalian's Bronze Feather",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Suki's Prestige",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Tainted Gem",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Teeth",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "The Divine Will",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "The Mortal Coil",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Totem of Nulgath",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Trace of Chaos",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "TurKing Claw",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Ultra Turdrakogiblet",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Undying Essence",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Unfinished Musical Score",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Unidentified 13",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Unidentified 36",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "V01d @ur@ ver7.5k",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Va[]tr[][]h Bones",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Void Energy",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Void Scale",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Voucher of Nulgath",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Wretched Rider Meat",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Yew Ember",
+    "grupo": "Resource"
+  },
+  {
+    "titulo": "Mithril PvP Amulet +15000",
+    "grupo": "Necklace"
+  },
+  {
+    "titulo": "Astravia Castle House",
+    "grupo": "House"
+  },
+  {
+    "titulo": "Chaos Pirate Ship",
+    "grupo": "House"
+  },
+  {
+    "titulo": "Dawn Vindicator Fortress",
+    "grupo": "House"
+  },
+  {
+    "titulo": "Enchanted Nulgath Nation House",
+    "grupo": "House"
+  },
+  {
+    "titulo": "Flying Fortress of Infinity",
+    "grupo": "House"
+  },
+  {
+    "titulo": "Gadang House",
+    "grupo": "House"
+  },
+  {
+    "titulo": "Golden Pirate Ship",
+    "grupo": "House"
+  },
+  {
+    "titulo": "Golden Ruins",
+    "grupo": "House"
+  },
+  {
+    "titulo": "Holiday SkyTower House",
+    "grupo": "House"
+  },
+  {
+    "titulo": "Icy Pirate Ship",
+    "grupo": "House"
+  },
+  {
+    "titulo": "Infinity Titan Base",
+    "grupo": "House"
+  },
+  {
+    "titulo": "Killer Kitchen House",
+    "grupo": "House"
+  },
+  {
+    "titulo": "Lightguard Manor House",
+    "grupo": "House"
+  },
+  {
+    "titulo": "Moonlit Beach House",
+    "grupo": "House"
+  },
+  {
+    "titulo": "Pumpkin House",
+    "grupo": "House"
+  },
+  {
+    "titulo": "Summer Beach House",
+    "grupo": "House"
+  },
+  {
+    "titulo": "Winter SkyTower House",
+    "grupo": "House"
+  },
+  {
+    "titulo": "Yulgath's Hut",
+    "grupo": "House"
+  },
+  {
+    "titulo": "Ascension of the Eclipse Sigil",
+    "grupo": "Wall Item"
+  },
+  {
+    "titulo": "Dark Bean Twilly Painting",
+    "grupo": "Wall Item"
+  },
+  {
+    "titulo": "Skull Light I",
+    "grupo": "Wall Item"
+  },
+  {
+    "titulo": "Wall Awe Plaque",
+    "grupo": "Wall Item"
+  },
+  {
+    "titulo": "Alert Primal Dragon Guard",
+    "grupo": "Floor Item"
+  },
+  {
+    "titulo": "Altar Of Caladbolg",
+    "grupo": "Floor Item"
+  },
+  {
+    "titulo": "Altar Of the Hollowborn Caladbolg",
+    "grupo": "Floor Item"
+  },
+  {
+    "titulo": "Arcane of Nulgath Guard",
+    "grupo": "Floor Item"
+  },
+  {
+    "titulo": "Autumn Harvest Faerie",
+    "grupo": "Floor Item"
+  },
+  {
+    "titulo": "BlightStalker Guard (L)",
+    "grupo": "Floor Item"
+  },
+  {
+    "titulo": "BlightStalker Guard (R)",
+    "grupo": "Floor Item"
+  },
+  {
+    "titulo": "Burnt Umber Harvest Faerie",
+    "grupo": "Floor Item"
+  },
+  {
+    "titulo": "Cafe Ceiling Light",
+    "grupo": "Floor Item"
+  },
+  {
+    "titulo": "Cafe Hanging Lights Cluster",
+    "grupo": "Floor Item"
+  },
+  {
+    "titulo": "Cafe Hanging Lights Cluster II",
+    "grupo": "Floor Item"
+  },
+  {
+    "titulo": "Cafe Hanging Lights Row",
+    "grupo": "Floor Item"
+  },
+  {
+    "titulo": "Carnage House Guard",
+    "grupo": "Floor Item"
+  },
+  {
+    "titulo": "Castle Courtyard Pool",
+    "grupo": "Floor Item"
+  },
+  {
+    "titulo": "Chill Twilly Guest",
+    "grupo": "Floor Item"
+  },
+  {
+    "titulo": "Clone of Clematis",
+    "grupo": "Floor Item"
+  },
+  {
+    "titulo": "CyberStrike Blade Display",
+    "grupo": "Floor Item"
+  },
+  {
+    "titulo": "DarkBlood of Nulgath Guard",
+    "grupo": "Floor Item"
+  },
+  {
+    "titulo": "Dragon Bao Server",
+    "grupo": "Floor Item"
+  },
+  {
+    "titulo": "EbilCorp Jack Sprat Guard",
+    "grupo": "Floor Item"
+  },
+  {
+    "titulo": "EbilCorp Porkon Guard",
+    "grupo": "Floor Item"
+  },
+  {
+    "titulo": "EbilCorp Red Dragon Guard",
+    "grupo": "Floor Item"
+  },
+  {
+    "titulo": "Event Horizon Fiend Shard",
+    "grupo": "Floor Item"
+  },
+  {
+    "titulo": "Fiend of Nulgath Guard",
+    "grupo": "Floor Item"
+  },
+  {
+    "titulo": "Golden Harvest Faerie",
+    "grupo": "Floor Item"
+  },
+  {
+    "titulo": "GrimLord of Nulgath Guard",
+    "grupo": "Floor Item"
+  },
+  {
+    "titulo": "Hollowborn Paragon Guard",
+    "grupo": "Floor Item"
+  },
+  {
+    "titulo": "Hollowborn Paragon Pet Guard",
+    "grupo": "Floor Item"
+  },
+  {
+    "titulo": "House Guest Darkon",
+    "grupo": "Floor Item"
+  },
+  {
+    "titulo": "House Guest Do Dawn",
+    "grupo": "Floor Item"
+  },
+  {
+    "titulo": "Human Nulgath Holo",
+    "grupo": "Floor Item"
+  },
+  {
+    "titulo": "Leftover Bone Pile",
+    "grupo": "Floor Item"
+  },
+  {
+    "titulo": "Legion Bonfire",
+    "grupo": "Floor Item"
+  },
+  {
+    "titulo": "Moglin Feast Cauldron",
+    "grupo": "Floor Item"
+  },
+  {
+    "titulo": "Mysterious Stranger Bank Vault",
+    "grupo": "Floor Item"
+  },
+  {
+    "titulo": "Nulgath House Guest",
+    "grupo": "Floor Item"
+  },
+  {
+    "titulo": "Portal to Battleon",
+    "grupo": "Floor Item"
+  },
+  {
+    "titulo": "Prime Fiend Shard",
+    "grupo": "Floor Item"
+  },
+  {
+    "titulo": "Prosperous Terran Dragon Companion",
+    "grupo": "Floor Item"
+  },
+  {
+    "titulo": "Shattered Underworld Crystals",
+    "grupo": "Floor Item"
+  },
+  {
+    "titulo": "Summer Star Festival Empress",
+    "grupo": "Floor Item"
+  },
+  {
+    "titulo": "Swaggy's Wheel Of Love",
+    "grupo": "Floor Item"
+  },
+  {
+    "titulo": "Twig & Forest Friends",
+    "grupo": "Floor Item"
+  },
+  {
+    "titulo": "Twilly's Party Works",
+    "grupo": "Floor Item"
+  },
+  {
+    "titulo": "Underworld Dragon Guard",
+    "grupo": "Floor Item"
+  },
+  {
+    "titulo": "Void of Nulgath Guard",
+    "grupo": "Floor Item"
+  },
+  {
+    "titulo": "Warlord of Nulgath Guard",
+    "grupo": "Floor Item"
+  },
+  {
+    "titulo": "Zorbak's Got Yer GOAT",
+    "grupo": "Floor Item"
+  }
+]

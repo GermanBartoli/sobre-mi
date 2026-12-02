@@ -1,0 +1,392 @@
+[
+  {
+    "key": "languages",
+    "label": "Lenguajes",
+    "items": [
+      {
+        "name": "JavaScript",
+        "percent": 39.49,
+        "seconds": 6926579.169084
+      },
+      {
+        "name": "C#",
+        "percent": 30.44,
+        "seconds": 5339552.62011
+      },
+      {
+        "name": "ASP.NET",
+        "percent": 9.14,
+        "seconds": 1603581.035235
+      },
+      {
+        "name": "Other",
+        "percent": 5.97,
+        "seconds": 1047115.782001
+      },
+      {
+        "name": "Binary",
+        "percent": 5.05,
+        "seconds": 885914.409947
+      },
+      {
+        "name": "HTML",
+        "percent": 4.99,
+        "seconds": 875170.660663
+      },
+      {
+        "name": "Markdown",
+        "percent": 0.95,
+        "seconds": 165912.295825
+      },
+      {
+        "name": "CSHTML",
+        "percent": 0.91,
+        "seconds": 158929.212336
+      },
+      {
+        "name": "JSON",
+        "percent": 0.4,
+        "seconds": 70939.648238
+      },
+      {
+        "name": "Prolog",
+        "percent": 0.39,
+        "seconds": 67615.212174
+      },
+      {
+        "name": "Assembly",
+        "percent": 0.31,
+        "seconds": 54172.334061
+      },
+      {
+        "name": "XML",
+        "percent": 0.3,
+        "seconds": 52157.970476
+      },
+      {
+        "name": "CSS",
+        "percent": 0.27,
+        "seconds": 46682.318623
+      },
+      {
+        "name": "Bash",
+        "percent": 0.26,
+        "seconds": 45921.044168
+      },
+      {
+        "name": "SQL",
+        "percent": 0.21,
+        "seconds": 37507.475129
+      },
+      {
+        "name": "SWIG",
+        "percent": 0.14,
+        "seconds": 24461.766814
+      },
+      {
+        "name": "Git Config",
+        "percent": 0.09,
+        "seconds": 15827.789672
+      },
+      {
+        "name": "Text",
+        "percent": 0.09,
+        "seconds": 15011.417949
+      },
+      {
+        "name": "Ezhil",
+        "percent": 0.08,
+        "seconds": 13474.481187
+      },
+      {
+        "name": "PowerShell",
+        "percent": 0.08,
+        "seconds": 13204.646491
+      },
+      {
+        "name": "Python",
+        "percent": 0.07,
+        "seconds": 12946.390456
+      },
+      {
+        "name": "TypeScript",
+        "percent": 0.07,
+        "seconds": 12729.387816
+      },
+      {
+        "name": "YAML",
+        "percent": 0.06,
+        "seconds": 10143.149468
+      },
+      {
+        "name": "Java",
+        "percent": 0.04,
+        "seconds": 7241.635326
+      },
+      {
+        "name": "TSQL",
+        "percent": 0.04,
+        "seconds": 7180.059731
+      },
+      {
+        "name": "GDScript3",
+        "percent": 0.04,
+        "seconds": 6785.315197
+      },
+      {
+        "name": "Razor",
+        "percent": 0.03,
+        "seconds": 5225.778635
+      },
+      {
+        "name": "SCSS",
+        "percent": 0.02,
+        "seconds": 4232.66961
+      },
+      {
+        "name": "PHP",
+        "percent": 0.02,
+        "seconds": 3274.354887
+      },
+      {
+        "name": "Objective-C",
+        "percent": 0.02,
+        "seconds": 3130.069637
+      },
+      {
+        "name": "Git",
+        "percent": 0.01,
+        "seconds": 1625.311866
+      },
+      {
+        "name": "Microsoft Visual Studio Solution",
+        "percent": 0.01,
+        "seconds": 880.845148
+      },
+      {
+        "name": "ca65 assembler",
+        "percent": 0,
+        "seconds": 735.884266
+      },
+      {
+        "name": "Image (png)",
+        "percent": 0,
+        "seconds": 733.597834
+      },
+      {
+        "name": "CSV",
+        "percent": 0,
+        "seconds": 695.029673
+      },
+      {
+        "name": "Lua",
+        "percent": 0,
+        "seconds": 603.055
+      },
+      {
+        "name": "TOML",
+        "percent": 0,
+        "seconds": 549.756
+      },
+      {
+        "name": "Image (svg)",
+        "percent": 0,
+        "seconds": 440.066277
+      },
+      {
+        "name": "ERB",
+        "percent": 0,
+        "seconds": 286.025973
+      },
+      {
+        "name": "JSON with Comments",
+        "percent": 0,
+        "seconds": 279.631
+      },
+      {
+        "name": "Astro",
+        "percent": 0,
+        "seconds": 235.048
+      },
+      {
+        "name": "Debian Control file",
+        "percent": 0,
+        "seconds": 72.55
+      },
+      {
+        "name": "TSConfig",
+        "percent": 0,
+        "seconds": 51.695
+      },
+      {
+        "name": "nvmrc",
+        "percent": 0,
+        "seconds": 45.850674
+      },
+      {
+        "name": "Image",
+        "percent": 0,
+        "seconds": 30.30256
+      },
+      {
+        "name": "INI",
+        "percent": 0,
+        "seconds": 9.938
+      },
+      {
+        "name": "Nix",
+        "percent": 0,
+        "seconds": 9.680193
+      },
+      {
+        "name": "Objective-J",
+        "percent": 0,
+        "seconds": 7.935
+      },
+      {
+        "name": "Image (jpeg)",
+        "percent": 0,
+        "seconds": 7.864763
+      }
+    ]
+  },
+  {
+    "key": "editors",
+    "label": "Editores",
+    "items": [
+      {
+        "name": "Visual Studio",
+        "percent": 78.41,
+        "seconds": 13752661.831526
+      },
+      {
+        "name": "VS Code",
+        "percent": 16.59,
+        "seconds": 2910140.233472
+      },
+      {
+        "name": "Codex Vscode",
+        "percent": 3.66,
+        "seconds": 641959.461915
+      },
+      {
+        "name": "Browser",
+        "percent": 0.92,
+        "seconds": 160648
+      },
+      {
+        "name": "Ssms",
+        "percent": 0.2,
+        "seconds": 35919.337078
+      },
+      {
+        "name": "Codex CLI",
+        "percent": 0.17,
+        "seconds": 29965.658359
+      },
+      {
+        "name": "Copilot CLI",
+        "percent": 0.03,
+        "seconds": 4532.029393
+      },
+      {
+        "name": "Codex Exec",
+        "percent": 0.02,
+        "seconds": 2968.348
+      },
+      {
+        "name": "Unknown Editor",
+        "percent": 0.01,
+        "seconds": 920.973951
+      },
+      {
+        "name": "Antigravity",
+        "percent": 0,
+        "seconds": 203.912
+      }
+    ]
+  },
+  {
+    "key": "operating_systems",
+    "label": "Sistemas operativos",
+    "items": [
+      {
+        "name": "Windows",
+        "percent": 100,
+        "seconds": 17539919.785694
+      }
+    ]
+  },
+  {
+    "key": "categories",
+    "label": "Categorías",
+    "items": [
+      {
+        "name": "Coding",
+        "percent": 76.97,
+        "seconds": 13500840.302541
+      },
+      {
+        "name": "Debugging",
+        "percent": 14.58,
+        "seconds": 2558026.430512
+      },
+      {
+        "name": "AI Coding",
+        "percent": 6.2,
+        "seconds": 1087080.508339
+      },
+      {
+        "name": "Building",
+        "percent": 1.2,
+        "seconds": 210504.433928
+      },
+      {
+        "name": "Browsing",
+        "percent": 0.92,
+        "seconds": 160648
+      },
+      {
+        "name": "Writing Docs",
+        "percent": 0.12,
+        "seconds": 21075.428543
+      },
+      {
+        "name": "Code Reviewing",
+        "percent": 0.01,
+        "seconds": 1209.118
+      },
+      {
+        "name": "Writing Tests",
+        "percent": 0,
+        "seconds": 535.563831
+      }
+    ]
+  },
+  {
+    "key": "ai_models",
+    "label": "Modelos de IA",
+    "items": [
+      {
+        "name": "Copilot",
+        "percent": 57.24
+      },
+      {
+        "name": "Github-Copilot",
+        "percent": 38.27
+      },
+      {
+        "name": "GPT",
+        "percent": 4.32
+      },
+      {
+        "name": "Codex-Vscode",
+        "percent": 0.17
+      },
+      {
+        "name": "Code",
+        "percent": 0.01
+      }
+    ]
+  }
+]

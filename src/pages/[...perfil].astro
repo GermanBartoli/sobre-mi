@@ -1,0 +1,102 @@
+---
+import { perfiles, grupos, type Perfil } from '../data/perfiles';
+import '../estilo.css';
+export function getStaticPaths() {
+  return [undefined, ...perfiles].map(perfil => ({ params: { perfil: perfil?.id }, props: { perfil } }));
+}
+interface Props { perfil?: Perfil }
+const { perfil } = Astro.props;
+const titulo = perfil ? perfil.nombre + ' · Germán Bartoli' : 'Sobre mí · Germán Bartoli';
+const portfolio = 'https://germanbartoli.pages.dev/';
+const cuaderno = portfolio + 'sobre-mi/';
+const colecciones = perfil?.colecciones ?? [];
+const destacados = ['aqw','youtube','steam'].map(id => perfiles.find(p => p.id === id)!);
+---
+<!doctype html>
+<html lang="es-AR"><head>
+  <meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <meta name="theme-color" content="#111311"/><title>{titulo}</title>
+  <meta name="description" content={perfil?.resumen ?? 'Los perfiles, juegos, videos y proyectos de Germán Bartoli, desde Villa Allende.'}/>
+  <link rel="icon" href="/media/favicon.png"/>
+</head><body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header><div class="barra"><a class="marca" href="/">gb<span>.</span></a><nav aria-label="Principal"><a href="/#perfiles">Mis perfiles</a><a href={cuaderno}>Cuaderno personal ↗</a><a href={portfolio}>Portfolio ↗</a></nav></div></header>
+<main id="contenido">
+{!perfil ? <>
+  <section class="hero">
+    <div><p class="ceja"><b></b> Villa Allende · Córdoba</p><h1>Germán<br/><em>Bartoli.</em></h1>
+    <p class="bajada">Desarrollador, jugador y cordobés. Acá están las cosas que hago cuando cierro el editor. Y algunas que hago con el editor abierto.</p>
+    <a class="boton" href="#perfiles">Explorar mis perfiles ↓</a></div>
+    <figure class="retrato"><img src="/media/german.jpeg" alt="Retrato en blanco y negro de Germán Bartoli"/><figcaption>Germán Bartoli <span>Argentina</span></figcaption></figure>
+  </section>
+  <section><h2>En primer <em>plano.</em></h2>
+    <div class="destacados">{destacados.map(p=><a href={'/'+p.id+'/'}><div class={'visual '+p.id}><img src={p.portada ?? p.imagen} alt="" /></div><small>{p.categoria}</small><h3>{p.nombre} <span>↗</span></h3><p>{p.cifras?.at(-1)} · {p.usuario}</p></a>)}</div>
+  </section>
+  <section id="perfiles"><h2>Mis <em>perfiles.</em></h2><nav class="pestanas" aria-label="Categorías">{grupos.map((g,i)=><a href={'#grupo-'+i}>{g}</a>)}</nav>
+  {grupos.map((g,i)=><section class="grupo" id={'grupo-'+i}><h3>{g}</h3><div class="indice">{perfiles.filter(p=>p.categoria===g).map(p=><a href={'/'+p.id+'/'}><strong>{p.nombre}</strong><small>{p.usuario}</small><span>↗</span></a>)}</div></section>)}</section>
+  <section class="album"><h2>Fuera del <em>editor.</em></h2><details><summary>Fotos con el equipo de Fidelitytools</summary><div class="rejilla">{Array.from({length:8},(_,i)=><a href={'/media/equipo/equipo-'+(i+1)+'.jpg'}><img loading="lazy" src={'/media/equipo/equipo-'+(i+1)+'.jpg'} alt={'Con el equipo de Fidelitytools, foto '+(i+1)}/></a>)}</div></details></section>
+</> : <>
+  <a class="volver" href="/#perfiles">← Mis perfiles</a>
+  <section class="presentacion"><div><p class="ceja">{perfil.categoria} / {perfil.usuario}</p><h1>{perfil.nombre}<em>.</em></h1><p class="bajada">{perfil.resumen}</p>
+  <a class="texto" href={perfil.url} target="_blank" rel="noreferrer">Ver perfil en {perfil.nombre} ↗</a></div>
+  {(perfil.portada || perfil.imagen) && <img class:list={['foto-perfil',{avatar:!perfil.portada}]} src={perfil.portada ?? perfil.imagen} alt={'Perfil de '+perfil.usuario+' en '+perfil.nombre}/>}</section>
+  {perfil.cifras && <ul class="cifras">{perfil.cifras.map(c=><li>{c}</li>)}</ul>}
+    {perfil.id === 'x' && <section><a class="twitter-timeline" data-height="540" data-theme="dark" href="https://twitter.com/germanbartoli49">Publicaciones de @germanbartoli49</a><script is:inline async src="https://platform.twitter.com/widgets.js"></script></section>}
+  {perfil.id === 'discord' && <section><h2>Mi presencia</h2><p id="presencia" role="status">Consultando Discord…</p></section>}
+  {perfil.embed &&  <iframe class="integrado" src={perfil.embed} loading="lazy" title={perfil.nombre+' · '+perfil.usuario} allow="encrypted-media; fullscreen; picture-in-picture"></iframe>}
+  {colecciones.length > 0 && <div class="colecciones">
+  {colecciones.reduce((s,c)=>s+c.elementos.length,0)>20 && <label class="buscar">Buscar en {perfil.nombre}<input type="search" id="busqueda" placeholder="Escribí un nombre…" /></label>}
+  {colecciones.length>2 && <nav class="pestanas" aria-label="Colecciones">{colecciones.map((c,i)=><a href={'#coleccion-'+i}>{c.titulo}</a>)}</nav>}
+  <p hidden id="sin-resultados" role="status">Sin coincidencias.</p>
+  {colecciones.map((grupo,i)=><section class="coleccion" id={'coleccion-'+i}><h2>{grupo.titulo} <small>{grupo.elementos.length}</small></h2>
+  <div class:list={['rejilla',{insignias:perfil.id==='aqw' && i>0 && grupo.titulo!=='Inventario' || perfil.id==='steam' && i===1}]}>{grupo.elementos.map(item=>
+    <article data-ficha data-nombre={item.titulo}><div>
+    {item.imagen && <img loading="lazy" src={item.imagen} alt="" />}
+    {item.reproductor ? <button class="mirar" data-reproductor={item.reproductor}>{item.titulo} <span>▶</span></button> :
+    item.detalle && (perfil.id==='chess' && grupo.titulo==='Partidas' || grupo.titulo==='Insignias' || perfil.id==='aqw' && item.imagen) ? <details><summary>{item.titulo}</summary><p>{item.detalle}</p></details> : <><h3>{item.titulo}</h3>{item.detalle && <p>{item.detalle}</p>}</>}
+    {item.url && <a class="texto" href={item.url} target="_blank" rel="noreferrer">Abrir original ↗</a>}</div></article>)}</div></section>)}</div>}
+  <div class="pie-perfil"><small>Perfil consultado el 2 de diciembre de 2026</small><a href="/#perfiles">Explorar otro perfil →</a></div>
+</>}
+</main><footer><a class="marca" href="/">gb<span>.</span></a><a href={cuaderno}>Abrir mi cuaderno personal ↗</a></footer>
+<dialog><form method="dialog"><button>Cerrar ✕</button></form><div id="video"></div></dialog>
+<script>
+  const presencia = document.querySelector('#presencia');
+  if (presencia) {
+    fetch('https://api.lanyard.rest/v1/users/356865762104705024', {signal: AbortSignal.timeout(8000)})
+      .then(respuesta => respuesta.json())
+      .then(({data}) => {
+        const estados: Record<string,string> = {online:'En línea',idle:'Ausente',dnd:'No molestar',offline:'Desconectado'};
+        presencia.textContent = [estados[data.discord_status], ...data.activities.filter((a: {type:number})=>a.type !== 4).map((a: {name:string})=>a.name)].filter(Boolean).join(' · ');
+      })
+      .catch(() => { presencia.textContent = 'La presencia de Discord no está disponible en este momento.'; });
+  }
+  const buscar = document.querySelector<HTMLInputElement>('#busqueda');
+  buscar?.addEventListener('input', () => {
+    const filtro = buscar.value.trim().toLocaleLowerCase('es');
+    let total = 0;
+    document.querySelectorAll<HTMLElement>('.coleccion').forEach(grupo => {
+      let visibles = 0;
+      grupo.querySelectorAll<HTMLElement>('[data-ficha]').forEach(ficha => {
+        ficha.hidden = !ficha.dataset.nombre?.toLocaleLowerCase('es').includes(filtro);
+        if (!ficha.hidden) visibles++;
+      });
+      grupo.hidden = visibles === 0;
+      total += visibles;
+    });
+    document.querySelector<HTMLElement>('#sin-resultados')!.hidden = total > 0;
+  });
+  const dialogo = document.querySelector('dialog')!;
+  const video = document.querySelector('#video')!;
+  document.querySelectorAll<HTMLButtonElement>('[data-reproductor]').forEach(boton => {
+    boton.addEventListener('click', () => {
+      const marco = document.createElement('iframe');
+      marco.src = boton.dataset.reproductor!;
+      marco.title = boton.textContent?.trim() || 'Reproductor';
+      marco.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+      marco.allowFullscreen = true;
+      video.replaceChildren(marco);
+      dialogo.showModal();
+    });
+  });
+  dialogo.addEventListener('close', () => video.replaceChildren());
+</script></body></html>
