@@ -1,6 +1,7 @@
 ---
 import { perfiles, grupos, type Perfil } from '../data/perfiles';
 import '../estilo.css';
+import FavoritosTwitter from '../components/FavoritosTwitter.astro';
 export function getStaticPaths() {
   return [undefined, ...perfiles].map(perfil => ({ params: { perfil: perfil?.id }, props: { perfil } }));
 }
@@ -34,6 +35,7 @@ const destacados = ['aqw','youtube','steam'].map(id => perfiles.find(p => p.id =
   </section>
   <section id="perfiles"><h2>Mis <em>perfiles.</em></h2><nav class="pestanas" aria-label="Categorías">{grupos.map((g,i)=><a href={'#grupo-'+i}>{g}</a>)}</nav>
   {grupos.map((g,i)=><section class="grupo" id={'grupo-'+i}><h3>{g}</h3><div class="indice">{perfiles.filter(p=>p.categoria===g).map(p=><a href={'/'+p.id+'/'}><strong>{p.nombre}</strong><small>{p.usuario}</small><span>↗</span></a>)}</div></section>)}</section>
+  <section><h2>Mis <em>favoritos.</em></h2><a class="texto" href="/x/#favoritos">Ver mis favoritos de Twitter →</a></section>
   <section class="album"><h2>Fuera del <em>editor.</em></h2><details><summary>Fotos con el equipo de Fidelitytools</summary><div class="rejilla">{Array.from({length:8},(_,i)=><a href={'/media/equipo/equipo-'+(i+1)+'.jpg'}><img loading="lazy" src={'/media/equipo/equipo-'+(i+1)+'.jpg'} alt={'Con el equipo de Fidelitytools, foto '+(i+1)}/></a>)}</div></details></section>
 </> : <>
   <a class="volver" href="/#perfiles">← Mis perfiles</a>
@@ -41,7 +43,8 @@ const destacados = ['aqw','youtube','steam'].map(id => perfiles.find(p => p.id =
   <a class="texto" href={perfil.url} target="_blank" rel="noreferrer">Ver perfil en {perfil.nombre} ↗</a></div>
   {(perfil.portada || perfil.imagen) && <img class:list={['foto-perfil',{avatar:!perfil.portada}]} src={perfil.portada ?? perfil.imagen} alt={'Perfil de '+perfil.usuario+' en '+perfil.nombre}/>}</section>
   {perfil.cifras && <ul class="cifras">{perfil.cifras.map(c=><li>{c}</li>)}</ul>}
-    {perfil.id === 'x' && <section><a class="twitter-timeline" data-height="540" data-theme="dark" href="https://twitter.com/germanbartoli49">Publicaciones de @germanbartoli49</a><script is:inline async src="https://platform.twitter.com/widgets.js"></script></section>}
+  {perfil.id === 'x' && <FavoritosTwitter />}
+  {perfil.id === 'x' && <section><a class="twitter-timeline" data-height="540" data-theme="dark" href="https://twitter.com/germanbartoli49">Publicaciones de @germanbartoli49</a><script is:inline async src="https://platform.twitter.com/widgets.js"></script></section>}
   {perfil.id === 'discord' && <section><h2>Mi presencia</h2><p id="presencia" role="status">Consultando Discord…</p></section>}
   {perfil.embed &&  <iframe class="integrado" src={perfil.embed} loading="lazy" title={perfil.nombre+' · '+perfil.usuario} allow="encrypted-media; fullscreen; picture-in-picture"></iframe>}
   {colecciones.length > 0 && <div class="colecciones">

@@ -1,0 +1,78 @@
+<section id="favoritos">
+  <h2>Favoritos de <em>Twitter.</em></h2>
+  <p id="estado-favoritos" role="status">Cargando favoritos…</p>
+  <div id="tarjetas"></div>
+  <details>
+    <summary>Agregar publicación</summary>
+    <form id="agregar-favorito">
+      <label class="buscar">Título<input name="titulo" required maxlength="160" placeholder="Cómo querés recordarla" /></label>
+      <label class="buscar">Enlace de Twitter o X<input name="enlace" type="url" required placeholder="https://x.com/usuario/status/…" /></label>
+      <label class="buscar">Clave de edición<input name="clave" type="password" required autocomplete="current-password" /></label>
+      <button class="boton" type="submit">Guardar favorito</button>
+      <p role="status" id="resultado"></p>
+    </form>
+  </details>
+</section>
+
+<style>
+  #tarjetas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 22rem)); gap: 1.5rem; }
+  #tarjetas :global(img) { width: 100%; height: auto; border-radius: .6rem; }
+  #tarjetas :global(h3) { margin: .65rem 0 .25rem; }
+  details { margin-top: 2rem; }
+  form { display: grid; gap: 1rem; margin-top: 1rem; max-width: 34rem; }
+  button { justify-self: start; }
+</style>
+
+<script>
+  type Favorito = { titulo: string; enlace: string; imagen: string | null };
+  const tarjetas = document.querySelector<HTMLElement>('#tarjetas');
+  const estado = document.querySelector<HTMLElement>('#estado-favoritos');
+  async function cargar() {
+    if (!tarjetas || !estado) return;
+    try {
+      const respuesta = await fetch('/api/twitter');
+      if (!respuesta.ok) throw new Error();
+      const favoritos: Favorito[] = await respuesta.json();
+      tarjetas.replaceChildren(...favoritos.map(favorito => {
+        const tarjeta = document.createElement('article');
+        const enlace = document.createElement('a');
+        enlace.href = favorito.enlace;
+        if (favorito.imagen) {
+          const foto = document.createElement('img');
+          foto.src = favorito.imagen;
+          foto.alt = favorito.titulo;
+          foto.loading = 'lazy';
+          enlace.append(foto);
+        }
+        const titulo = document.createElement('h3');
+        titulo.textContent = favorito.titulo;
+        const autor = document.createElement('small');
+        autor.textContent = '@' + new URL(favorito.enlace).pathname.split('/')[1] + ' · Ver en X ↗';
+        enlace.append(titulo, autor);
+        tarjeta.append(enlace);
+        return tarjeta;
+      }));
+      estado.textContent = favoritos.length ? '' : 'Todavía no hay publicaciones guardadas.';
+    } catch { estado.textContent = 'No se pudieron cargar los favoritos.'; }
+  }
+  if (tarjetas) void cargar();
+  const formulario = document.querySelector<HTMLFormElement>('#agregar-favorito');
+  formulario?.addEventListener('submit', async evento => {
+    evento.preventDefault();
+    const datos = new FormData(formulario);
+    const resultado = formulario.querySelector<HTMLElement>('#resultado')!;
+    const boton = formulario.querySelector('button')!;
+    boton.disabled = true;
+    resultado.textContent = 'Guardando…';
+    try {
+      const respuesta = await fetch('/api/twitter', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + datos.get('clave') },
+        body: JSON.stringify({ titulo: datos.get('titulo'), enlace: datos.get('enlace') })
+      });
+      resultado.textContent = respuesta.status >= 500 ? 'No se pudo guardar. Volvé a intentar.' : await respuesta.text();
+      if (respuesta.ok) { formulario.reset(); await cargar(); }
+    } catch { resultado.textContent = 'No se pudo conectar. Volvé a intentar.'; }
+    finally { boton.disabled = false; }
+  });
+</script>
