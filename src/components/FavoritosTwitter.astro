@@ -15,12 +15,46 @@
 </section>
 
 <style>
-  #tarjetas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 22rem)); gap: 1.5rem; }
-  #tarjetas :global(img) { width: 100%; height: auto; border-radius: .6rem; }
-  #tarjetas :global(h3) { margin: .65rem 0 .25rem; }
-  details { margin-top: 2rem; }
+  #favoritos { max-width: 52rem; margin-inline: auto; }
+  h2 { font-size: clamp(1.85rem, 3.4vw, 2.8rem); margin-bottom: 1.25rem; }
+  #estado-favoritos:not(:empty) { margin-bottom: 1rem; }
+  #tarjetas { display: grid; gap: 1.25rem; }
+  #tarjetas :global(article) {
+    border: 1px solid var(--linea);
+    border-radius: 1rem;
+    background: var(--panel);
+  }
+  #tarjetas :global(a) {
+    display: grid;
+    align-items: center;
+    overflow: hidden;
+    border-radius: inherit;
+  }
+  #tarjetas :global(a:has(img)) { grid-template-columns: minmax(0, 40%) 1fr; }
+  #tarjetas :global(img) {
+    display: block;
+    width: 100%;
+    height: clamp(16rem, 30vw, 24rem);
+    object-fit: contain;
+    background: #0c0e0c;
+  }
+  #tarjetas :global(.detalle) { min-width: 0; padding: clamp(1.25rem, 3vw, 2.5rem); }
+  #tarjetas :global(h3) {
+    font-size: clamp(1.5rem, 3vw, 2.65rem);
+    line-height: 1.12;
+    letter-spacing: -.04em;
+    overflow-wrap: anywhere;
+    margin: .5rem 0 1.25rem;
+  }
+  #tarjetas :global(.ver) { color: var(--lima); font-weight: 650; }
+  details { margin-top: 1.5rem; }
   form { display: grid; gap: 1rem; margin-top: 1rem; max-width: 34rem; }
   button { justify-self: start; }
+  @media (max-width: 36rem) {
+    #tarjetas :global(a:has(img)) { grid-template-columns: 1fr; }
+    #tarjetas :global(img) { height: min(80vw, 23rem); }
+    #tarjetas :global(h3) { margin-bottom: .75rem; }
+  }
 </style>
 
 <script>
@@ -47,8 +81,14 @@
         const titulo = document.createElement('h3');
         titulo.textContent = favorito.titulo;
         const autor = document.createElement('small');
-        autor.textContent = '@' + new URL(favorito.enlace).pathname.split('/')[1] + ' · Ver en X ↗';
-        enlace.append(titulo, autor);
+        autor.textContent = '@' + new URL(favorito.enlace).pathname.split('/')[1];
+        const detalle = document.createElement('div');
+        detalle.className = 'detalle';
+        const ver = document.createElement('span');
+        ver.className = 'ver';
+        ver.textContent = 'Ver en X ↗';
+        detalle.append(autor, titulo, ver);
+        enlace.append(detalle);
         tarjeta.append(enlace);
         return tarjeta;
       }));
