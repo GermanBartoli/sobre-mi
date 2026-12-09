@@ -24,4 +24,4 @@ Elegí una tarjeta en **Mis perfiles** para abrir su página y recorrer las cole
 
 ## Cuaderno personal
 
-El [cuaderno personal](https://germanbartoli.pages.dev/sobre-mi/) reúne otra parte del recorrido. También podés visitar el [portfolio de proyectos](https://germanbartoli.pages.dev/).
+El [cuaderno personal](https://germanbartoli-sobre-mi.pages.dev/retro/) reúne otra parte del recorrido. También podés visitar el [portfolio de proyectos](https://germanbartoli.pages.dev/).

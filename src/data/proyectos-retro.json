@@ -1,0 +1,226 @@
+[
+  {
+    "slug": "GermanPulsoWindows",
+    "categoria": "Software",
+    "anio": 2026,
+    "titulo": "Germán Pulso para Windows",
+    "descripcion": "Widgets para Windows 11 que muestran la cuota disponible de Codex y cuándo se renueva, con la sesión de cada usuario. También muestran temperaturas de CPU, GPU y RAM."
+  },
+  {
+    "slug": "german-opgg-refresh",
+    "categoria": "Extensiones",
+    "anio": 2026,
+    "titulo": "German OPGG Refresh",
+    "descripcion": "Pulsa Actualizar al visitar un perfil de League of Legends en OP.GG. Reconoce los cambios de jugador en la misma pestaña y respeta el tiempo de espera del sitio."
+  },
+  {
+    "slug": "franco-a-platino",
+    "categoria": "Web",
+    "anio": 2026,
+    "titulo": "Franco a Platino",
+    "descripcion": "La crónica de la partida en la que Franco llegó a Platino IV con Leona en League of Legends. Reúne el marcador final, la pantalla de victoria y las capturas del ascenso."
+  },
+  {
+    "slug": "marco-rifa",
+    "categoria": "Web",
+    "anio": 2026,
+    "titulo": "Rifa a beneficio de Marco",
+    "descripcion": "Una rifa para ayudar a Marco Bartoli a competir. El sitio presenta los premios y los comercios que los aportaron, y permite elegir un número para participar."
+  },
+  {
+    "slug": "CodexPulse",
+    "categoria": "Software",
+    "anio": 2026,
+    "titulo": "Codex Pulse",
+    "descripcion": "Aplicación Android para ver cuánto queda de la cuota de Codex y cuándo se renueva. Incluye cinco widgets, vistas previas, estilos individuales e historial local, con la sesión cifrada en el teléfono."
+  },
+  {
+    "slug": "WinGer",
+    "categoria": "Software",
+    "anio": 2026,
+    "titulo": "WinGer",
+    "descripcion": "Aplicación de escritorio para buscar y actualizar programas con WinGet, consultar Microsoft Store y revisar los instaladores con VirusTotal. Conserva resultados, historial y preferencias en una interfaz nativa de Windows."
+  },
+  {
+    "slug": "german-gastos",
+    "categoria": "Web",
+    "anio": 2026,
+    "titulo": "Germán Gastos",
+    "descripcion": "Un espacio privado para organizar gastos fijos, registrar pagos y revisar los pendientes de cada mes. Separa ARS y USD, conserva el historial y permite exportar respaldos."
+  },
+  {
+    "slug": "trello-focus",
+    "categoria": "Extensiones",
+    "anio": 2026,
+    "titulo": "Trello Focus",
+    "descripcion": "Aplicación web y extensión de Chrome para trabajar con foco en Trello: sesiones, registro de tiempo, estadísticas e historial editable. Funciona desde la web sin instalar nada; la extensión agrega un panel dentro de las tarjetas."
+  },
+  {
+    "slug": "brujula-bursatil",
+    "categoria": "Web",
+    "anio": 2026,
+    "titulo": "Brújula Bursátil",
+    "descripcion": "Una plataforma para seguir acciones y CEDEARs, organizar una cartera multimoneda y explorar gráficos, noticias y análisis con inteligencia artificial. Los datos de la cartera se guardan en el navegador."
+  },
+  {
+    "slug": "rift-sanctum",
+    "categoria": "Web",
+    "anio": 2026,
+    "titulo": "Rift Sanctum",
+    "descripcion": "Un santuario personal de League of Legends: perfil de invocador, logros y una colección de fondos, íconos y marcos para personalizar su apariencia en el navegador."
+  },
+  {
+    "slug": "forja-del-invocador",
+    "categoria": "Web",
+    "anio": 2026,
+    "titulo": "Forja del Invocador",
+    "descripcion": "Una armería para aprender los objetos de League of Legends: catálogo en cuatro idiomas, filtros, recetas y minijuegos con progreso local."
+  },
+  {
+    "slug": "obs-recording-beep",
+    "categoria": "Software",
+    "anio": 2026,
+    "titulo": "OBS Recording Beep",
+    "descripcion": "Un aviso sonoro para saber cuándo empieza, se pausa y termina una grabación en OBS Studio. Pequeña herramienta, una necesidad concreta."
+  },
+  {
+    "slug": "MarcoBartoliFit",
+    "categoria": "Web",
+    "anio": 2026,
+    "titulo": "Marco Bartoli Fit",
+    "descripcion": "Un espacio digital para el coaching online: entrenamiento basado en ciencia, videos y una conexión directa con la comunidad."
+  },
+  {
+    "slug": "crecer-coach-laboral",
+    "categoria": "Web",
+    "anio": 2026,
+    "titulo": "CRecer · Celeste Rivero",
+    "descripcion": "Un espacio de coaching laboral para conocer a Celeste, explorar sus servicios y descubrir sus publicaciones de Instagram y LinkedIn."
+  },
+  {
+    "slug": "CupidoDigitttal",
+    "categoria": "Web",
+    "anio": 2026,
+    "titulo": "Cupido Digitttal",
+    "descripcion": "El sitio de un estudio creativo de Córdoba. Identidad, contenido y estrategia en una experiencia visual con personalidad."
+  },
+  {
+    "slug": "Discord-Rich-Presence",
+    "categoria": "Extensiones",
+    "anio": 2026,
+    "titulo": "Discord Rich Presence",
+    "descripcion": "YouTube Music en tu perfil de Discord. Extensión de Chrome con controles de privacidad y un conector local para Windows."
+  },
+  {
+    "slug": "aqw-wiki-item-preview",
+    "categoria": "Extensiones",
+    "anio": 2026,
+    "titulo": "AQW Wiki Item Preview",
+    "descripcion": "Descubrir objetos sin abrir decenas de pestañas. Vistas previas y miniaturas directamente en las tablas de AQW Wiki."
+  },
+  {
+    "slug": "premid-youtube-music-sync",
+    "categoria": "Extensiones",
+    "anio": 2026,
+    "titulo": "YouTube Music Sync",
+    "descripcion": "Una actividad comunitaria de PreMiD que mantiene canción, pausa y tiempos de YouTube Music sincronizados con Discord."
+  },
+  {
+    "slug": "gallerypro",
+    "categoria": "Extensiones",
+    "anio": 2026,
+    "titulo": "GalleryPRO",
+    "descripcion": "Más claridad para tu biblioteca de Google Fotos. Encontrá fotos sin álbum y recorré una galería con filtros, sin modificar tus archivos."
+  },
+  {
+    "slug": "german-siglo21",
+    "categoria": "Software",
+    "anio": 2026,
+    "titulo": "Germán Siglo21",
+    "descripcion": "Prepará Windows para rendir virtualmente: probá la cámara y simulá qué aplicaciones cerrar antes del examen."
+  },
+  {
+    "slug": "discord-vscode",
+    "categoria": "Extensiones",
+    "anio": 2026,
+    "titulo": "Discord Presence de Germán",
+    "descripcion": "Mi variante de la extensión de iCrawl para compartir en Discord la actividad de Visual Studio Code y elegir qué información mostrar."
+  },
+  {
+    "slug": "tini-fanpage",
+    "categoria": "Web",
+    "anio": 2026,
+    "titulo": "TINI · Fanpage",
+    "descripcion": "Una fanpage independiente para recorrer los videoclips, la música y el tablero de fotos de TINI."
+  },
+  {
+    "slug": "sobre-mi",
+    "categoria": "Web",
+    "anio": 2026,
+    "titulo": "Sobre mí · Perfiles y juegos",
+    "descripcion": "Un recorrido por mis perfiles de juegos, mis colecciones y los videos que comparto desde Villa Allende."
+  },
+  {
+    "slug": "Portfolio",
+    "categoria": "Web",
+    "anio": 2026,
+    "titulo": "Portfolio de Germán Bartoli",
+    "descripcion": "El sitio donde presento mis proyectos, mi recorrido profesional y mi actividad de desarrollo."
+  },
+  {
+    "slug": "SqlBulkCopy-Adapter-CSharp",
+    "categoria": "Software",
+    "anio": 2024,
+    "titulo": "SqlBulkCopy Adapter",
+    "descripcion": "Proyecto en C# sobre SQLDataAdapter y SqlBulkCopy, acompañado por una comparación en video."
+  },
+  {
+    "slug": "Bootstrap4-Course-Platzi",
+    "categoria": "Web",
+    "anio": 2022,
+    "titulo": "Bootstrap · Platzi",
+    "descripcion": "Proyecto de aprendizaje de interfaces web y diseño adaptable con Bootstrap."
+  },
+  {
+    "slug": "Library-CSharp-MySQL",
+    "categoria": "Software",
+    "anio": 2022,
+    "titulo": "Library",
+    "descripcion": "Aplicación web de biblioteca construida con ASP.NET 6, Razor MVC y MySQL."
+  },
+  {
+    "slug": "Academic-System-DevSpirit",
+    "categoria": "Software",
+    "anio": 2022,
+    "titulo": "Academic System",
+    "descripcion": "Sistema académico web desarrollado con C#, ASP.NET MVC y MySQL."
+  },
+  {
+    "slug": "Final-Project-TUP-UTN",
+    "categoria": "Software",
+    "anio": 2022,
+    "titulo": "Proyecto final · UTN",
+    "descripcion": "Aplicación de escritorio realizada como proyecto final de la Tecnicatura Universitaria en Programación."
+  },
+  {
+    "slug": "UTN-Academy",
+    "categoria": "Software",
+    "anio": 2022,
+    "titulo": "UTN Academy",
+    "descripcion": "Aplicación web de academia desarrollada con Java y SQL Server."
+  },
+  {
+    "slug": "Bitsion-Fictitious-SA",
+    "categoria": "Software",
+    "anio": 2022,
+    "titulo": "Empresa Ficticia S.A.",
+    "descripcion": "Proyecto del portfolio original. Se conserva como parte de mi recorrido de desarrollo."
+  },
+  {
+    "slug": "Da-Vinci-Code-Manager",
+    "categoria": "Software",
+    "anio": 2022,
+    "titulo": "Da Vinci Code Manager",
+    "descripcion": "Proyecto de gestión de museo del portfolio original. Una pieza de mis primeros trabajos."
+  }
+]

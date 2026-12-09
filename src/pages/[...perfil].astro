@@ -16,7 +16,7 @@ const peliculas = [
   { titulo: 'Hotel Transilvania', anio: 2012, video: 'AmTFjiuxgc4' },
 ];
 const portfolio = 'https://germanbartoli.pages.dev/';
-const cuaderno = portfolio + 'sobre-mi/';
+const cuaderno = '/retro/';
 const colecciones = perfil?.colecciones ?? [];
 const destacados = ['aqw','youtube','steam'].map(id => perfiles.find(p => p.id === id)!);
 ---
@@ -28,7 +28,7 @@ const destacados = ['aqw','youtube','steam'].map(id => perfiles.find(p => p.id =
   <link rel="icon" href="/media/favicon.png"/>
 </head><body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
-<header><div class="barra"><a class="marca" href="/">gb<span>.</span></a><nav aria-label="Principal"><a href="/#perfiles">Mis perfiles</a><a href="/#peliculas">Películas</a><a href={cuaderno}>Cuaderno personal ↗</a><a href={portfolio}>Portfolio ↗</a></nav></div></header>
+<header><div class="barra"><a class="marca" href="/">gb<span>.</span></a><nav aria-label="Principal"><a href="/#perfiles">Mis perfiles</a><a href="/#peliculas">Películas</a><a class="acceso-retro" href={cuaderno}>Retro</a><a href={portfolio}>Portfolio ↗</a></nav></div></header>
 <main id="contenido">
 {!perfil ? <>
   <section class="hero">
@@ -80,7 +80,7 @@ const destacados = ['aqw','youtube','steam'].map(id => perfiles.find(p => p.id =
     {item.url && <a class="texto" href={item.url} target="_blank" rel="noreferrer">Abrir original ↗</a>}</div></article>)}</div></section>)}</div>}
   <div class="pie-perfil"><small>Perfil consultado el 2 de diciembre de 2026</small><a href="/#perfiles">Explorar otro perfil →</a></div>
 </>}
-</main><footer><a class="marca" href="/">gb<span>.</span></a><a href={cuaderno}>Abrir mi cuaderno personal ↗</a></footer>
+</main><footer><a class="marca" href="/">gb<span>.</span></a><a href={cuaderno}>Abrir el cuaderno retro →</a></footer>
 <dialog><form method="dialog"><button>Cerrar ✕</button></form><div id="video"></div></dialog>
 <script>
   const presencia = document.querySelector('#presencia');
