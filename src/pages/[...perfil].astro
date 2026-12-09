@@ -8,6 +8,13 @@ export function getStaticPaths() {
 interface Props { perfil?: Perfil }
 const { perfil } = Astro.props;
 const titulo = perfil ? perfil.nombre + ' · Germán Bartoli' : 'Sobre mí · Germán Bartoli';
+const peliculas = [
+  { titulo: 'It', anio: 2017, video: '9jhtucvduSw' },
+  { titulo: 'It: Capítulo 2', anio: 2019, video: 'jRgIeIY9kMg' },
+  { titulo: 'Matrix', anio: 1999, video: 'D4eJx-0g3Do' },
+  { titulo: 'Piratas del Caribe: La maldición de la Perla Negra', anio: 2003, video: '4s67PU-s1kc' },
+  { titulo: 'Hotel Transilvania', anio: 2012, video: 'AmTFjiuxgc4' },
+];
 const portfolio = 'https://germanbartoli.pages.dev/';
 const cuaderno = portfolio + 'sobre-mi/';
 const colecciones = perfil?.colecciones ?? [];
@@ -21,7 +28,7 @@ const destacados = ['aqw','youtube','steam'].map(id => perfiles.find(p => p.id =
   <link rel="icon" href="/media/favicon.png"/>
 </head><body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
-<header><div class="barra"><a class="marca" href="/">gb<span>.</span></a><nav aria-label="Principal"><a href="/#perfiles">Mis perfiles</a><a href={cuaderno}>Cuaderno personal ↗</a><a href={portfolio}>Portfolio ↗</a></nav></div></header>
+<header><div class="barra"><a class="marca" href="/">gb<span>.</span></a><nav aria-label="Principal"><a href="/#perfiles">Mis perfiles</a><a href="/#peliculas">Películas</a><a href={cuaderno}>Cuaderno personal ↗</a><a href={portfolio}>Portfolio ↗</a></nav></div></header>
 <main id="contenido">
 {!perfil ? <>
   <section class="hero">
@@ -36,6 +43,19 @@ const destacados = ['aqw','youtube','steam'].map(id => perfiles.find(p => p.id =
   <section id="perfiles"><h2>Mis <em>perfiles.</em></h2><nav class="pestanas" aria-label="Categorías">{grupos.map((g,i)=><a href={'#grupo-'+i}>{g}</a>)}</nav>
   {grupos.map((g,i)=><section class="grupo" id={'grupo-'+i}><h3>{g}</h3><div class="indice">{perfiles.filter(p=>p.categoria===g).map(p=><a href={'/'+p.id+'/'}><strong>{p.nombre}</strong><small>{p.usuario}</small><span>↗</span></a>)}</div></section>)}</section>
   <section><h2>Mis <em>favoritos.</em></h2><a class="texto" href="/x/#favoritos">Ver mis favoritos de Twitter →</a></section>
+  <section id="peliculas">
+    <h2>Películas <em>favoritas.</em></h2>
+    <div class="rejilla">{peliculas.map(({ titulo, anio, video }) => (
+      <article>
+        <img src={'https://i.ytimg.com/vi/' + video + '/mqdefault.jpg'} width="320" height="180" loading="lazy" alt="" style="width:100%;height:auto;aspect-ratio:16/9" />
+        <small>{anio}</small>
+        <h3>{titulo}</h3>
+        <a class="texto" href={'https://www.youtube.com/watch?v=' + video}
+          data-reproductor={'https://www.youtube-nocookie.com/embed/' + video}
+          aria-haspopup="dialog" aria-label={'Ver tráiler de ' + titulo}>Ver tráiler ▸</a>
+      </article>
+    ))}</div>
+  </section>
   <section class="album"><h2>Fuera del <em>editor.</em></h2><details><summary>Fotos con el equipo de Fidelitytools</summary><div class="rejilla">{Array.from({length:8},(_,i)=><a href={'/media/equipo/equipo-'+(i+1)+'.jpg'}><img loading="lazy" src={'/media/equipo/equipo-'+(i+1)+'.jpg'} alt={'Con el equipo de Fidelitytools, foto '+(i+1)}/></a>)}</div></details></section>
 </> : <>
   <a class="volver" href="/#perfiles">← Mis perfiles</a>
@@ -90,14 +110,26 @@ const destacados = ['aqw','youtube','steam'].map(id => perfiles.find(p => p.id =
   });
   const dialogo = document.querySelector('dialog')!;
   const video = document.querySelector('#video')!;
-  document.querySelectorAll<HTMLButtonElement>('[data-reproductor]').forEach(boton => {
-    boton.addEventListener('click', () => {
+  document.querySelectorAll<HTMLElement>('[data-reproductor]').forEach(boton => {
+    boton.addEventListener('click', evento => {
+      if (evento.ctrlKey || evento.metaKey || evento.shiftKey || evento.altKey) return;
+      evento.preventDefault();
       const marco = document.createElement('iframe');
       marco.src = boton.dataset.reproductor!;
-      marco.title = boton.textContent?.trim() || 'Reproductor';
+      marco.title = boton.getAttribute('aria-label') || boton.textContent?.trim() || 'Reproductor';
       marco.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
       marco.allowFullscreen = true;
       video.replaceChildren(marco);
+      dialogo.setAttribute('aria-label', marco.title);
+      if (boton instanceof HTMLAnchorElement) {
+        const original = document.createElement('a');
+        original.href = boton.href;
+        original.target = '_blank';
+        original.rel = 'noopener';
+        original.className = 'texto';
+        original.textContent = 'Ver en YouTube ↗';
+        video.append(original);
+      }
       dialogo.showModal();
     });
   });
