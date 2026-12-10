@@ -11,6 +11,23 @@
     "astro": "7.4.14"
   },
   "overrides": {
-    "css-what": "8.1.0"
+    "css-what": "8.1.0",
+    "@astrojs/compiler-rs": "0.6.0",
+    "@babel/parser": "8.1.6",
+    "@babel/types": "8.1.6",
+    "@emnapi/core": "1.11.3",
+    "@emnapi/runtime": "1.11.3",
+    "@emnapi/wasi-threads": "2.3.0",
+    "@oxc-project/types": "0.162.0",
+    "@tybys/wasm-util": "0.11.0",
+    "picomatch": "4.0.7",
+    "chokidar": "6.0.0",
+    "commander": "15.1.0",
+    "css-select": "7.0.0",
+    "css-tree": "3.2.1",
+    "mdn-data": "2.38.1",
+    "h3": "2.0.8",
+    "nanoid": "6.0.2",
+    "rolldown": "1.4.0"
   }
 }
