@@ -18,5 +18,5 @@ sorpresa?.addEventListener('click', () => {
   if (!destino || !elegida) return;
   anterior = elegida.href;
   destino.href = elegida.href;
-  destino.textContent = 'Abrir ' + elegida.textContent + ' ↗';
+  destino.textContent = 'Abrir ' + elegida.textContent;
 });

@@ -20,9 +20,8 @@
   #estado-favoritos:not(:empty) { margin-bottom: 1rem; }
   #tarjetas { display: grid; gap: 1.25rem; }
   #tarjetas :global(article) {
-    border: 1px solid var(--linea);
-    border-radius: 1rem;
-    background: var(--panel);
+    border-top: 1px solid var(--linea);
+    padding-block: 1rem;
   }
   #tarjetas :global(a) {
     display: grid;
@@ -46,7 +45,7 @@
     overflow-wrap: anywhere;
     margin: .5rem 0 1.25rem;
   }
-  #tarjetas :global(.ver) { color: var(--lima); font-weight: 650; }
+  #tarjetas :global(.ver) { color: var(--acento); font-weight: 650; }
   details { margin-top: 1.5rem; }
   form { display: grid; gap: 1rem; margin-top: 1rem; max-width: 34rem; }
   button { justify-self: start; }
@@ -86,7 +85,7 @@
         detalle.className = 'detalle';
         const ver = document.createElement('span');
         ver.className = 'ver';
-        ver.textContent = 'Ver en X ↗';
+        ver.textContent = 'Ver en X';
         detalle.append(autor, titulo, ver);
         enlace.append(detalle);
         tarjeta.append(enlace);

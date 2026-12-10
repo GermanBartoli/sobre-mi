@@ -12,7 +12,7 @@ header { gap: 1rem; padding: 1rem 0; border-bottom: 2px solid var(--tinta); }
 .volver, footer a { margin-left: auto; }
 nav { gap: .4rem; flex-wrap: wrap; border-bottom: 1px solid var(--linea); padding: .8rem 0; }
 nav a { padding: .38rem .85rem; border-radius: 2rem; font-weight: 600; }
-nav a[aria-current] { color: white; background: var(--verde); }
+nav a[aria-current] { color: var(--verde); text-decoration: underline; text-underline-offset: .3em; }
 .portada { display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; gap: 5%; padding: clamp(2rem,5vw,5rem) 4%; background: repeating-linear-gradient(transparent 0 31px, #c4cbb733 31px 32px); }
 h1, h2, .atajos strong { font-family: Georgia, serif; font-weight: 500; }
 h1 { font-size: clamp(4rem,8.7vw,8rem); letter-spacing: -.075em; line-height: .89; margin: 1rem 0; }
@@ -26,12 +26,12 @@ small { letter-spacing: .08em; font-weight: bold; color: var(--verde); }
 .postal img { display: block; width: 100%; aspect-ratio: 1 / 1.08; object-fit: cover; }
 figcaption { padding: .7rem .3rem; }
 .atajos, .tarjetas, .album, .directorios { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%,260px),1fr)); }
-.atajos a, .tarjetas > *, .directorios a, fieldset { border: 1px solid var(--linea); border-radius: .4rem; padding: 1.2rem; }
-.atajos a { gap: 1rem; background: #e3ebdd; }.atajos a:nth-child(2) { background: #f5e3ca; }.atajos a:nth-child(3) { background: #e4e5f1; }
+.atajos a, .tarjetas > *, .directorios a, fieldset { border: 0; border-top: 1px solid var(--linea); padding: 1.2rem 0; }
+.atajos a { gap: 1rem; }
 .atajos b { font-size: 2.3rem; }.atajos strong { font-size: 1.4rem; }.atajos span { display: block; font-size: .9rem; }
-i { margin-left: auto; font-style: normal; }
+
 .interior { font-size: clamp(3.5rem,7vw,6rem); margin: 2.5rem 0; }
-.album img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }.album figure { padding: .6rem; background: white; border: 1px solid var(--linea); }
+.album img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }.album figure { padding: 0; }
 .directorios { margin: 1.2rem 0; }.directorios a { flex-wrap: wrap; gap: .55rem; }.directorios span { font-size: .9rem; }
 .lista { max-width: 75ch; }.lista article { padding: 1rem 0; border-top: 1px solid var(--linea); }.lista p { white-space: pre-line; }
 h2 { margin: .5rem 0; font-size: 1.8rem; line-height: 1.15; }iframe { border: 0; border-radius: .75rem; }
