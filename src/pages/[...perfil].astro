@@ -79,13 +79,14 @@ const destacados = ['aqw','youtube','steam'].map(id => perfiles.find(p => p.id =
   {colecciones.length>2 && <nav class="pestanas" aria-label="Colecciones">{colecciones.map((c,i)=><a href={'#coleccion-'+i}>{c.titulo}</a>)}</nav>}
   <p hidden id="sin-resultados" role="status">Sin coincidencias.</p>
   {colecciones.map((grupo,i)=><section class="coleccion" id={'coleccion-'+i}><h2>{grupo.titulo} <small>{grupo.elementos.length}</small></h2>
-  <div class:list={['rejilla',{insignias:perfil.id==='aqw' && i>0 && grupo.titulo!=='Inventario' || perfil.id==='steam' && i===1}]}>{grupo.elementos.map(item=>
+  <div class:list={['rejilla',{insignias:perfil.id==='google-play' && i===0 || perfil.id==='aqw' && i>0 && grupo.titulo!=='Inventario' || perfil.id==='steam' && i===1}]}>{grupo.elementos.map(item=>
     <article data-ficha data-nombre={item.titulo}><div>
     {item.imagen && <img loading="lazy" src={item.imagen} alt="" />}
     {item.reproductor ? <button class="mirar" data-titulo={item.titulo} data-reproductor={item.reproductor}>{item.titulo}</button> :
     item.detalle && (perfil.id==='chess' && grupo.titulo==='Partidas' || grupo.titulo==='Insignias' || perfil.id==='aqw' && item.imagen) ? <details><summary>{item.titulo}</summary><p>{item.detalle}</p></details> : <><h3>{item.titulo}</h3>{item.detalle && <p>{item.detalle}</p>}</>}
+    {item.progreso !== undefined && <progress max="100" value={item.progreso} aria-label={`Progreso de ${item.titulo}`}>{item.progreso} %</progress>}
     {item.url && <a class="texto" href={item.url} target="_blank" rel="noreferrer">Abrir original</a>}</div></article>)}</div></section>)}</div>}
-  <div class="pie-perfil"><small>Perfil consultado el 2 de diciembre de 2026</small><a href="/#perfiles">Explorar otro perfil</a></div>
+  <div class="pie-perfil"><small>Perfil consultado el {perfil.id === 'google-play' ? '10' : '2'} de diciembre de 2026</small><a href="/#perfiles">Explorar otro perfil</a></div>
 </>}
 </main><footer><a class="marca" href="/" aria-label="Germán Bartoli, inicio">gb<span>.</span></a><a href={cuaderno}>Abrir el cuaderno retro</a></footer>
 <dialog aria-labelledby="titulo-video">

@@ -1,3 +1,4 @@
+import logrosGooglePlay from './google-play.json';
 import insignias from './insignias.json';
 import inventario from './inventario.json';
 import steam from './steam.json';
@@ -16,6 +17,7 @@ export interface Ficha {
   imagen?: string;
   url?: string;
   reproductor?: string;
+  progreso?: number;
 }
 interface Coleccion {
   titulo: string;
@@ -49,6 +51,26 @@ const categorias = [
   'Hidden',
 ].filter((c) => insignias.some((i) => i.grupo === c));
 export const perfiles: Perfil[] = [
+  {
+    id: 'google-play',
+    nombre: 'Google Play Games',
+    usuario: 'KillerBiss',
+    categoria: 'Juegos',
+    resumen: 'Mis logros, rachas y estadísticas de juego en Android.',
+    url: 'https://play.google.com/profile/KillerBiss',
+    imagen: '/media/google-play/killerbiss.png',
+    cifras: ['Nivel 21', '385 trofeos', '1 seguidor', '1 seguido'],
+    colecciones: [
+      lista('Logros', logrosGooglePlay),
+      lista('Rachas de la captura', [
+        { titulo: 'Racha al tomar la captura', detalle: '0 días' },
+        { titulo: 'Racha más larga', detalle: '13 días' },
+      ]),
+      lista('Estadísticas de la captura', [
+        { titulo: 'Food Hunt: Pixel Puzzle', detalle: 'Rompecabezas · 100 %', progreso: 100, imagen: '/media/google-play/food-hunt.png', url: 'https://play.google.com/store/apps/details?id=com.vigafun.funfinity.foodhunt' },
+      ]),
+    ],
+  },
   {
     id: 'aqw',
     nombre: 'AdventureQuest Worlds',

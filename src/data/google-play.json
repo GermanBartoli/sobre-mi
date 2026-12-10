@@ -1,0 +1,43 @@
+[
+  {
+    "titulo": "Power Player",
+    "progreso": 38,
+    "detalle": "Usá 200 potenciadores. Progreso: 76 de 200 (38 %). · Ultrarara",
+    "imagen": "/media/google-play/power-player.png"
+  },
+  {
+    "titulo": "Daily Diner",
+    "detalle": "Jugá 7 días consecutivos. · Poco común",
+    "imagen": "/media/google-play/daily-diner.png"
+  },
+  {
+    "titulo": "Booster Fan",
+    "detalle": "Usá 50 potenciadores. · Rara",
+    "imagen": "/media/google-play/booster-fan.png"
+  },
+  {
+    "titulo": "First Boost",
+    "detalle": "Usá 10 potenciadores. · Poco común",
+    "imagen": "/media/google-play/first-boost.png"
+  },
+  {
+    "titulo": "Perfect Solver III",
+    "detalle": "Completá 50 niveles sin usar potenciadores. · Poco común",
+    "imagen": "/media/google-play/perfect-solver-iii.png"
+  },
+  {
+    "titulo": "Four Full Factories",
+    "detalle": "Cuatro fábricas trabajando a pleno. · Rara",
+    "imagen": "/media/google-play/four-full-factories.png"
+  },
+  {
+    "titulo": "Three Full Factories",
+    "detalle": "Tres fábricas llenas de trabajadores. · Rara",
+    "imagen": "/media/google-play/three-full-factories.png"
+  },
+  {
+    "titulo": "Two Full Factories",
+    "detalle": "Dos fábricas trabajando a pleno. · Rara",
+    "imagen": "/media/google-play/two-full-factories.png"
+  }
+]
