@@ -88,6 +88,14 @@ nav {
   flex-wrap: wrap;
   gap: 1.4rem;
 }
+.barra nav a,
+.pestanas a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+}
 .barra nav .acceso-retro {
   border: 1px solid var(--lima);
   border-radius: 2rem;
@@ -196,6 +204,22 @@ h2 {
 }
 .destacados {
   grid-template-columns: repeat(3, 1fr);
+}
+.destacados > a {
+  display: grid;
+  align-content: start;
+  border: 1px solid var(--linea);
+  border-radius: 14px;
+  background: var(--panel);
+  padding: 0.75rem 0.75rem 1rem;
+}
+.destacados > a > :not(.visual) {
+  margin-inline: 0.4rem;
+}
+.destacados > a:is(:hover, :focus-visible),
+.indice a:is(:hover, :focus-visible),
+.pestanas a:is(:hover, :focus-visible) {
+  border-color: var(--lima);
 }
 .visual {
   height: clamp(130px, 15vw, 205px);
@@ -473,5 +497,19 @@ body:has([data-reproductor*='tiktok']) dialog iframe {
   }
   .ceja {
     margin-bottom: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .barra {
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    padding-block: 0.65rem;
+  }
+  .barra nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.875rem;
   }
 }
