@@ -9,11 +9,12 @@ interface Props { perfil?: Perfil }
 const { perfil } = Astro.props;
 const titulo = perfil ? perfil.nombre + ' · Germán Bartoli' : 'Sobre mí · Germán Bartoli';
 const peliculas = [
-  { titulo: 'It', anio: 2017, video: '9jhtucvduSw' },
-  { titulo: 'It: Capítulo 2', anio: 2019, video: 'jRgIeIY9kMg' },
-  { titulo: 'Matrix', anio: 1999, video: 'D4eJx-0g3Do' },
-  { titulo: 'Piratas del Caribe: La maldición de la Perla Negra', anio: 2003, video: '4s67PU-s1kc' },
-  { titulo: 'Hotel Transilvania', anio: 2012, video: 'AmTFjiuxgc4' },
+  { titulo: 'Backrooms: Sin salida', video: 'ALDFUakRcTg', inicio: 5243, descripcion: 'Pasillos amarillos, luces fluorescentes y habitaciones casi idénticas. En los Backrooms, cada intento de encontrar la salida lleva a otro lugar igual de extraño.' },
+  { titulo: 'It', anio: 2017, video: '9jhtucvduSw', descripcion: 'En Derry empiezan a desaparecer chicos. Un grupo de amigos sigue las pistas hasta las alcantarillas, donde un payaso llamado Pennywise conoce el peor miedo de cada uno.' },
+  { titulo: 'It: Capítulo 2', anio: 2019, video: 'jRgIeIY9kMg', descripcion: 'Veintisiete años después, una llamada de Mike reúne a los amigos en Derry. Para cumplir la promesa que hicieron de chicos, tendrán que recordar lo que pasó aquel verano.' },
+  { titulo: 'Matrix', anio: 1999, video: 'D4eJx-0g3Do', descripcion: 'De día, Thomas Anderson escribe software. De noche firma como Neo. Cuando Trinity lo encuentra, la pregunta que lo mantiene despierto empieza a tener respuesta: ¿qué es Matrix?' },
+  { titulo: 'Piratas del Caribe: La maldición de la Perla Negra', anio: 2003, video: '4s67PU-s1kc', descripcion: 'Cuando la tripulación de la Perla Negra se lleva a Elizabeth Swann, el herrero Will Turner busca la ayuda de Jack Sparrow. Jack tiene sus propios motivos para perseguir ese barco.' },
+  { titulo: 'Hotel Transilvania', anio: 2012, video: 'AmTFjiuxgc4', descripcion: 'Drácula prepara el cumpleaños número 118 de su hija Mavis en un hotel reservado para monstruos. Todo va según lo previsto hasta que un mochilero humano cruza la puerta.' },
 ];
 const portfolio = 'https://germanbartoli.pages.dev/';
 const cuaderno = '/retro/';
@@ -45,14 +46,15 @@ const destacados = ['aqw','youtube','steam'].map(id => perfiles.find(p => p.id =
   <section><h2>Mis <em>favoritos.</em></h2><a class="texto" href="/x/#favoritos">Ver mis favoritos de Twitter →</a></section>
   <section id="peliculas">
     <h2>Películas <em>favoritas.</em></h2>
-    <div class="rejilla">{peliculas.map(({ titulo, anio, video }) => (
+    <div class="rejilla">{peliculas.map(({ titulo, anio, video, inicio, descripcion }) => (
       <article>
         <img src={'https://i.ytimg.com/vi/' + video + '/mqdefault.jpg'} width="320" height="180" loading="lazy" alt="" style="width:100%;height:auto;aspect-ratio:16/9" />
-        <small>{anio}</small>
+        {anio && <small>{anio}</small>}
         <h3>{titulo}</h3>
-        <a class="texto" href={'https://www.youtube.com/watch?v=' + video}
-          data-reproductor={'https://www.youtube-nocookie.com/embed/' + video}
-          aria-haspopup="dialog" aria-label={'Ver tráiler de ' + titulo}>Ver tráiler ▸</a>
+        <a class="texto" href={'https://www.youtube.com/watch?v=' + video + (inicio ? '&t=' + inicio + 's' : '')}
+          data-reproductor={'https://www.youtube-nocookie.com/embed/' + video + (inicio ? '?start=' + inicio : '')}
+          data-titulo={titulo} data-descripcion={descripcion}
+          aria-haspopup="dialog" aria-label={(inicio ? 'Ver película ' : 'Ver tráiler de ') + titulo}>{inicio ? 'Ver película' : 'Ver tráiler'} ▸</a>
       </article>
     ))}</div>
   </section>
@@ -75,13 +77,19 @@ const destacados = ['aqw','youtube','steam'].map(id => perfiles.find(p => p.id =
   <div class:list={['rejilla',{insignias:perfil.id==='aqw' && i>0 && grupo.titulo!=='Inventario' || perfil.id==='steam' && i===1}]}>{grupo.elementos.map(item=>
     <article data-ficha data-nombre={item.titulo}><div>
     {item.imagen && <img loading="lazy" src={item.imagen} alt="" />}
-    {item.reproductor ? <button class="mirar" data-reproductor={item.reproductor}>{item.titulo} <span>▶</span></button> :
+    {item.reproductor ? <button class="mirar" data-titulo={item.titulo} data-reproductor={item.reproductor}>{item.titulo} <span>▶</span></button> :
     item.detalle && (perfil.id==='chess' && grupo.titulo==='Partidas' || grupo.titulo==='Insignias' || perfil.id==='aqw' && item.imagen) ? <details><summary>{item.titulo}</summary><p>{item.detalle}</p></details> : <><h3>{item.titulo}</h3>{item.detalle && <p>{item.detalle}</p>}</>}
     {item.url && <a class="texto" href={item.url} target="_blank" rel="noreferrer">Abrir original ↗</a>}</div></article>)}</div></section>)}</div>}
   <div class="pie-perfil"><small>Perfil consultado el 2 de diciembre de 2026</small><a href="/#perfiles">Explorar otro perfil →</a></div>
 </>}
 </main><footer><a class="marca" href="/">gb<span>.</span></a><a href={cuaderno}>Abrir el cuaderno retro →</a></footer>
-<dialog><form method="dialog"><button>Cerrar ✕</button></form><div id="video"></div></dialog>
+<dialog aria-labelledby="titulo-video">
+  <div class="ficha-video">
+    <div class="cabecera-video"><h2 id="titulo-video"></h2><form method="dialog"><button aria-label="Cerrar" autofocus>×</button></form></div>
+    <div id="video"></div>
+    <div class="pie-video" hidden><p></p><a class="texto" target="_blank" rel="noopener">Ver en YouTube ↗</a></div>
+  </div>
+</dialog>
 <script>
   const presencia = document.querySelector('#presencia');
   if (presencia) {
@@ -120,18 +128,20 @@ const destacados = ['aqw','youtube','steam'].map(id => perfiles.find(p => p.id =
       marco.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
       marco.allowFullscreen = true;
       video.replaceChildren(marco);
-      dialogo.setAttribute('aria-label', marco.title);
+      dialogo.querySelector('#titulo-video')!.textContent = boton.dataset.titulo || marco.title;
+      const pie = dialogo.querySelector<HTMLElement>('.pie-video')!;
+      pie.hidden = !(boton instanceof HTMLAnchorElement);
       if (boton instanceof HTMLAnchorElement) {
-        const original = document.createElement('a');
-        original.href = boton.href;
-        original.target = '_blank';
-        original.rel = 'noopener';
-        original.className = 'texto';
-        original.textContent = 'Ver en YouTube ↗';
-        video.append(original);
+        pie.querySelector('p')!.textContent = boton.dataset.descripcion || '';
+        pie.querySelector('a')!.href = boton.href;
       }
       dialogo.showModal();
     });
+  });
+  let inicioEnFondo = false;
+  dialogo.addEventListener('pointerdown', evento => { inicioEnFondo = evento.target === dialogo; });
+  dialogo.addEventListener('click', evento => {
+    if (inicioEnFondo && evento.target === dialogo) dialogo.close();
   });
   dialogo.addEventListener('close', () => video.replaceChildren());
 </script></body></html>

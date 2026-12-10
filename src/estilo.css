@@ -375,28 +375,50 @@ footer {
   border: 0;
 }
 dialog {
-  width: min(820px, 95vw);
-  background: var(--panel);
-  color: var(--tinta);
-  border: 1px solid var(--linea);
-  border-radius: 12px;
+  width: min(820px, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: #22221f;
+  color: #f6f1e6;
 }
 dialog::backdrop {
-  background: #080a09df;
+  background: rgb(9 10 9 / 84%);
 }
-dialog form {
-  text-align: right;
-  margin-bottom: 0.7rem;
+.cabecera-video, .pie-video {
+  padding: clamp(1rem, 3vw, 1.75rem);
 }
-dialog button {
-  background: none;
-  color: var(--tinta);
+.cabecera-video {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.cabecera-video h2 {
+  margin: 0;
+  font: normal clamp(1.6rem, 4vw, 2.5rem)/1.1 Georgia, serif;
+  letter-spacing: -.025em;
+}
+.cabecera-video button {
+  width: 44px;
+  height: 44px;
   border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 1.75rem;
+}
+.pie-video p {
+  max-width: 68ch;
+  margin-bottom: .75rem;
+  color: #ddd8cd;
 }
 dialog iframe {
+  display: block;
   width: 100%;
   aspect-ratio: 16/9;
   border: 0;
+  background: #000;
 }
 body:has([data-reproductor*='tiktok']) dialog {
   max-width: 400px;
