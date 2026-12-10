@@ -9,7 +9,7 @@ interface Props { perfil?: Perfil }
 const { perfil } = Astro.props;
 const titulo = perfil ? perfil.nombre + ' · Germán Bartoli' : 'Sobre mí · Germán Bartoli';
 const peliculas = [
-  { titulo: 'Backrooms: Sin salida', video: 'ALDFUakRcTg', inicio: 5243, descripcion: 'Pasillos amarillos, luces fluorescentes y habitaciones casi idénticas. En los Backrooms, cada intento de encontrar la salida lleva a otro lugar igual de extraño.' },
+  { titulo: 'Backrooms: Sin salida', anio: 2026, video: '0HjdiohVOik', descripcion: 'Pasillos amarillos, luces fluorescentes y habitaciones casi idénticas. En los Backrooms, cada intento de encontrar la salida lleva a otro lugar igual de extraño.' },
   { titulo: 'It', anio: 2017, video: '9jhtucvduSw', descripcion: 'En Derry empiezan a desaparecer chicos. Un grupo de amigos sigue las pistas hasta las alcantarillas, donde un payaso llamado Pennywise conoce el peor miedo de cada uno.' },
   { titulo: 'It: Capítulo 2', anio: 2019, video: 'jRgIeIY9kMg', descripcion: 'Veintisiete años después, una llamada de Mike reúne a los amigos en Derry. Para cumplir la promesa que hicieron de chicos, tendrán que recordar lo que pasó aquel verano.' },
   { titulo: 'Matrix', anio: 1999, video: 'D4eJx-0g3Do', descripcion: 'De día, Thomas Anderson escribe software. De noche firma como Neo. Cuando Trinity lo encuentra, la pregunta que lo mantiene despierto empieza a tener respuesta: ¿qué es Matrix?' },
@@ -46,15 +46,15 @@ const destacados = ['aqw','youtube','steam'].map(id => perfiles.find(p => p.id =
   <section><h2>Mis <em>favoritos.</em></h2><a class="texto" href="/x/#favoritos">Ver mis favoritos de Twitter →</a></section>
   <section id="peliculas">
     <h2>Películas <em>favoritas.</em></h2>
-    <div class="rejilla">{peliculas.map(({ titulo, anio, video, inicio, descripcion }) => (
+    <div class="rejilla">{peliculas.map(({ titulo, anio, video, descripcion }) => (
       <article>
         <img src={'https://i.ytimg.com/vi/' + video + '/mqdefault.jpg'} width="320" height="180" loading="lazy" alt="" style="width:100%;height:auto;aspect-ratio:16/9" />
         {anio && <small>{anio}</small>}
         <h3>{titulo}</h3>
-        <a class="texto" href={'https://www.youtube.com/watch?v=' + video + (inicio ? '&t=' + inicio + 's' : '')}
-          data-reproductor={'https://www.youtube-nocookie.com/embed/' + video + (inicio ? '?start=' + inicio : '')}
+        <a class="texto" href={'https://www.youtube.com/watch?v=' + video}
+          data-reproductor={'https://www.youtube-nocookie.com/embed/' + video}
           data-titulo={titulo} data-descripcion={descripcion}
-          aria-haspopup="dialog" aria-label={(inicio ? 'Ver película ' : 'Ver tráiler de ') + titulo}>{inicio ? 'Ver película' : 'Ver tráiler'} ▸</a>
+          aria-haspopup="dialog" aria-label={'Ver tráiler de ' + titulo}>Ver tráiler ▸</a>
       </article>
     ))}</div>
   </section>
