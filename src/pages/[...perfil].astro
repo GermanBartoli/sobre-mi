@@ -1,6 +1,7 @@
 ---
 import { perfiles, grupos, type Perfil } from '../data/perfiles';
 import '../estilo.css';
+import EstadisticasGooglePlay from '../components/EstadisticasGooglePlay.astro';
 import FavoritosTwitter from '../components/FavoritosTwitter.astro';
 export function getStaticPaths() {
   return [undefined, ...perfiles].map(perfil => ({ params: { perfil: perfil?.id }, props: { perfil } }));
@@ -69,6 +70,7 @@ const destacados = ['aqw','youtube','steam'].map(id => perfiles.find(p => p.id =
   <section class="presentacion"><div><p class="ceja">{perfil.categoria} / {perfil.usuario}</p><h1>{perfil.nombre}<em>.</em></h1><p class="bajada">{perfil.resumen}</p>
   <a class="texto" href={perfil.url} target="_blank" rel="noreferrer">Ver perfil en {perfil.nombre}</a></div>
   {(perfil.portada || perfil.imagen) && <img class:list={['foto-perfil',{avatar:!perfil.portada}]} src={perfil.portada ?? perfil.imagen} alt={'Perfil de '+perfil.usuario+' en '+perfil.nombre}/>}</section>
+  {perfil.id === 'google-play' && <EstadisticasGooglePlay />}
   {perfil.cifras && <ul class="cifras">{perfil.cifras.map(c=><li>{c}</li>)}</ul>}
   {perfil.id === 'x' && <FavoritosTwitter />}
   {perfil.id === 'x' && <section><a class="twitter-timeline" data-height="540" data-theme="light" href="https://twitter.com/germanbartoli49">Publicaciones de @germanbartoli49</a><script is:inline async src="https://platform.twitter.com/widgets.js"></script></section>}
@@ -80,12 +82,12 @@ const destacados = ['aqw','youtube','steam'].map(id => perfiles.find(p => p.id =
   <p hidden id="sin-resultados" role="status">Sin coincidencias.</p>
   {colecciones.map((grupo,i)=><section class="coleccion" id={'coleccion-'+i}><h2>{grupo.titulo} <small>{grupo.elementos.length}</small></h2>
   <div class:list={['rejilla',{insignias:perfil.id==='google-play' && i===0 || perfil.id==='aqw' && i>0 && grupo.titulo!=='Inventario' || perfil.id==='steam' && i===1}]}>{grupo.elementos.map(item=>
-    <article data-ficha data-nombre={item.titulo}><div>
+    <article class:list={[{ 'ficha-progreso': perfil.id === 'google-play' && item.progreso !== undefined }]} data-ficha data-nombre={item.titulo}><div>
     {item.imagen && <img loading="lazy" src={item.imagen} alt="" />}
     {item.reproductor ? <button class="mirar" data-titulo={item.titulo} data-reproductor={item.reproductor}>{item.titulo}</button> :
     item.detalle && (perfil.id==='chess' && grupo.titulo==='Partidas' || grupo.titulo==='Insignias' || perfil.id==='aqw' && item.imagen) ? <details><summary>{item.titulo}</summary><p>{item.detalle}</p></details> : <><h3>{item.titulo}</h3>{item.detalle && <p>{item.detalle}</p>}</>}
     {item.progreso !== undefined && <progress max="100" value={item.progreso} aria-label={`Progreso de ${item.titulo}`}>{item.progreso} %</progress>}
-    {item.url && <a class="texto" href={item.url} target="_blank" rel="noreferrer">Abrir original</a>}</div></article>)}</div></section>)}</div>}
+    {item.url && <a class="texto" href={item.url} target="_blank" rel="noreferrer">{perfil.id === 'google-play' ? 'Ver juego en Google Play ↗' : 'Abrir original'}</a>}</div></article>)}</div></section>)}</div>}
   <div class="pie-perfil"><small>Perfil consultado el {perfil.id === 'google-play' ? '10' : '2'} de diciembre de 2026</small><a href="/#perfiles">Explorar otro perfil</a></div>
 </>}
 </main><footer><a class="marca" href="/" aria-label="Germán Bartoli, inicio">gb<span>.</span></a><a href={cuaderno}>Abrir el cuaderno retro</a></footer>

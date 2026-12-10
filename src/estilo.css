@@ -548,3 +548,23 @@ body:has([data-reproductor*='tiktok']) dialog iframe {
     font-size: 0.875rem;
   }
 }
+
+.ficha-progreso progress {
+  display: block;
+  width: min(100%, 18rem);
+  height: .6rem;
+  margin-block: .75rem;
+  accent-color: var(--acento);
+}
+.ficha-progreso a.texto {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: .25rem;
+  padding: .45rem .85rem;
+  border: 1px solid var(--linea);
+  border-radius: .6rem;
+  color: var(--acento);
+  text-decoration: none;
+}
+.ficha-progreso a.texto:hover { background: var(--panel); }

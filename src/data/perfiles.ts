@@ -59,7 +59,6 @@ export const perfiles: Perfil[] = [
     resumen: 'Mis logros, rachas y estadísticas de juego en Android.',
     url: 'https://play.google.com/profile/KillerBiss',
     imagen: '/media/google-play/killerbiss.png',
-    cifras: ['Nivel 21', '385 trofeos', '1 seguidor', '1 seguido'],
     colecciones: [
       lista('Logros', logrosGooglePlay),
       lista('Rachas de la captura', [

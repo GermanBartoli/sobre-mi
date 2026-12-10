@@ -1,0 +1,41 @@
+---
+const cifras = [
+  { etiqueta: 'Nivel', valor: 21, color: '#21765b', icono: 'm12 2 8 4v6c0 5-5 8-8 10-3-2-8-5-8-10V6z M8 13l4-4 4 4' },
+  { etiqueta: 'Trofeos', valor: 385, color: '#956414', icono: 'M7 3h10v6a5 5 0 0 1-10 0z M7 5H3v2a5 5 0 0 0 5 5 M17 5h4v2a5 5 0 0 1-5 5 M12 14v5 M8 21h8 M10 19h4' },
+  { etiqueta: 'Seguidor', valor: 1, color: '#795497', icono: 'M14 8a3 3 0 1 1-6 0 3 3 0 0 1 6 0 M3 20v-2a6 6 0 0 1 12 0v2 M17 8h5 M19.5 5.5v5' },
+  { etiqueta: 'Seguido', valor: 1, color: '#356a95', icono: 'M14 8a3 3 0 1 1-6 0 3 3 0 0 1 6 0 M3 20v-2a6 6 0 0 1 12 0v2 M16 8l2 2 4-5' },
+];
+---
+<dl class="estadisticas" aria-label="Estadísticas de KillerBiss">
+  {cifras.map(({ etiqueta, valor, color, icono }) => (
+    <div style={`--tono: ${color}`}>
+      <dt>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={icono} /></svg>
+        {etiqueta}
+      </dt>
+      <dd>{valor}</dd>
+    </div>
+  ))}
+</dl>
+<style>
+  .estadisticas {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: .8rem;
+    margin: 0 0 2rem;
+  }
+  .estadisticas div {
+    position: relative;
+    padding: 1.15rem;
+    background: var(--panel);
+    border: 1px solid var(--linea);
+    border-radius: .85rem;
+  }
+  dt { display: flex; align-items: center; gap: .6rem; font-weight: 600; color: var(--suave); }
+  svg { width: 2rem; height: 2rem; padding: .35rem; border-radius: 50%; background: #fff9; color: var(--tono); }
+  dd { margin: .5rem 0 0; font: 700 clamp(1.8rem, 4vw, 2.8rem)/1.1 Manrope, sans-serif; }
+  @media (max-width: 700px) {
+    .estadisticas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+    .estadisticas div { padding: .85rem; }
+  }
+</style>
