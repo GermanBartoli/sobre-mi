@@ -48,13 +48,18 @@ const destacados = ['aqw','youtube','steam'].map(id => perfiles.find(p => p.id =
     <h2>Películas <em>favoritas.</em></h2>
     <div class="rejilla">{peliculas.map(({ titulo, anio, video, descripcion }) => (
       <article>
-        <img src={'https://i.ytimg.com/vi/' + video + '/mqdefault.jpg'} width="320" height="180" loading="lazy" alt="" style="width:100%;height:auto;aspect-ratio:16/9" />
-        {anio && <small>{anio}</small>}
-        <h3>{titulo}</h3>
-        <a class="texto" href={'https://www.youtube.com/watch?v=' + video}
+        <a class="pelicula" href={'https://www.youtube.com/watch?v=' + video}
           data-reproductor={'https://www.youtube-nocookie.com/embed/' + video}
           data-titulo={titulo} data-descripcion={descripcion}
-          aria-haspopup="dialog" aria-label={'Ver tráiler de ' + titulo}>Ver tráiler</a>
+          aria-haspopup="dialog" aria-label={'Ver tráiler de ' + titulo}>
+          <span class="miniatura">
+            <img src={'https://i.ytimg.com/vi/' + video + '/mqdefault.jpg'} width="320" height="180" loading="lazy" alt="" />
+            <span class="icono-reproducir" aria-hidden="true">▶</span>
+          </span>
+          {anio && <small>{anio}</small>}
+          <h3>{titulo}</h3>
+          <span class="texto">Ver tráiler</span>
+        </a>
       </article>
     ))}</div>
   </section>

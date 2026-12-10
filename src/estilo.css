@@ -470,11 +470,36 @@ body:has([data-reproductor*='tiktok']) dialog iframe {
   border: 0;
   padding: 0;
 }
+.pelicula, .miniatura {
+  display: block;
+}
+.miniatura {
+  position: relative;
+  margin-bottom: 0.8rem;
+}
 #peliculas img {
   display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/9;
   max-height: none;
   object-fit: cover;
-  margin-bottom: 0.8rem;
+  margin: 0;
+}
+.icono-reproducir {
+  position: absolute;
+  right: 0.65rem;
+  bottom: 0.65rem;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: #171719df;
+  color: white;
+}
+.pelicula:is(:hover, :focus-visible) .icono-reproducir {
+  background: var(--acento);
 }
 @media (max-width: 700px) {
   .grupo,
