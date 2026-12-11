@@ -1,6 +1,7 @@
 ---
 import { perfiles, type Perfil } from '../data/perfiles';
 import '../estilo.css';
+import Portada from '../components/Portada.astro';
 import MisPerfiles from '../components/MisPerfiles.astro';
 import EstadisticasGooglePlay from '../components/EstadisticasGooglePlay.astro';
 import FavoritosTwitter from '../components/FavoritosTwitter.astro';
@@ -31,19 +32,14 @@ const destacados = ['aqw','youtube','steam'].map(id => perfiles.find(p => p.id =
   <link rel="icon" href="/media/favicon.png"/>
 </head><body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
-<header><div class="barra"><a class="marca" href="/" aria-label="Germán Bartoli, inicio">gb<span>.</span></a><nav aria-label="Principal"><a href="/#perfiles">Mis perfiles</a><a href="/#peliculas">Películas</a><a href={cuaderno}>Retro</a><a href={portfolio}>Portfolio</a></nav></div></header>
+{perfil && <header><div class="barra"><a class="marca" href="/" aria-label="Germán Bartoli, inicio">gb<span>.</span></a><nav aria-label="Principal"><a href="/#perfiles">Mis perfiles</a><a href="/#peliculas">Películas</a><a href={cuaderno}>Retro</a><a href={portfolio}>Portfolio</a></nav></div></header>}
 <main id="contenido">
 {!perfil ? <>
-  <section class="hero">
-    <div><p class="ceja">Villa Allende · Córdoba</p><h1>Germán<br/><em>Bartoli.</em></h1>
-    <p class="bajada">Desarrollador, jugador y cordobés. Acá están las cosas que hago cuando cierro el editor. Y algunas que hago con el editor abierto.</p>
-    <a class="boton" href="#perfiles">Explorar mis perfiles</a></div>
-    <figure class="retrato"><img fetchpriority="high" src="/media/german.jpeg" alt="Retrato en blanco y negro de Germán Bartoli"/><figcaption>Germán Bartoli <span>Argentina</span></figcaption></figure>
-  </section>
+  <Portada />
+  <MisPerfiles />
   <section><h2>En primer <em>plano.</em></h2>
     <div class="destacados">{destacados.map(p=><a href={'/'+p.id+'/'}><div class={'visual '+p.id}><img src={p.portada ?? p.imagen} alt="" /></div><small>{p.categoria}</small><h3>{p.nombre}</h3><p>{p.cifras?.at(-1)} · {p.usuario}</p></a>)}</div>
   </section>
-  <MisPerfiles />
   <section><h2>Mis <em>favoritos.</em></h2><a class="texto" href="/x/#favoritos">Ver mis favoritos de Twitter</a></section>
   <section id="peliculas">
     <h2>Películas <em>favoritas.</em></h2>
