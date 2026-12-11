@@ -40,7 +40,7 @@
 }
 .cabecera {border:0}
 .escenario::before,.escenario::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
-.escenario::before{background:url("/media/german.jpeg") 50% 29%/cover no-repeat}
+.escenario::before{background:url("/media/german-portada.png") center/cover no-repeat}
 .cabecera,.cabecera nav,.pie-escena{display:flex;align-items:center}
 .cabecera{justify-self:center;gap:10px}
 .sello,.cabecera nav,.accion{background:var(--fg-2);color:var(--bg);border-radius:100px}
@@ -94,8 +94,7 @@
     position: static;
     grid-area: 2 / 1;
     height: clamp(200px, 35svh, 360px);
-    background-position: center 30%;
-    background-size: auto 150%;
+    background-size: auto 115%;
   }
   #portada::after { content: none; }
   #portada .texto-portada {
