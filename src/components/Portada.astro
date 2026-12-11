@@ -14,6 +14,77 @@
   </div>
 </section>
 
+<script>
+  const portada = document.getElementById('portada');
+  const perfiles = document.getElementById('perfiles');
+
+  if (portada && perfiles) {
+    const reducirMovimiento = matchMedia('(prefers-reduced-motion: reduce)');
+    let animando = false;
+    let ultimoImpulso = -Infinity;
+
+    function cambiarSeccion(destino: HTMLElement) {
+      const inicio = window.scrollY;
+      const distancia = destino.getBoundingClientRect().top;
+      const comienzo = performance.now();
+      const duracion = reducirMovimiento.matches ? 0 : 600;
+      animando = true;
+
+      function avanzar(ahora: number) {
+        const progreso = duracion ? Math.min(1, (ahora - comienzo) / duracion) : 1;
+        const suavizado = progreso * progreso * (3 - 2 * progreso);
+        window.scrollTo(0, inicio + distancia * suavizado);
+        if (progreso < 1) requestAnimationFrame(avanzar);
+        else animando = false;
+      }
+      requestAnimationFrame(avanzar);
+    }
+
+    function destinoDelGesto(direccion: number, borde: number) {
+      if (direccion > 0 && borde > 1 && borde <= window.innerHeight + 2) return perfiles;
+      if (direccion < 0 && borde >= -2 && borde < window.innerHeight - 1) return portada;
+      return null;
+    }
+
+    window.addEventListener('wheel', (evento) => {
+      if (evento.ctrlKey || !evento.deltaY || Math.abs(evento.deltaX) > Math.abs(evento.deltaY)) return;
+      const ahora = performance.now();
+      if (animando || ahora - ultimoImpulso < 120) {
+        evento.preventDefault();
+        ultimoImpulso = ahora;
+        return;
+      }
+      const destino = destinoDelGesto(evento.deltaY, perfiles.getBoundingClientRect().top);
+      if (!destino) return;
+      evento.preventDefault();
+      ultimoImpulso = ahora;
+      cambiarSeccion(destino);
+    }, { passive: false });
+
+    let toque: { x: number; y: number; borde: number } | undefined;
+    window.addEventListener('touchstart', (evento) => {
+      const dedo = evento.touches[0];
+      toque = evento.touches.length === 1
+        ? { x: dedo.clientX, y: dedo.clientY, borde: perfiles.getBoundingClientRect().top }
+        : undefined;
+    }, { passive: true });
+
+    window.addEventListener('touchcancel', () => { toque = undefined; });
+    window.addEventListener('touchend', (evento) => {
+      const inicio = toque;
+      toque = undefined;
+      if (!inicio || animando || evento.touches.length) return;
+      const dedo = evento.changedTouches[0];
+      const avance = inicio.y - dedo.clientY;
+      if (Math.abs(avance) < 35 || Math.abs(avance) <= Math.abs(inicio.x - dedo.clientX)) return;
+      const destino = destinoDelGesto(avance, inicio.borde);
+      if (!destino) return;
+      evento.preventDefault();
+      cambiarSeccion(destino);
+    }, { passive: false });
+  }
+</script>
+
 <style>
 #portada {
   --margen: clamp(18px,5vw,76px);
