@@ -42,7 +42,7 @@ const simbolos: Record<string, string> = {
 <script>
   const botones = document.querySelectorAll<HTMLButtonElement>('#perfiles .pestanas button');
   const reducirMovimiento = matchMedia('(prefers-reduced-motion: reduce)');
-  let pulso: Animation | undefined;
+  let animacion: Animation | undefined;
 
   for (const boton of botones) {
     boton.addEventListener('click', () => {
@@ -50,10 +50,21 @@ const simbolos: Record<string, string> = {
       const recuadro = grupo?.querySelector('h3');
       if (!recuadro) return;
 
-      pulso?.cancel();
+      animacion?.cancel();
+      if (!reducirMovimiento.matches) {
+        animacion = recuadro.animate(
+          [
+            { transform: 'perspective(1100px) rotateY(0deg)' },
+            { transform: 'perspective(1100px) rotateY(360deg)' },
+          ],
+          { duration: 720, easing: 'ease-in-out' },
+        );
+        return;
+      }
+
       const iluminado = { borderColor: '#eee', boxShadow: 'inset 0 0 0 2px #ddd, 0 0 12px #ffffff55' };
-      pulso = recuadro.animate(
-        reducirMovimiento.matches ? [iluminado, iluminado] : [{}, { ...iluminado, offset: 0.3 }, {}],
+      animacion = recuadro.animate(
+        [iluminado, iluminado],
         { duration: 650, easing: 'ease-in-out' },
       );
     });
