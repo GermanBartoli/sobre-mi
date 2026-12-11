@@ -1,6 +1,7 @@
 ---
-import { perfiles, grupos, type Perfil } from '../data/perfiles';
+import { perfiles, type Perfil } from '../data/perfiles';
 import '../estilo.css';
+import MisPerfiles from '../components/MisPerfiles.astro';
 import EstadisticasGooglePlay from '../components/EstadisticasGooglePlay.astro';
 import FavoritosTwitter from '../components/FavoritosTwitter.astro';
 export function getStaticPaths() {
@@ -42,8 +43,7 @@ const destacados = ['aqw','youtube','steam'].map(id => perfiles.find(p => p.id =
   <section><h2>En primer <em>plano.</em></h2>
     <div class="destacados">{destacados.map(p=><a href={'/'+p.id+'/'}><div class={'visual '+p.id}><img src={p.portada ?? p.imagen} alt="" /></div><small>{p.categoria}</small><h3>{p.nombre}</h3><p>{p.cifras?.at(-1)} · {p.usuario}</p></a>)}</div>
   </section>
-  <section id="perfiles"><h2>Mis <em>perfiles.</em></h2><nav class="pestanas" aria-label="Categorías">{grupos.map((g,i)=><a href={'#grupo-'+i}>{g}</a>)}</nav>
-  {grupos.map((g,i)=><section class="grupo" id={'grupo-'+i}><h3>{g}</h3><div class="indice">{perfiles.filter(p=>p.categoria===g).map(p=><a href={'/'+p.id+'/'}><strong>{p.nombre}</strong><small>{p.usuario}</small></a>)}</div></section>)}</section>
+  <MisPerfiles />
   <section><h2>Mis <em>favoritos.</em></h2><a class="texto" href="/x/#favoritos">Ver mis favoritos de Twitter</a></section>
   <section id="peliculas">
     <h2>Películas <em>favoritas.</em></h2>
