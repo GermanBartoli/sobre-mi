@@ -1,0 +1,233 @@
+---
+import EstadisticasGooglePlay from './EstadisticasGooglePlay.astro';
+import type { Perfil } from '../data/perfiles';
+
+interface Props { perfil: Perfil }
+const { perfil } = Astro.props;
+const [logros, rachas, juegos] = perfil.colecciones!;
+const nivel = 21;
+---
+<div class="vitrina">
+  <div class="jugador">
+    <div>
+      <p class="autor">
+        <img src="/media/perfiles/google-play.png" alt="" width="36" height="36"/>
+        {perfil.categoria} <span>/</span> {perfil.usuario}
+      </p>
+      <h1>Google Play <em>Games.</em></h1>
+      <p class="resumen">{perfil.resumen}</p>
+      <a class="externo" href={perfil.url} target="_blank" rel="noreferrer">
+        Ver perfil en Google Play Games <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+    <div class="medallon">
+      <img src={perfil.imagen} width="260" height="260" alt={'Avatar de ' + perfil.usuario}/>
+      <span aria-hidden="true">{nivel}</span>
+    </div>
+  </div>
+  <EstadisticasGooglePlay nivel={nivel}/>
+  <nav aria-label="Colecciones">
+    {[logros, rachas, juegos].map((grupo, i) => (
+      <a href={'#coleccion-' + i}>{grupo.titulo.replace(' de la captura', '')}</a>
+    ))}
+  </nav>
+  <section id="coleccion-0">
+    <h2>{logros.titulo} <em>{logros.elementos.length}</em></h2>
+    <div class="logros">
+      {logros.elementos.map((logro, indice) => {
+        const [objetivo, rareza] = logro.detalle!.split(' · ');
+        return (
+          <article style={{ '--demora': indice * 55 + 'ms' }}>
+            <img src={logro.imagen} alt="" width="118" height="118" loading="lazy" />
+            <h3>{logro.titulo}</h3>
+            <p><strong>{rareza}</strong> · {objetivo}</p>
+            {logro.progreso !== undefined && (
+              <progress max="100" value={logro.progreso} aria-label={'Progreso de ' + logro.titulo}>{logro.progreso} %</progress>
+            )}
+          </article>
+        );
+      })}
+    </div>
+  </section>
+  <div class="partidas">
+    <section id="coleccion-1">
+      <h2>Mis <em>rachas.</em></h2>
+      <dl>
+        {rachas.elementos.map(racha => (
+          <div><dt>{racha.titulo}</dt><dd>{racha.detalle}</dd></div>
+        ))}
+      </dl>
+    </section>
+    <section id="coleccion-2">
+      <h2>Estadísticas <em>de juego.</em></h2>
+      {juegos.elementos.map(juego => (
+        <article class="juego">
+          <img src={juego.imagen} alt="" width="116" height="116" loading="lazy" />
+          <div>
+            <h3>{juego.titulo}</h3>
+            <p>{juego.detalle}</p>
+            <progress max="100" value={juego.progreso} aria-label={'Progreso de ' + juego.titulo}>{juego.progreso} %</progress>
+            <a class="externo" href={juego.url} target="_blank" rel="noreferrer">Ver juego en Google Play ↗</a>
+          </div>
+        </article>
+      ))}
+    </section>
+  </div>
+</div>
+
+<style>
+  .vitrina { --verde: #104b34; --oro: #f0d386; }
+  .jugador {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(13rem, 21vw, 18rem);
+    align-items: center;
+    gap: 1.5rem;
+    margin-block: 1.5rem 2.5rem;
+    padding-inline-end: clamp(.5rem, 3vw, 3.5rem);
+  }
+  .autor {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    font: 500 .95rem/1.3 var(--mono);
+  }
+  .autor img { margin-left: -.3rem; }
+  .autor span { color: var(--acento); }
+  h1 {
+    font: 600 clamp(2.65rem, 6vw, 5rem)/1.04 var(--serif);
+    letter-spacing: -.055em;
+    margin-block: 1rem;
+  }
+  em { font: italic 500 1em/1 var(--serif); }
+  .resumen { font: clamp(1.25rem, 2vw, 1.7rem)/1.3 var(--serif); }
+  .externo {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    min-height: 44px;
+    margin-top: 1rem;
+    color: var(--acento);
+    text-decoration: underline;
+    text-underline-offset: .28em;
+    font-weight: 600;
+  }
+  .externo:hover { color: var(--verde); }
+  .medallon {
+    background: var(--verde);
+    position: relative;
+    border-radius: 50%;
+    aspect-ratio: 1;
+    container-type: inline-size;
+    box-shadow: 0 0 0 2px var(--oro), 0 0 0 3px var(--verde);
+  }
+  .medallon::before {
+    content: '';
+    position: absolute;
+    inset: 2%;
+    background: repeating-conic-gradient(var(--oro) 0deg .8deg, transparent .8deg 6deg);
+    mask: radial-gradient(closest-side, transparent 93%, black 94%);
+    border-radius: 50%;
+  }
+  .medallon img {
+    position: absolute;
+    inset: 7%;
+    width: 86%;
+    height: 86%;
+    border-radius: 50%;
+    border: 2px solid var(--oro);
+  }
+  .medallon span {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    inset: auto 35% -3%;
+    aspect-ratio: 1;
+    isolation: isolate;
+    background: var(--oro);
+    color: white;
+    font: bold 14cqw/1 var(--serif);
+    clip-path: polygon(50% 0, 100% 14%, 100% 71%, 83% 87%, 50% 100%, 17% 87%, 0 71%, 0 14%);
+  }
+  .medallon span::before {
+    content: '';
+    position: absolute;
+    inset: 5%;
+    z-index: -1;
+    background: var(--verde);
+    clip-path: inherit;
+  }
+  nav { border-bottom: 1px solid var(--linea); gap: clamp(.9rem, 3vw, 2rem); }
+  nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 52px;
+    font-weight: 600;
+    border-bottom: 3px solid transparent;
+  }
+  .vitrina:not(:has(section:target)) nav a:first-child,
+  .vitrina:has(#coleccion-0:target) nav a:first-child,
+  .vitrina:has(#coleccion-1:target) nav a:nth-child(2),
+  .vitrina:has(#coleccion-2:target) nav a:last-child { color: var(--acento); border-color: currentColor; }
+  section { padding-block: 1.8rem; }
+  h2 { font: 600 clamp(2rem, 3.6vw, 3.2rem)/1.1 var(--serif); letter-spacing: -.04em; margin-bottom: 1.6rem; }
+  h3 { font: 600 clamp(1.2rem, 1.85vw, 1.6rem)/1.12 var(--serif); letter-spacing: -.025em; }
+  .logros {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    row-gap: 2.5rem;
+    text-align: center;
+  }
+  .logros article { padding-inline: clamp(.75rem, 1.6vw, 1.6rem); }
+  .logros article:not(:nth-child(4n+1)) { border-left: 1px solid var(--linea); }
+  article img { object-fit: contain; }
+  .logros img { width: min(100%, 7.4rem); height: auto; margin-bottom: .45rem; }
+  article p { margin: .65rem auto 0; color: var(--suave); font-size: .94rem; max-width: 29ch; }
+  article strong { color: var(--acento); }
+  progress { display: block; margin: .8rem auto 0; width: min(100%, 12rem); height: .7rem; accent-color: var(--acento); }
+  .partidas {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: clamp(2rem, 7vw, 7rem);
+    border-top: 1px solid var(--tinta);
+  }
+  dl { margin: 0; }
+  dl div { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .7rem; }
+  dl div + div { border-top: 1px solid var(--linea); }
+  dd { margin: 0; font: 600 1.75rem var(--serif); color: var(--verde); white-space: nowrap; }
+  .juego { display: flex; align-items: flex-start; gap: 1.3rem; }
+  .juego img { border-radius: 1rem; }
+  .juego progress { accent-color: var(--verde); margin-inline: 0; }
+  .juego .externo { margin: .25rem 0 0; }
+  @media (max-width: 780px) {
+    .jugador { grid-template-columns: 1fr 10rem; }
+    .logros { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .logros article:nth-child(odd) { border-left: 0; }
+    .partidas { grid-template-columns: 1fr; gap: 0; }
+    .partidas section + section { border-top: 1px solid var(--linea); }
+  }
+  @media (max-width: 580px) {
+    .jugador { position: relative; padding: 0; margin-bottom: 1.5rem; display: block; }
+    .autor { font-size: .8rem; gap: .4rem; }
+    .autor img { width: 1.65rem; height: 1.65rem; }
+    h1 { font-size: 9.25vw; max-width: 58%; margin-bottom: clamp(1.6rem, 8vw, 3rem); }
+    .medallon { position: absolute; right: .25rem; top: .15rem; width: 31vw; }
+    .resumen { font-size: 1.18rem; text-wrap: balance; }
+    .externo { font-size: .95rem; margin-top: .5rem; }
+    .logros article { padding-inline: .5rem; }
+    .logros article:nth-child(odd) { padding-left: 0; }
+    .logros article:nth-child(even) { padding-right: 0; }
+    .logros img { max-width: 5.6rem; }
+    article p { font-size: .88rem; }
+    .juego { gap: .75rem; }
+    .juego img { width: 20vw; height: 20vw; }
+    .juego .externo, nav { font-size: .86rem; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .medallon::before { animation: giro 1.25s cubic-bezier(.16,1,.3,1); }
+    .medallon span, .logros img { animation: entrada .53s var(--demora, .14s) backwards; }
+    .logros img { transition: transform .25s ease; }
+    .logros article:hover img { transform: translateY(-.35rem) rotate(-4deg); }
+  }
+  @keyframes giro { from { transform: rotate(-70deg); } }
+  @keyframes entrada { from { opacity: 0; transform: translateY(.65rem) scale(.87); } }
+</style>

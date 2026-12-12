@@ -1,0 +1,271 @@
+---
+import ajedrez from '../data/ajedrez.json';
+import type { Perfil } from '../data/perfiles';
+
+interface Props { perfil: Perfil }
+const { perfil } = Astro.props;
+const fechaVisible = new Intl.DateTimeFormat('es-AR', {
+  day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
+});
+const fechaCompleta = new Intl.DateTimeFormat('es-AR', { dateStyle: 'long', timeZone: 'UTC' });
+const iconos: Record<string, string> = {
+  Rapid: 'M10 2h4M12 2v3M12 14l3-5M4 6l2 2M21 14a9 9 0 1 1-18 0 9 9 0 1 1 18 0Z',
+  Bullet: 'M2 9h5M1 12h5M3 15h4M9 8h5q5 0 8 4-3 4-8 4H9ZM12 8v8',
+  Blitz: 'M14 2 5 14h6l-1 8 9-12h-6Z',
+};
+---
+<div class="ajedrez">
+  <div class="portada-ajedrez">
+    <div class="cuenta">
+      <img src={perfil.imagen} alt="" width="68" height="68"/>
+      <div>
+        <strong>{perfil.usuario}</strong>
+        <a href={perfil.url} target="_blank" rel="noreferrer">Ver mi perfil</a>
+      </div>
+    </div>
+    <h1>{perfil.nombre}<em>.</em></h1>
+    <p class="resumen">{perfil.resumen}</p>
+    <img class="grabado" src="/media/arte/ajedrez.png" alt="" width="1536" height="1024" fetchpriority="high" />
+    <p class="cantidad"><em>{ajedrez.partidas.length}</em> partidas<em>.</em></p>
+    <dl id="coleccion-0" aria-label="Ritmos">
+      {ajedrez.ritmos.map(ritmo => (
+        <div>
+          <dt>
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill={ritmo.titulo === 'Blitz' ? 'currentColor' : 'none'}
+              stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d={iconos[ritmo.titulo]} />
+            </svg>
+            <span>{ritmo.titulo}</span>
+          </dt>
+          <dd><strong>{ritmo.detalle.split(' ')[0]}</strong> Elo</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+  <section id="coleccion-1" aria-labelledby="titulo-partidas">
+    <div class="archivo">
+      <h2 id="titulo-partidas" tabindex="-1">Partidas</h2>
+      <label hidden>
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+        </svg>
+        <input type="search" id="buscar-partidas" placeholder="Jugador o fecha…" aria-label="Buscar por jugador o fecha" />
+      </label>
+    </div>
+    <p id="resultado-partidas" role="status"></p>
+    <div class="encuentros">
+      {ajedrez.partidas.map(partida => {
+        const [blancas, negras] = partida.titulo.split(' — ');
+        const fecha = new Date(partida.fecha * 1000);
+        const iso = fecha.toISOString().slice(0, 10);
+        const corta = fechaVisible.format(fecha).replaceAll(' de ', ' ');
+        const conBarras = iso.split('-').reverse().join('/');
+        const local = fecha.toLocaleDateString('es-AR', { timeZone: 'UTC' });
+        const color = blancas === perfil.usuario ? 'blancas' : 'negras';
+        return (
+          <details data-partida={[partida.titulo, corta, fechaCompleta.format(fecha), iso, conBarras, local].join(' ')}>
+            <summary>
+              <span class="peon" role="img" aria-label={'Jugué con ' + color} title={'Jugué con ' + color}>
+                {color === 'blancas' ? '♙' : '♟︎'}
+              </span>
+              <strong>{blancas}</strong>
+              <i>vs.</i>
+              <strong>{negras}</strong>
+              <time datetime={iso}>{corta}</time>
+              <span class="accion"><span>Ver jugadas</span><span>Ocultar jugadas</span></span>
+            </summary>
+            <div class="jugadas">
+              <p>{partida.detalle}</p>
+              <a href={partida.url} target="_blank" rel="noreferrer">Abrir partida en Chess.com</a>
+            </div>
+          </details>
+        );
+      })}
+    </div>
+    <nav aria-label="Páginas de partidas" hidden>
+      <button type="button" data-anterior>Anterior</button>
+      <select aria-label="Página de partidas"></select>
+      <button type="button" data-siguiente>Siguiente</button>
+    </nav>
+  </section>
+</div>
+
+<script>
+  const buscador = document.querySelector<HTMLInputElement>('#buscar-partidas');
+  if (buscador) {
+    const archivo = document.querySelector<HTMLElement>('.ajedrez #coleccion-1')!;
+    const porPagina = 12;
+    const partidas = Array.from(archivo.querySelectorAll<HTMLDetailsElement>('[data-partida]'));
+    const estado = archivo.querySelector<HTMLElement>('#resultado-partidas')!;
+    const controles = archivo.querySelector('nav')!;
+    const selector = controles.querySelector('select')!;
+    const anterior = controles.querySelector<HTMLButtonElement>('[data-anterior]')!;
+    const siguiente = controles.querySelector<HTMLButtonElement>('[data-siguiente]')!;
+    let pagina = 0;
+    let filtradas = partidas;
+
+    function irA(indice: number, enfocar = true) {
+      pagina = indice;
+      const inicio = indice * porPagina;
+      const visibles = filtradas.slice(inicio, inicio + porPagina);
+      partidas.forEach(partida => {
+        partida.hidden = !visibles.includes(partida);
+        if (partida.hidden) partida.open = false;
+      });
+      selector.selectedIndex = indice;
+      anterior.disabled = indice === 0;
+      siguiente.disabled = inicio + porPagina >= filtradas.length;
+      estado.textContent = filtradas.length
+        ? (inicio + 1) + '–' + (inicio + visibles.length) + ' de ' + filtradas.length
+        : 'No encontré partidas con ese jugador o fecha.';
+      if (enfocar) {
+        archivo.querySelector('h2')!.focus({ preventScroll: true });
+        archivo.scrollIntoView({ block: 'start' });
+      }
+    }
+
+    function filtrar() {
+      const terminos = buscador!.value.trim().toLocaleLowerCase('es').split(/\s+/);
+      filtradas = partidas.filter(partida => {
+        const texto = partida.dataset.partida!.toLocaleLowerCase('es');
+        return terminos.every(termino => texto.includes(termino));
+      });
+      const total = Math.ceil(filtradas.length / porPagina);
+      selector.replaceChildren();
+      for (let i = 1; i <= total; i++) selector.add(new Option(i + ' de ' + total, String(i)));
+      controles.hidden = total <= 1;
+      irA(0, false);
+    }
+
+    archivo.querySelector('label')!.hidden = false;
+    buscador.addEventListener('input', filtrar);
+    anterior.addEventListener('click', () => irA(pagina - 1));
+    siguiente.addEventListener('click', () => irA(pagina + 1));
+    selector.addEventListener('change', () => irA(selector.selectedIndex));
+    filtrar();
+  }
+</script>
+
+<style>
+  .ajedrez { --vino: #800025; }
+  [hidden] { display: none !important; }
+  .portada-ajedrez {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    padding-block: clamp(1rem, 2vw, 2rem);
+  }
+  .cuenta { display: flex; gap: 1rem; align-items: center; font-size: clamp(1rem, 1.5vw, 1.25rem); }
+  .cuenta img { border-radius: 50%; object-fit: cover; }
+  .cuenta strong { display: block; }
+  a { color: var(--vino); text-decoration: underline; text-underline-offset: .18em; font-size: 1rem; }
+  a:hover { color: var(--tinta); }
+  h1, h2, .cantidad { font-family: var(--serif); font-weight: 700; letter-spacing: -.055em; line-height: 1.1; }
+  h1 { font-size: clamp(3.25rem, 7.5vw, 6.3rem); margin: .7rem 0; }
+  h2 { font-size: clamp(2.6rem, 4.4vw, 3.7rem); margin: 0; }
+  em { color: var(--vino); font: inherit; }
+  .resumen { font-size: clamp(1rem, 1.5vw, 1.25rem); max-width: 42ch; line-height: 1.4; text-wrap: balance; }
+  .grabado {
+    grid-area: 1 / 2 / 6 / 3;
+    width: 108%;
+    justify-self: end;
+    height: auto;
+    mix-blend-mode: multiply;
+    mask-image: linear-gradient(90deg, transparent, #000 7%, #000 92%, transparent), linear-gradient(transparent, #000 3%, #000 96%, transparent);
+    mask-composite: intersect;
+    pointer-events: none;
+  }
+  .cantidad { font-size: clamp(2.6rem, 4.8vw, 4rem); margin-block: 1.3rem; }
+  .cantidad em:first-child { font-size: 1.18em; }
+  dl {
+    display: flex;
+    justify-content: space-between;
+    gap: .8rem;
+    max-width: 34rem;
+    margin: 0;
+    line-height: 1.2;
+    font-size: clamp(1rem, 1.55vw, 1.25rem);
+  }
+  dl div { display: grid; grid-template-columns: auto auto; column-gap: .8rem; align-items: center; }
+  dt { display: contents; font-weight: 700; }
+  dt svg { grid-row: span 2; width: clamp(2rem, 3.3vw, 3rem); color: var(--vino); }
+  dd { grid-column: 2; margin: 0; }
+  dd strong { color: var(--vino); }
+  section { padding-top: 1rem; }
+  .archivo { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: .75rem; }
+  label { position: relative; width: min(100%, 23rem); }
+  label svg { position: absolute; top: 50%; left: 1rem; transform: translateY(-50%); }
+  input { min-height: 44px; border-radius: 2rem; border-color: #ada297; background: transparent; padding: .6rem 1rem .6rem 3rem; }
+  input::placeholder { color: var(--suave); }
+  #resultado-partidas { color: var(--suave); font: .85rem/1.3 var(--mono); margin-bottom: .6rem; }
+  summary {
+    display: grid;
+    align-items: center;
+    grid-template-columns: 1.7rem 1fr 2.8rem 1.15fr 9rem 10rem;
+    column-gap: 1.25rem;
+    min-height: 48px;
+    padding-block: .45rem;
+    font: 500 clamp(1rem, 1.45vw, 1.2rem)/1.3 var(--serif);
+    list-style: none;
+    overflow-wrap: anywhere;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary strong { font-weight: 700; }
+  .peon { font: 1.6rem/1 'Segoe UI Symbol', 'Apple Symbols', sans-serif; color: var(--vino); }
+  .accion { color: var(--vino); text-align: right; }
+  .accion span:last-child, [open] .accion span:first-child { display: none; }
+  [open] .accion span:last-child { display: inline; }
+  summary:hover .accion, [open] .accion { text-decoration: underline; text-underline-offset: .22em; }
+  time { font-family: 'DM Sans', sans-serif; font-size: .94em; font-variant-numeric: tabular-nums; }
+  .jugadas { margin: .4rem 0 1rem 3rem; background: var(--panel); padding: 1rem 1.3rem; border-radius: .6rem; }
+  .jugadas p { max-width: 85ch; font: 1rem/1.8 var(--mono); overflow-wrap: anywhere; }
+  .jugadas a { display: inline-block; margin-top: .65rem; }
+  nav { justify-content: center; gap: 1.1rem; margin-top: 1.6rem; }
+  nav button, select { min-height: 44px; padding: .4rem 1rem; color: var(--tinta); background: transparent; font: inherit; }
+  nav button { border: 0; font-weight: 650; }
+  nav button:enabled:hover { color: var(--vino); }
+  nav button:disabled { color: var(--suave); opacity: .7; cursor: default; }
+  select { cursor: pointer; border: 1px solid #ada297; border-radius: .55rem; }
+  @media (max-width: 960px) {
+    summary { grid-template-columns: 1.6rem 1fr 1.6rem 1fr 6rem 8rem; column-gap: .7rem; }
+    dl div { column-gap: .45rem; }
+    .grabado { width: 102%; }
+  }
+  @media (max-width: 765px) {
+    .portada-ajedrez { grid-template-columns: 1.15fr 1fr; }
+    .grabado { grid-area: 1 / 2 / 4 / 3; width: 106%; }
+    .cantidad, dl { grid-column: 1 / -1; }
+    .cuenta { gap: .6rem; font-size: .95rem; }
+    .cuenta img { width: 46px; height: 46px; }
+    .cuenta a { font-size: .92rem; }
+    .archivo { display: grid; grid-template-columns: minmax(0, 1fr); }
+    label { width: 100%; }
+    summary { grid-template-columns: 1.3rem 1fr 1fr; gap: .4rem .7rem; padding-block: .85rem; }
+    .peon { grid-row: 1 / 3; }
+    summary i { grid-area: 2 / 2; color: var(--suave); }
+    summary strong { grid-column: 2 / 4; }
+    summary strong:last-of-type { grid-row: 2; padding-left: 1.7rem; }
+    time { grid-column: 2; }
+    .accion { font-size: .95rem; }
+    .jugadas { margin-left: 0; }
+    .jugadas p { font-size: .92rem; }
+  }
+  @media (max-width: 540px) {
+    .portada-ajedrez { grid-template-columns: 1fr; }
+    h1 { font-size: 15vw; }
+    .resumen { text-wrap: wrap; }
+    .grabado { grid-area: 4 / 1; width: min(100%, 22rem); margin-top: 1rem; justify-self: center; }
+    .cantidad { font-size: 10vw; margin: .65rem 0 1rem; }
+    dl { gap: .4rem; font-size: .94rem; }
+    dl div { column-gap: .3rem; }
+    dt svg { width: 1.6rem; }
+    nav { gap: .55rem; font-size: .93rem; }
+    nav button, select { padding-inline: .42rem; }
+    summary { grid-template-columns: 1.3rem 1fr 1.15fr; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .grabado { animation: revelar .8s cubic-bezier(.18,.84,.33,1); }
+    details[open] .jugadas { animation: revelar .25s ease-out; }
+  }
+  @keyframes revelar { from { opacity: .3; transform: translateY(.6rem); } }
+</style>

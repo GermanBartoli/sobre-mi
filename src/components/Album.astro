@@ -1,0 +1,231 @@
+---
+const fotos = [
+  { id: 1, pie: 'Reunión del equipo por videollamada' },
+  { id: 3, pie: 'Foto de todo el equipo en blanco y negro' },
+  { id: 8, pie: 'Encuentro del equipo en Fidelitytools' },
+  { id: 5, pie: 'La mesa de trabajo en la oficina', encuadre: '31%' },
+  { id: 6, pie: 'Recuerdos del almuerzo y la oficina' },
+  { id: 2, pie: 'Retrato en grupo con mis compañeros' },
+  { id: 7, pie: 'Almuerzo con el equipo en el patio', encuadre: '48%' },
+  { id: 4, pie: 'Trabajando juntos en la oficina' },
+].map(foto => ({ ...foto, src: '/media/equipo/equipo-' + foto.id + '.jpg' }));
+const inicial = fotos.findIndex(foto => foto.id === 7);
+const numero = (n: number) => String(n).padStart(2, '0');
+---
+<section id="album-equipo" aria-labelledby="titulo-equipo" aria-roledescription="carrusel" data-inicial={inicial}>
+  <h2 id="titulo-equipo" class="titulo-editorial">Fuera del <em>editor.</em></h2>
+  <p class="subtitulo">Con el equipo de Fidelitytools</p>
+  <div class="mesa" data-deslizar>
+    {fotos.map(({ src, pie, encuadre }, i) => (
+      <a class="copia" href={src} data-posicion={(i - inicial + fotos.length) % fotos.length}
+        style={{ '--encuadre': encuadre ?? '50%' }}
+        aria-label={i === inicial ? 'Ampliar foto. ' + pie : 'Mostrar foto. ' + pie}
+        aria-haspopup={i === inicial ? 'dialog' : undefined}>
+        <img src={src} alt={pie} loading="lazy" decoding="async" draggable="false" />
+      </a>
+    ))}
+    <div class="negativos" aria-hidden="true">
+      {fotos.slice(0, 3).map(({ src }, i) => (
+        <span><img src={src} alt="" loading="lazy" draggable="false" />0{numero(i + 1)}</span>
+      ))}
+    </div>
+  </div>
+  <div class="pase">
+    <button type="button" data-paso="-1" aria-label="Foto anterior">←</button>
+    <span aria-live="polite" aria-atomic="true">{numero(inicial + 1)} / {numero(fotos.length)}</span>
+    <button type="button" data-paso="1" aria-label="Foto siguiente">→</button>
+  </div>
+  <dialog id="visor-equipo" aria-label="Foto ampliada del equipo" closedby="any">
+    <form method="dialog"><button autofocus aria-label="Cerrar foto">×</button></form>
+    <img class="ampliada" data-deslizar alt="" draggable="false" />
+    <div class="pase">
+      <button type="button" data-paso="-1" aria-label="Foto anterior">←</button>
+      <span aria-live="polite" aria-atomic="true">{numero(inicial + 1)} / {numero(fotos.length)}</span>
+      <button type="button" data-paso="1" aria-label="Foto siguiente">→</button>
+    </div>
+  </dialog>
+</section>
+
+<script>
+  const album = document.querySelector<HTMLElement>('#album-equipo')!;
+  const copias = [...album.querySelectorAll<HTMLAnchorElement>('.copia')];
+  const visor = album.querySelector<HTMLDialogElement>('#visor-equipo')!;
+  const ampliada = visor.querySelector<HTMLImageElement>('.ampliada')!;
+  const reducir = matchMedia('(prefers-reduced-motion: reduce)');
+  let actual = Number(album.dataset.inicial);
+
+  function ampliar() {
+    ampliada.src = copias[actual].href;
+    ampliada.alt = copias[actual].querySelector('img')!.alt;
+  }
+
+  function pasar(paso: number) {
+    const enfocado = copias.some(copia => copia === document.activeElement);
+    const total = copias.length;
+    actual = (actual + paso + total) % total;
+    copias.forEach((copia, i) => {
+      copia.dataset.posicion = String((i - actual + total) % total);
+      copia.ariaLabel = (i === actual ? 'Ampliar foto. ' : 'Mostrar foto. ') + copia.querySelector('img')!.alt;
+      copia.ariaHasPopup = i === actual ? 'dialog' : null;
+    });
+    const numero = (n: number) => String(n).padStart(2, '0');
+    album.querySelectorAll('.pase span').forEach(contador => {
+      contador.textContent = numero(actual + 1) + ' / ' + numero(total);
+    });
+    if (visor.open) ampliar();
+    if (enfocado) copias[actual].focus({ preventScroll: true });
+    if (!reducir.matches) {
+      (visor.open ? ampliada : copias[actual]).animate(
+        [{ opacity: .5, translate: (paso > 0 ? '7%' : '-7%') + ' 0' }, { opacity: 1, translate: '0 0' }],
+        { duration: 360, easing: 'cubic-bezier(.2,.7,.2,1)' },
+      );
+    }
+  }
+
+  copias.forEach((copia, i) => copia.addEventListener('click', evento => {
+    if (evento.metaKey || evento.ctrlKey || evento.shiftKey || evento.altKey) return;
+    evento.preventDefault();
+    if (i !== actual) return pasar(copia.dataset.posicion === '1' ? 1 : -1);
+    ampliar();
+    visor.showModal();
+  }));
+  album.querySelectorAll<HTMLButtonElement>('[data-paso]').forEach(boton => {
+    boton.addEventListener('click', () => pasar(Number(boton.dataset.paso)));
+  });
+  album.addEventListener('keydown', evento => {
+    if (evento.altKey || evento.ctrlKey || evento.metaKey) return;
+    if (evento.key !== 'ArrowRight' && evento.key !== 'ArrowLeft') return;
+    evento.preventDefault();
+    pasar(evento.key === 'ArrowRight' ? 1 : -1);
+  });
+  visor.addEventListener('click', evento => {
+    if (evento.target === visor) visor.close();
+  });
+  visor.addEventListener('close', () => copias[actual].focus({ preventScroll: true }));
+
+  album.querySelectorAll<HTMLElement>('[data-deslizar]').forEach(zona => {
+    let inicio: Touch | undefined;
+    zona.addEventListener('touchstart', evento => {
+      inicio = evento.touches.length === 1 ? evento.touches[0] : undefined;
+    }, { passive: true });
+    zona.addEventListener('touchend', evento => {
+      if (!inicio) return;
+      const x = evento.changedTouches[0].clientX - inicio.clientX;
+      const y = evento.changedTouches[0].clientY - inicio.clientY;
+      inicio = undefined;
+      if (Math.abs(x) < 40 || Math.abs(x) < 1.4 * Math.abs(y)) return;
+      evento.preventDefault();
+      pasar(x < 0 ? 1 : -1);
+    }, { passive: false });
+  });
+</script>
+
+<style>
+  #titulo-equipo { margin-bottom: .4rem; }
+  .subtitulo { font-size: clamp(1rem, 2.05vw, 1.8rem); letter-spacing: -.025em; }
+  .mesa {
+    position: relative;
+    aspect-ratio: 2.42;
+    margin-block: clamp(2rem, 3.8vw, 3.8rem) clamp(1.6rem, 3vw, 3rem);
+    isolation: isolate;
+    container-type: inline-size;
+  }
+  [data-deslizar] { touch-action: pan-y pinch-zoom; user-select: none; }
+  .copia, .negativos {
+    position: absolute;
+    background: #fffdf8;
+    padding: max(3px, .65cqw);
+    box-shadow: 0 .6cqw .7cqw -.28cqw #37200f50, 0 1cqw 2.2cqw -.75cqw #38231538;
+  }
+  .copia { display: none; }
+  .copia[data-posicion="0"] {
+    display: block;
+    top: 0;
+    left: 22%;
+    width: 56%;
+    aspect-ratio: 1.5;
+    rotate: -2.4deg;
+    z-index: 1;
+    cursor: zoom-in;
+  }
+  .copia[data-posicion="7"], .copia[data-posicion="1"] {
+    display: block;
+    width: 24.5%;
+    aspect-ratio: 1.1;
+  }
+  .copia[data-posicion="7"] { top: 12%; left: 0; rotate: -7deg; }
+  .copia[data-posicion="1"] { top: 22%; right: 0; rotate: 6.5deg; z-index: 2; }
+  .mesa img { width: 100%; height: 100%; object-fit: cover; object-position: 50% var(--encuadre, 50%); display: block; }
+  .copia[data-posicion="7"] img, .negativos img { filter: grayscale(1); }
+  .copia::before, .negativos::before {
+    content: "";
+    position: absolute;
+    width: 35%;
+    height: clamp(8px, 2.45cqw, 35px);
+    left: 29%;
+    top: 0;
+    z-index: 1;
+    transform: translateY(-40%) rotate(-2deg);
+    background: repeating-linear-gradient(177deg, #eee5d921, #b3a18312 .065rem, transparent .12rem), #e1d6c4c9;
+    clip-path: polygon(0 0, 98% 1%, 100% 12%, 99% 29%, 100% 57%, 99% 63%, 100% 99%, 1% 100%, 0 81%, 1% 58%, 0 40%, 1% 26%);
+    box-shadow: inset 0 1px 0 #fff6;
+  }
+  .copia[data-posicion="0"]::before { left: 21%; width: 18%; }
+  .negativos {
+    bottom: 0;
+    left: 4%;
+    width: 29%;
+    rotate: 6deg;
+    display: flex;
+    z-index: 3;
+    background: #201f20;
+    color: white;
+    gap: .45cqw;
+    padding: .8cqw .45cqw .2cqw;
+    pointer-events: none;
+    font: .78cqw/1.5 var(--mono, monospace);
+  }
+  .negativos::before { left: 32%; transform: translateY(-50%) rotate(5deg); }
+  .negativos span { flex: 1; min-width: 0; }
+  .negativos img { aspect-ratio: 1.55; height: auto; opacity: .9; }
+  .pase { display: flex; align-items: center; justify-content: center; gap: clamp(.6rem, 3vw, 2.5rem); }
+  .pase span { white-space: pre; font: clamp(.95rem, 1.6vw, 1.35rem)/1 var(--mono, monospace); }
+  .pase::before, .pase::after { content: ""; flex: 1; height: 1px; background: currentColor; opacity: .72; }
+  .pase button, form button {
+    background: transparent;
+    color: inherit;
+    border: 0;
+    padding: 0;
+    font: 400 2.1rem/1 'DM Sans', sans-serif;
+    min-width: 48px;
+    min-height: 48px;
+  }
+  .pase button:hover, form button:hover { color: var(--acento); }
+  #visor-equipo {
+    width: fit-content;
+    max-width: 94vw;
+    max-height: 96dvh;
+    background: transparent;
+    color: white;
+    overflow: visible;
+  }
+  #visor-equipo::backdrop { background: rgb(10 8 8 / 94%); }
+  #visor-equipo button:hover { color: #edb1c1; }
+  #visor-equipo :focus-visible { outline-color: white; }
+  #visor-equipo form { display: flex; justify-content: end; }
+  .ampliada { display: block; max-width: 94vw; max-height: calc(94dvh - 104px); margin: auto; }
+  :global(html:has(#visor-equipo[open])) { overflow: hidden; }
+  @media (prefers-reduced-motion: no-preference) and (hover: hover) {
+    .copia, button { transition: translate .28s ease, rotate .34s ease, scale .28s ease; }
+    .copia:hover { translate: 0 -2%; scale: 1.035; rotate: 0deg; z-index: 4; }
+    .pase button:hover { scale: 1.2; }
+  }
+  @media (max-width: 42rem) {
+    .mesa { aspect-ratio: 1.45; }
+    .copia[data-posicion="0"] { width: 74%; left: 13%; aspect-ratio: 1.25; }
+    .copia[data-posicion="7"], .copia[data-posicion="1"] { width: 32%; aspect-ratio: .88; }
+    .copia[data-posicion="1"] { top: 36%; width: 26%; }
+    .negativos { width: 42%; bottom: 1%; font-size: 1.65cqw; }
+    .copia::before, .negativos::before { height: 4.4cqw; }
+  }
+</style>

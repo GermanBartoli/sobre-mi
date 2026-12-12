@@ -1,0 +1,316 @@
+---
+import actividad from '../data/actividad.json';
+import type { Perfil } from '../data/perfiles';
+
+interface Props { perfil: Perfil }
+const { perfil } = Astro.props;
+
+const numero = new Intl.NumberFormat('es-AR', { maximumFractionDigits: 2, useGrouping: 'always' });
+const porcentaje = (valor: number) => (valor === 0 ? '< 0,01' : numero.format(valor)) + ' %';
+const duracion = (segundos: number) => {
+  if (segundos < 60) return Math.round(segundos) + ' s';
+  if (segundos < 3600) return Math.round(segundos / 60) + ' min';
+  return numero.format(Math.round(segundos / 3600)) + ' h';
+};
+const paleta = ['#8d304e', '#785194', '#1a6575', '#d6a636', '#707273', '#c6bfb7'];
+const grupos = actividad.map(({ label, items }) => {
+  const filas = items.map((dato, i) => ({
+    nombre: dato.name === 'Other' ? 'Otros' : dato.name,
+    porcentaje: dato.percent,
+    segundos: 'seconds' in dato ? dato.seconds : undefined,
+    color: paleta[Math.min(i, paleta.length - 1)],
+  }));
+  // Cada categoría reparte el mismo tiempo. Los modelos solo informan porcentajes.
+  const segundos = filas.reduce((total, fila) => total + (fila.segundos ?? 0), 0);
+  const leyenda = filas.slice(0, 5);
+  if (filas.length > 5) {
+    const resto = 100 - leyenda.reduce((suma, fila) => suma + fila.porcentaje, 0);
+    leyenda.push({ nombre: 'Resto', porcentaje: resto, color: paleta[5], segundos: undefined });
+  }
+  let inicio = 0;
+  const sectores = leyenda.map((fila, i) => {
+    const fin = i === leyenda.length - 1 ? 100 : inicio + fila.porcentaje;
+    const sector = fila.color + ' ' + inicio + '% ' + fin + '%';
+    inicio = fin;
+    return sector;
+  });
+  return { titulo: label, filas, leyenda, segundos, sectores };
+});
+---
+<div class="actividad">
+  <div class="informe">
+    <div>
+      <p class="autor">{perfil.categoria} <span>/</span> {perfil.usuario}</p>
+      <h1>Waka<em>Time.</em></h1>
+      <p class="resumen">{perfil.resumen}</p>
+      <a class="externo" href={perfil.url} target="_blank" rel="noreferrer">
+        <img src="/media/perfiles/wakatime.png" width="24" height="24" alt="" />
+        Ver perfil <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+    {grupos.map((grupo, i) => (
+      <figure class="grafico" hidden={i !== 0} aria-label={'Distribución por ' + grupo.titulo.toLowerCase()}>
+        <div class="anillo" style={{ background: 'conic-gradient(' + grupo.sectores.join(',') + ')' }}>
+          <strong>{grupo.segundos ? duracion(grupo.segundos) : grupo.filas.length}</strong>
+          <span>{grupo.segundos ? 'Tiempo total' : 'Modelos de IA'}</span>
+        </div>
+        <ul>
+          {grupo.leyenda.map(fila => (
+            <li style={{ '--tono': fila.color }}>
+              <span>{fila.nombre}</span><b>{porcentaje(fila.porcentaje)}</b>
+            </li>
+          ))}
+        </ul>
+      </figure>
+    ))}
+  </div>
+  <div class="herramientas">
+    <nav aria-label="Actividad de programación">
+      {grupos.map((grupo, i) => (
+        <a href={'#coleccion-' + i} aria-controls={'coleccion-' + i} id={'categoria-' + i}>
+          {grupo.titulo}<span hidden></span>
+        </a>
+      ))}
+    </nav>
+    <label hidden>
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+      </svg>
+      <input id="buscar-actividad" type="search" aria-label="Buscar en WakaTime" placeholder="Buscar en WakaTime…" />
+    </label>
+  </div>
+  <p class="resultado" role="status" hidden></p>
+  {grupos.map((grupo, i) => (
+    <section id={'coleccion-' + i} aria-labelledby={'categoria-' + i}>
+      <h2>{grupo.titulo}</h2>
+      <ol class:list={[{ porcentajes: !grupo.segundos }]}>
+        {grupo.filas.map((fila, indice) => (
+          <li data-nombre={fila.nombre} style={{ '--tono': fila.color, '--ancho': fila.porcentaje + '%' }}>
+            <span class="orden" aria-hidden="true">{String(indice + 1).padStart(2, '0')}</span>
+            <strong>{fila.nombre}</strong>
+            <span class="medida" aria-hidden="true"></span>
+            <span>{porcentaje(fila.porcentaje)}</span>
+            {fila.segundos !== undefined && <span>{duracion(fila.segundos)}</span>}
+          </li>
+        ))}
+      </ol>
+    </section>
+  ))}
+</div>
+
+<script>
+  const informe = document.querySelector<HTMLElement>('.actividad');
+  if (informe) {
+    const enlaces = Array.from(informe.querySelectorAll<HTMLAnchorElement>('nav a'));
+    const graficos = informe.querySelectorAll('figure');
+    const secciones = informe.querySelectorAll('section');
+    const buscador = informe.querySelector<HTMLInputElement>('#buscar-actividad')!;
+    const resultado = informe.querySelector<HTMLElement>('.resultado')!;
+    let activa = 0;
+
+    function mostrar(indice: number) {
+      activa = indice;
+      enlaces.forEach((enlace, i) => {
+        enlace.setAttribute('aria-selected', String(i === activa));
+        enlace.tabIndex = i === activa ? 0 : -1;
+        graficos[i].hidden = secciones[i].hidden = i !== activa;
+      });
+    }
+
+    function desdeEnlace() {
+      buscador.value = '';
+      filtrar();
+      mostrar(Math.max(0, enlaces.findIndex(enlace => enlace.hash === location.hash)));
+    }
+
+    function elegir(indice: number) {
+      mostrar(indice);
+      history.replaceState(history.state, '', enlaces[indice].hash);
+      filtrar(false);
+    }
+
+    function filtrar(saltar = true) {
+      const filtro = buscador.value.trim().toLocaleLowerCase('es');
+      const cantidades = Array.from(secciones, (seccion, i) => {
+        let visibles = 0;
+        seccion.querySelectorAll<HTMLElement>('[data-nombre]').forEach(fila => {
+          fila.hidden = !fila.dataset.nombre!.toLocaleLowerCase('es').includes(filtro);
+          if (!fila.hidden) visibles++;
+        });
+        const contador = enlaces[i].querySelector('span')!;
+        contador.hidden = !filtro;
+        contador.textContent = ' (' + visibles + ')';
+        return visibles;
+      });
+      if (saltar && !cantidades[activa] && cantidades.some(Boolean)) mostrar(cantidades.findIndex(Boolean));
+      const total = cantidades.reduce((suma, n) => suma + n, 0);
+      resultado.hidden = !filtro;
+      resultado.textContent = total ? 'Coincidencias en esta categoría: ' + cantidades[activa] + ' de ' + total + ' en total.' : 'Sin coincidencias.';
+    }
+
+    informe.classList.add('interactivo');
+    informe.querySelector('label')!.hidden = false;
+    informe.querySelector('nav')!.setAttribute('role', 'tablist');
+    enlaces.forEach((enlace, i) => {
+      enlace.setAttribute('role', 'tab');
+      secciones[i].setAttribute('role', 'tabpanel');
+      secciones[i].tabIndex = 0;
+      enlace.addEventListener('click', evento => {
+        if (evento.ctrlKey || evento.metaKey || evento.shiftKey || evento.altKey) return;
+        evento.preventDefault();
+        elegir(i);
+      });
+      enlace.addEventListener('keydown', evento => {
+        const siguiente = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: enlaces.length - 1 }[evento.key];
+        if (siguiente === undefined) return;
+        evento.preventDefault();
+        elegir((siguiente + enlaces.length) % enlaces.length);
+        enlaces[activa].focus();
+      });
+    });
+    buscador.addEventListener('input', () => filtrar());
+    window.addEventListener('hashchange', desdeEnlace);
+    desdeEnlace();
+  }
+</script>
+
+<style>
+  [hidden] { display: none !important; }
+  .informe {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    align-items: center;
+    margin-block: clamp(2rem, 4vw, 3.5rem);
+    gap: 2rem;
+  }
+  .autor { font: 500 .9rem/1.4 var(--mono); }
+  .autor span { color: var(--acento); padding-inline: .25rem; }
+  h1 { font: 600 clamp(3rem, 7vw, 5.8rem)/1 var(--serif); letter-spacing: -.055em; margin-block: 1rem; }
+  em { font: italic 500 1em/1 var(--serif); }
+  .resumen { font: italic clamp(1.35rem, 1.9vw, 1.8rem)/1.24 var(--serif); max-width: 29ch; }
+  .externo {
+    display: inline-flex;
+    align-items: center;
+    gap: .75rem;
+    background: var(--tinta);
+    color: white;
+    border-radius: .35rem;
+    padding: .85rem 1.2rem;
+    margin-top: 1.5rem;
+    font-weight: 600;
+  }
+  .externo img { border-radius: 50%; filter: invert(); mix-blend-mode: lighten; }
+  .externo:hover { background: var(--acento); }
+  .grafico {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(14rem, .95fr);
+    align-items: center;
+    gap: clamp(1rem, 2vw, 2.3rem);
+    padding-left: clamp(1rem, 3vw, 3rem);
+    border-left: 1px solid var(--linea);
+  }
+  .anillo {
+    display: flex;
+    position: relative;
+    isolation: isolate;
+    container-type: inline-size;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    font-family: var(--serif);
+  }
+  .anillo::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 15%;
+    border-radius: 50%;
+    background: var(--fondo);
+  }
+  .anillo strong { font-size: 16cqw; line-height: 1.1; letter-spacing: -.04em; }
+  .anillo span { font-size: 7.3cqw; font-style: italic; }
+  ul, ol { list-style: none; margin: 0; padding: 0; font-variant-numeric: tabular-nums; }
+  ul { display: grid; gap: .7rem; }
+  ul li {
+    display: grid;
+    grid-template-columns: .85rem auto 1fr;
+    gap: .65rem;
+    align-items: center;
+    line-height: 1.25;
+  }
+  ul li::before { content: ''; aspect-ratio: 1; background: var(--tono); border-radius: .12rem; }
+  ul b { text-align: right; font-weight: 500; white-space: nowrap; }
+  .herramientas {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .75rem;
+    padding-block: .7rem;
+    border-block: 1px solid var(--linea);
+  }
+  nav { gap: .3rem clamp(.9rem, 2.6vw, 2.2rem); }
+  nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    border-bottom: 3px solid transparent;
+    font-weight: 600;
+  }
+  nav span { margin-inline-start: .25rem; font-family: var(--mono); font-size: .85rem; }
+  nav [aria-selected="true"] { color: var(--acento); border-color: currentColor; }
+  label { display: block; position: relative; }
+  label svg { position: absolute; left: .8rem; top: 50%; transform: translateY(-50%); }
+  input { min-width: 15.5rem; min-height: 44px; background: transparent; padding: .6rem .8rem .6rem 2.65rem; border-radius: .3rem; }
+  input::placeholder { color: var(--suave); }
+  .resultado { padding-top: 1rem; color: var(--suave); }
+  .interactivo h2 { display: none; }
+  section { padding-top: 1.25rem; }
+  ol li {
+    display: grid;
+    align-items: center;
+    grid-template-columns: 2.2rem minmax(0, 12rem) 1fr 5.5rem 5.5rem;
+    text-align: right;
+    gap: clamp(.65rem, 2vw, 2rem);
+    padding: .85rem 0;
+    border-bottom: 1px solid var(--linea);
+  }
+  .porcentajes li { grid-template-columns: 2.2rem minmax(0, 12rem) 1fr 5.5rem; }
+  ol li:hover { background: var(--panel); }
+  .orden { color: var(--suave); font: .9rem var(--mono); text-align: center; }
+  ol strong { font: 600 1.35rem/1.15 var(--serif); text-align: left; overflow-wrap: anywhere; }
+  .medida, .medida::after { height: .62rem; border-radius: .2rem; display: block; }
+  .medida { background: #e4ded8; }
+  .medida::after { content: ''; width: var(--ancho); background: var(--tono); transform-origin: left; }
+  @media (max-width: 970px) {
+    .informe { grid-template-columns: 1fr; }
+    .grafico { border: 0; padding: 0; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: 2rem; }
+    label { width: 100%; }
+  }
+  @media (max-width: 680px) {
+    .informe { gap: 1.5rem; margin-block: 1.7rem; }
+    .grafico { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 1rem; }
+    ul { gap: .45rem; font-size: .83rem; overflow-wrap: anywhere; }
+    ul li { grid-template-columns: .6rem auto 1fr; gap: .35rem; }
+    nav { gap: .15rem 1rem; font-size: .94rem; }
+    ol li, .porcentajes li { grid-template-columns: 1.3rem 1fr auto auto; gap: .65rem; font-size: .87rem; }
+    ol strong { font-size: 1.1rem; }
+    .medida { grid-row: 2; grid-column: 2 / -1; height: .42rem; }
+    .medida::after { height: .42rem; }
+    .porcentajes li > span:last-child { grid-column: 3 / -1; }
+    section { padding-top: .4rem; }
+  }
+  @media (max-width: 365px) {
+    .grafico { grid-template-columns: 1fr; }
+    .anillo { width: 11rem; margin: auto; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .medida::after { animation: llenar .65s cubic-bezier(.16,1,.3,1); }
+    .anillo { animation: trazar .55s cubic-bezier(.16,1,.3,1); }
+    .externo { transition: background .2s; }
+  }
+  @keyframes llenar { from { transform: scaleX(0); } }
+  @keyframes trazar { from { transform: scale(.94) rotate(-10deg); opacity: .45; } }
+</style>

@@ -1,0 +1,386 @@
+---
+import type { Perfil } from '../data/perfiles';
+
+interface Props { perfil: Perfil }
+const { perfil } = Astro.props;
+const youtube = perfil.id === 'youtube';
+const listas = perfil.id === 'youtube-music';
+const spotify = perfil.id === 'spotify';
+const clips = perfil.id === 'tiktok';
+const elementos = perfil.colecciones?.[0]?.elementos ?? [];
+const primero = elementos[0];
+const buscar = listas ? 'Buscar lista' : 'Buscar video';
+const enlace = youtube ? 'Ver canal' : spotify ? 'Abrir Spotify' : 'Ver perfil';
+const listaSpotify = perfil.embed?.replace('/embed/', '/');
+
+// Estos dos videos del archivo no tienen portada de 1280 px en YouTube.
+const resoluciones: Record<string, string> = { 'N5lNz-4JgM0': 'sddefault', Om4N9JsHPdU: 'hqdefault' };
+function fotoDestacada(imagen = '') {
+  const video = imagen.split('/').at(-2) ?? '';
+  return imagen.replace('hqdefault.jpg', (resoluciones[video] ?? 'maxresdefault') + '.jpg');
+}
+---
+
+<div class:list={['multimedia', perfil.id]}>
+  <div class="apertura">
+    <div class="identidad">
+      <p class="cuenta">
+        <img src={'/media/perfiles/' + perfil.id + '.png'} alt="" width="34" height="34" />
+        {perfil.usuario}
+      </p>
+      <h1>{listas ? <>YouTube <em>Music.</em></> : <>{perfil.nombre}<em>.</em></>}</h1>
+      {!listas && <p class="resumen">
+        {spotify ? <>La <em>playlist</em> que pongo cuando abro el editor.</> : perfil.resumen}
+      </p>}
+      <div class="acciones">
+        <a class="externo" href={perfil.url} target="_blank" rel="noreferrer">
+          {enlace} <span aria-hidden="true">↗</span>
+        </a>
+        {clips && primero?.url && <a class="texto" href={primero.url} target="_blank" rel="noreferrer">
+          Abrir clip en TikTok <span aria-hidden="true">↗</span>
+        </a>}
+      </div>
+    </div>
+
+    {spotify && <a class="vinilo" href="#seleccion" aria-label="Ir al reproductor de la playlist">
+      <img src="/media/musica/vinilo.png" alt="" width="1536" height="1024" fetchpriority="high" />
+    </a>}
+    {listas && <a class="casete" href="#catalogo" aria-label="Ir a las listas públicas">
+      <span class="onda" aria-hidden="true">
+        {Array.from({length: 84}, (_, i) => (
+          <i style={`--alto:${(5 + Math.abs(Math.sin(i * 2.4) * Math.sin(i * 0.13)) * 90).toFixed(1)}%;--demora:-${i % 7 * 90}ms`} />
+        ))}
+      </span>
+      <img src="/media/musica/casete.png" alt="" width="1536" height="1024" fetchpriority="high" />
+    </a>}
+    {clips && elementos.map((clip,i) => (
+      <div class="impresion" id={i === 0 ? "coleccion-0" : undefined}>
+        <a class="foto" href={clip.url} data-reproductor={clip.reproductor} data-titulo={clip.titulo.split(' #')[0] || 'TikTok'}
+          aria-haspopup="dialog" aria-label={'Ver clip de TikTok · ' + clip.titulo}>
+          <span class="retrato-clip">
+            <img src={clip.imagen} alt="" width="1080" height="1920" fetchpriority="high"/>
+            <span class="play" aria-hidden="true"></span>
+          </span>
+          <span class="etiqueta">{clip.titulo}</span>
+        </a>
+      </div>
+    ))}
+    {youtube && primero && <figure class="destacado" data-carrusel>
+      <a class="pelicula-canal" href={primero.url} data-reproductor={primero.reproductor} data-titulo={primero.titulo}
+        aria-label={'Reproducir ' + primero.titulo} aria-haspopup="dialog">
+        <span class="fotograma">
+          <img src={fotoDestacada(primero.imagen)} alt="" width="1280" height="720" fetchpriority="high" />
+          <span class="play" aria-hidden="true"></span>
+        </span>
+      </a>
+      <figcaption>
+        <span class="leyenda" aria-live="polite">{primero.titulo}</span>
+        <span class="numero"><span data-posicion>01</span>/{elementos.length}</span>
+        <button type="button" data-salto="-1" aria-label="Video anterior"></button>
+        <button type="button" data-salto="1" aria-label="Video siguiente"></button>
+      </figcaption>
+    </figure>}
+  </div>
+
+  {spotify && <section id="seleccion">
+    <div class="titular">
+      <h2>Mi <em>selección.</em></h2>
+      <a class="lista-spotify" href={listaSpotify} target="_blank" rel="noreferrer">
+        Sonidos · Chill para programar <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+    <iframe src={perfil.embed} title="Spotify · Sonidos · Chill para programar" loading="lazy"
+      allow="autoplay; encrypted-media; fullscreen; picture-in-picture"></iframe>
+  </section>}
+
+  {(youtube || listas) && <section id="catalogo">
+    <div id="coleccion-0" class="titular">
+      <h2>{listas ? <>Listas <em>públicas.</em></> : <>Mis <em>videos.</em></>} <small>{elementos.length}</small></h2>
+      <label class="filtro">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <circle cx="10" cy="10" r="7" /><path d="m15 15 6 6"/>
+        </svg>
+        <input type="search" id="busqueda" aria-label={buscar} placeholder={buscar} />
+      </label>
+    </div>
+    <p hidden id="sin-resultados" role="status">Sin coincidencias.</p>
+    <div class:list={['coleccion', listas ? 'cintas' : 'videos']}>
+      {elementos.map((item, indice) => (
+        <article data-ficha data-nombre={item.titulo}>
+          <a class="pieza" href={item.url} data-reproductor={item.reproductor} data-titulo={item.titulo}
+            aria-label={'Reproducir ' + item.titulo} aria-haspopup="dialog">
+            {listas ? <>
+              <span class="numero">{String(indice + 1).padStart(3, '0')}</span>
+              <span class="play" aria-hidden="true"></span>
+              <img src="/media/musica/casete.png" alt="" width="1536" height="1024" loading="lazy" />
+            </> : <span class="fotograma">
+              <img src={item.imagen} alt="" width="480" height="360" data-grande={fotoDestacada(item.imagen)} loading="lazy" />
+              <span class="play" aria-hidden="true"></span>
+            </span>}
+            <span class="nombre">{item.titulo}</span>
+          </a>
+          <a class="original" href={item.url} target="_blank" rel="noreferrer"
+            aria-label={'Abrir ' + item.titulo + ' en ' + perfil.nombre} title={'Abrir en ' + perfil.nombre}>
+            <img alt="" src={'/media/perfiles/'+perfil.id+'.png'} width="22" height="22" loading="lazy"/>
+          </a>
+        </article>
+      ))}
+    </div>
+  </section>}
+</div>
+
+<script>
+  const carrusel = document.querySelector<HTMLElement>('[data-carrusel]');
+  if (carrusel) {
+    const videos = document.querySelectorAll<HTMLAnchorElement>('.videos .pieza');
+    const destacado = carrusel.querySelector('a')!;
+    const foto = destacado.querySelector('img')!;
+    const titulo = carrusel.querySelector('.leyenda')!;
+    const contador = carrusel.querySelector('[data-posicion]')!;
+    let posicion = 0;
+    carrusel.querySelectorAll<HTMLButtonElement>('[data-salto]').forEach(boton => {
+      boton.addEventListener('click', () => {
+        posicion = (posicion + Number(boton.dataset.salto) + videos.length) % videos.length;
+        const video = videos[posicion];
+        destacado.href = video.href;
+        destacado.dataset.reproductor = video.dataset.reproductor!;
+        destacado.dataset.titulo = video.dataset.titulo!;
+        destacado.setAttribute('aria-label', video.getAttribute('aria-label')!);
+        foto.src = video.querySelector('img')!.dataset.grande!;
+        titulo.textContent = video.dataset.titulo!;
+        contador.textContent = String(posicion + 1).padStart(2, '0');
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          foto.animate([{ opacity: .5, translate: boton.dataset.salto + 'rem 0' }, { opacity: 1, translate: '0 0' }], 260);
+        }
+      });
+    });
+  }
+</script>
+
+<style>
+  .apertura {
+    display: grid;
+    grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+    align-items: center;
+    gap: clamp(1.8rem, 4vw, 4rem);
+    padding-block: clamp(2.5rem, 4vw, 4rem);
+  }
+  .cuenta, .externo, .titular, .filtro, figcaption, .pieza, .lista-spotify {
+    display: flex;
+    align-items: center;
+  }
+  .cuenta {
+    gap: 1rem;
+    font-size: clamp(1rem, 1.5vw, 1.3rem);
+    font-weight: 550;
+    letter-spacing: -.02em;
+  }
+  .cuenta img { object-fit: contain; }
+  .multimedia em { font-family: var(--serif); }
+  .multimedia h1 {
+    font: 625 clamp(4rem, 10.5vw, 9rem)/1.02 var(--serif);
+    letter-spacing: -.058em;
+    margin-block: 1.2rem;
+  }
+  .youtube h1 { font-size: clamp(4rem, 9.65vw, 8.15rem); }
+  .youtube-music h1 { font-size: clamp(2.65rem, 5.8vw, 4.85rem); }
+  .spotify h1 { margin-bottom: max(.29em, 1.3rem); }
+  .tiktok h1 em { margin-left: .03em; }
+  .resumen {
+    font: 400 clamp(1.4rem, 2.65vw, 2.3rem)/1.15 var(--serif);
+    letter-spacing: -.02em;
+    max-width: 28ch;
+    text-wrap: balance;
+  }
+  .youtube .resumen, .tiktok .resumen { font-style: italic; }
+  .tiktok .resumen { color: var(--acento); }
+  .acciones { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem 1.5rem; margin-top: 2rem; }
+  .acciones .texto { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; }
+  .externo {
+    gap: .8rem;
+    width: fit-content;
+    min-height: 46px;
+    padding: .72rem 1.35rem;
+    background: var(--tinta);
+    border: 1px solid var(--tinta);
+    color: var(--fondo);
+    font-size: 1.04rem;
+    font-weight: 600;
+  }
+  .externo span, .lista-spotify span { font: 1.3rem/1 sans-serif; }
+  .tiktok .externo, .youtube-music .externo {
+    color: var(--acento);
+    border-color: currentColor;
+    background: transparent;
+  }
+  .multimedia .externo:hover { background: var(--acento); color: white; border-color: var(--acento); }
+
+  /* Objetos del archivo musical */
+  .vinilo, .casete {
+    position: relative;
+    display: grid;
+    place-items: center;
+  }
+  .vinilo img, .casete img {
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 .8rem .6rem rgb(40 20 8 / 24%));
+  }
+  .casete { padding-block: 4%; }
+  .casete img { width: 67%; rotate: -7deg; }
+  .onda {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    inset: 26% 0;
+    color: var(--acento);
+    mask-image: linear-gradient(90deg, transparent, black 7% 22%, transparent 26% 74%, black 78% 93%, transparent);
+  }
+  .onda i { height: var(--alto); width: 2px; background: currentColor; border-radius: 1rem; }
+  .multimedia section { border-top: 1px solid var(--linea); padding-block-start: 1.8rem; }
+  .titular { flex-wrap: wrap; justify-content: space-between; gap: .65rem 1rem; margin-bottom: 1.55rem; }
+  .multimedia h2 { font: 565 clamp(2.5rem, 4.65vw, 4rem)/1.08 var(--serif); letter-spacing: -.055em; margin: 0; }
+  .numero, .multimedia h2 small { font: 500 .9rem/1.25 var(--mono); letter-spacing: .04em; }
+  .multimedia h2 small {
+    display: inline-block;
+    padding: .5rem 0 .5rem 1.25rem;
+    margin-left: .65rem;
+    vertical-align: middle;
+    border-left: 1px solid var(--linea);
+  }
+  .lista-spotify { min-height: 44px; color: var(--acento); gap: .8rem; }
+  .lista-spotify:hover { text-decoration: underline; text-underline-offset: .25em; }
+  .spotify iframe { display: block; border: 0; border-radius: 12px; width: 100%; height: 352px; }
+  .filtro { border-bottom: 1px solid currentColor; gap: .75rem; width: min(100%, 19rem); }
+  .filtro:focus-within { color: var(--acento); }
+  .filtro input { border: 0; padding: .65rem .2rem; background: transparent; border-radius: 0; min-width: 0; }
+  .filtro input::placeholder { color: var(--suave); opacity: 1; }
+  .coleccion:not([hidden]) { display: grid; border: 0; padding: 0; }
+  .multimedia [hidden] { display: none; }
+  .multimedia article { position: relative; min-width: 0; }
+  .original { position: absolute; display: grid; place-items: center; right: 0; width: 44px; height: 44px; }
+  .original:hover { background: var(--panel); border-radius:50%; }
+  .nombre, .leyenda, .etiqueta { overflow-wrap: anywhere; }
+  .play {
+    width: clamp(3rem, 5vw, 4.4rem);
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    background: var(--fondo);
+    color: var(--tinta);
+    border-radius: 50%;
+  }
+  .play::before { content: ""; width: 32%; aspect-ratio: 1; margin-left: 8%; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+  .multimedia a:is(:hover, :focus-visible) .play { background: var(--acento); color: white; }
+  .cintas article:nth-child(odd) { background: #50183105; }
+  .cintas .original img { width:22px;filter:none; }
+  .cintas .pieza { gap: clamp(.85rem, 3.2vw, 3rem); padding: .75rem 0; margin-right: 3rem; }
+  .cintas .nombre { font-size: clamp(1.05rem, 1.8vw, 1.55rem); font-weight: 550; letter-spacing: -.035em; line-height: 1.25; }
+  .cintas .original { top: calc(50% - 22px); }
+  .cintas .play { flex: none; width: 2.2rem; border: 1px solid; }
+  .cintas img { width: clamp(3.5rem, 6vw, 5.4rem); height: auto; filter: hue-rotate(var(--giro, 0deg)) drop-shadow(0 2px 1px #31231b38); }
+  .cintas article:nth-child(4n + 2) { --giro: -45deg; }
+  .cintas article:nth-child(4n + 3) { --giro: 95deg; }
+  .cintas article:nth-child(4n) { --giro: 185deg; }
+
+  /* Película de YouTube y foto del clip */
+  .pelicula-canal { display: block; padding: 0 .45rem; background: #141313; }
+  .pelicula-canal::before, .pelicula-canal::after {
+    display: block;
+    content: "";
+    height: 1.25rem;
+    background: repeating-linear-gradient(to right, var(--fondo) 0 .72rem, transparent .72rem 1.45rem) left center / 1.45rem .5rem round no-repeat;
+  }
+  .fotograma, .retrato-clip { display: grid; place-items: center; position: relative; overflow: hidden; background: var(--tinta); }
+  .fotograma { aspect-ratio: 16/9; }
+  .fotograma img, .retrato-clip img { display: block; width: 100%; height: 100%; object-fit: cover; position: absolute; }
+  .fotograma .play, .retrato-clip .play { position: absolute; box-shadow: 0 3px 12px #0003; }
+  .destacado figcaption { gap: .55rem; margin-top: .75rem; color: var(--tinta); }
+  .leyenda { margin-right: auto; min-height: 2.3em; align-content: center; font: italic 400 clamp(1.08rem, 1.5vw, 1.32rem)/1.15 var(--serif); text-wrap: balance; }
+  .destacado .numero { margin-inline: .25rem .6rem; }
+  .destacado button { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border: 1px solid currentColor; border-radius: 50%; background: none; color: inherit; }
+  .destacado button:hover { color: var(--fondo); background: var(--tinta); }
+  .destacado button::before { content: ""; width: .55rem; height: .55rem; border-right: 1.5px solid; border-top: 1.5px solid; rotate: 45deg; margin-right: .2rem; }
+  .destacado button:first-of-type { rotate: 180deg; }
+  .videos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.25rem 1.5rem; }
+  .videos .pieza { display: block; }
+  .videos .play { width: 2.25rem; right: .7rem; bottom: .7rem; }
+  .videos .nombre { display: block; padding: .65rem 3rem 0 0; font: italic 400 clamp(1.2rem, 1.65vw, 1.45rem)/1.2 var(--serif); }
+  .videos .original { top: 0; margin-top: 56.25%; }
+  .impresion {
+    position: relative;
+    isolation: isolate;
+    width: min(68%, 18rem);
+    justify-self: center;
+    margin-block: 1rem;
+  }
+  .impresion::before, .impresion::after {
+    content: "";
+    position: absolute;
+    inset: .25rem 0;
+    background: #21dee1;
+    translate: -5% -1%;
+    rotate: 3deg;
+    z-index: -1;
+  }
+  .impresion::after { background: #e41b51; translate: 5% 1%; }
+  .foto {
+    display: block;
+    background: #fff;
+    padding: .5rem;
+    rotate: -2deg;
+    box-shadow: 0 .4rem .95rem #25182138;
+  }
+  .foto::before {
+    content: "";
+    position: absolute;
+    inset: -1rem 27% auto;
+    height: 2.2rem;
+    z-index: 1;
+    rotate: -4deg;
+    background: #e5dfd4d6;
+    clip-path: polygon(0 0, 100% 0, 99% 20%, 100% 35%, 99% 55%, 100% 85%, 99% 100%, 0 100%, 1% 75%, 0 50%, 1% 30%);
+  }
+  .retrato-clip { aspect-ratio: 9/16; }
+  .retrato-clip .play { bottom: 8%; }
+  .etiqueta { display: block; padding: .65rem .4rem .35rem; text-align: center; font-size: .9rem; line-height: 1.3; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .vinilo img, .casete img, .foto { animation: revelar .7s cubic-bezier(.2,.65,.3,1); transition: transform .45s; }
+    .vinilo:hover img, .casete:hover img, .foto:hover { transform: translateY(-.35rem) rotate(3deg); }
+    .onda i { animation: sonar 1s ease-in-out var(--demora) 3 alternate; }
+    .play, .externo, .fotograma img, .cintas img { transition: transform .3s, background .25s, color .25s; }
+    .multimedia a:hover .fotograma img { transform: scale(1.04); }
+    .cintas .pieza:hover img { transform: rotate(-5deg); }
+    .multimedia a:hover .play { transform: scale(1.08); }
+    @keyframes revelar { from { opacity: 0; transform: translateY(1rem) rotate(4deg); } }
+    @keyframes sonar { from { transform: scaleY(.35); } to { transform: scaleY(1); } }
+  }
+  @media (max-width: 920px) {
+    .videos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .destacado figcaption { flex-wrap: wrap; }
+    .destacado .leyenda { width: 100%; }
+    .destacado .numero { margin-right: auto; }
+  }
+  @media (max-width: 730px) {
+    .apertura { grid-template-columns: minmax(0, 1fr); padding-block: 2rem; }
+    .multimedia h1 { font-size: clamp(3.8rem, 20vw, 6rem); }
+    .youtube-music h1 { font-size: clamp(2.6rem, 12vw, 5.1rem); }
+    .acciones { margin-top: 1.35rem; }
+    .casete, .vinilo { width: min(100%, 26rem); margin: auto; }
+    .destacado { width: min(100%, 32rem); }
+    .impresion { margin-block: 1.5rem 1rem; }
+    .cintas .pieza { gap: .75rem; margin-right: 2.75rem; }
+    .cintas .play { width: 1.75rem; }
+    .filtro { width: 100%; }
+    .titular { align-items: flex-start; flex-direction: column; }
+    .multimedia h2 { font-size: clamp(2rem, 8.6vw, 3rem); }
+    .multimedia h2 small { margin-left: .3rem; padding-left: .65rem; font-size: .8rem; }
+  }
+  @media (max-width: 520px) {
+    .cintas .numero { display: none; }
+    .videos { grid-template-columns: 1fr; gap: 1.75rem; }
+    .onda i { width: 1px; }
+  }
+</style>

@@ -1,0 +1,108 @@
+---
+import { perfiles } from '../data/perfiles';
+const portadas = [
+  { id:'aqw', arte:'fiesta' },
+  { id:'youtube', arte:'canal' },
+  { id:'steam', arte:'steam' },
+].map(({id, arte}) => ({...perfiles.find(p => p.id===id)!, arte}));
+---
+<section id="destacados" aria-labelledby="titulo-plano">
+  <h2 class="titulo-editorial" id="titulo-plano">En primer plano.</h2>
+  <div class="carteles">
+    {portadas.map(({id, nombre, usuario, cifras, arte}) => (
+      <a href={'/'+id+'/'} class={id}>
+        <img class="fondo" width={id==='aqw'?1402:1672} height={id==='aqw'?1122:941} data-fondo={'/media/arte/'+arte+'.png'} alt="" decoding="async" />
+        <noscript><img class="fondo" src={'/media/arte/'+arte+'.png'} alt="" loading="lazy"/></noscript>
+        <div class="firma">
+          {id !== 'aqw' && <img class="logo" width="78" height="78" src={'/media/perfiles/'+id+'.png'} loading="lazy" alt="" />}
+          <h3>{id==='aqw' ? <>AdventureQuest <span>Worlds</span></> : nombre}</h3>
+          <p>{usuario}{id==='aqw' && ' · '+cifras?.at(-1)}</p>
+        </div>
+      </a>
+    ))}
+  </div>
+</section>
+<script>
+  // El precargador nativo puede pedir los tres originales cuando todavía se ve la portada.
+  const carteles = document.querySelector('#destacados');
+  if (carteles) {
+    const cargar = () => {
+      carteles.querySelectorAll<HTMLImageElement>('img[data-fondo]').forEach(foto => {
+        foto.src = foto.dataset.fondo!;
+      });
+    };
+    if ('IntersectionObserver' in window) {
+      const observador = new IntersectionObserver(entradas => {
+        if (entradas.some(e => e.isIntersecting)) {
+          cargar();
+          observador.disconnect();
+        }
+      }, {rootMargin:'480px'});
+      observador.observe(carteles);
+    } else cargar();
+  }
+</script>
+<style>
+  #destacados {padding-bottom:clamp(26px,3vw,50px)}
+  #titulo-plano {font-style:italic;color:#5b1025;margin-bottom:clamp(24px,3vw,48px)}
+  .carteles {
+    display:grid;
+    grid-template-columns:1.2fr 1fr;
+    grid-template-rows:repeat(2,1fr);
+    gap:clamp(10px,1.1vw,18px);
+    aspect-ratio:2.33;
+    container-type:inline-size;
+  }
+  a {
+    display:flex;
+    align-items:center;
+    position:relative;
+    isolation:isolate;
+    overflow:hidden;
+    color:white;
+    background:#071023;
+    padding:2.6cqw;
+  }
+  a:hover {color:white}
+  .fondo {position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover}
+  .firma {text-shadow:0 2px 12px #000b}
+  .logo {display:block;width:5.3cqw;height:auto}
+  p {font-size:clamp(.9rem,1.68cqw,1.32rem);font-weight:500;margin-top:.5em;line-height:1.3}
+  .aqw {grid-row:span 2;align-items:end;color:#fff6e6}
+  .aqw::before {content:'';position:absolute;inset:0;background:linear-gradient(20deg,#130605e8,transparent 56%);z-index:-1}
+  .aqw h3 {font:italic 700 5.1cqw/.98 var(--serif);letter-spacing:-.065em;text-shadow:0 2px 1px #623420,0 4px 8px #140400}
+  .aqw h3 span {display:block;font-size:1.23em}
+  .aqw p {margin-top:1em}
+  .youtube {align-items:end}
+  .youtube::before {content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(24deg,#0308189c 15%,transparent 60%)}
+  .youtube .firma {display:grid;grid-template-columns:auto auto;column-gap:1cqw;align-items:center}
+  .youtube .logo {grid-row:span 2;width:6.6cqw}
+  .youtube h3 {font:400 4.6cqw/1.1 var(--cartel);letter-spacing:-.03em}
+  .youtube p {font-size:clamp(.85rem,1.5cqw,1.2rem);margin-top:.35em}
+  .steam .firma {text-align:center}
+  .steam h3 {font:800 3.7cqw/1 Manrope,sans-serif;letter-spacing:.045em;text-transform:uppercase}
+  .steam .logo {margin:0 auto .6cqw;filter:grayscale(1) brightness(.76) contrast(4) invert(1);width:5cqw}
+  @media(prefers-reduced-motion:no-preference) {
+    .fondo,.firma {transition:transform .8s cubic-bezier(.2,.75,.25,1)}
+    a:is(:hover,:focus-visible) .fondo {transform:scale(1.059)}
+    a:is(:hover,:focus-visible) .firma {transform:translateY(-.4rem)}
+    @supports (animation-timeline:view()) {
+      a {animation:revelar linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
+    }
+  }
+  @keyframes revelar {from{clip-path:inset(9% 3% 4%);opacity:.45}to{clip-path:inset(0);opacity:1}}
+  @media(max-width:760px) {
+    #titulo-plano {font-size:clamp(2.1rem,9vw,4.25rem)}
+    .carteles {grid-template-columns:1fr;aspect-ratio:auto;grid-template-rows:auto}
+    a {aspect-ratio:2.2;padding:5.2cqw}
+    .aqw {aspect-ratio:1.32;grid-row:auto}
+    .aqw h3 {font-size:9cqw}
+    .aqw p {margin-top:.55rem}
+    .youtube .firma {column-gap:2.5cqw}
+    .youtube h3 {font-size:9.6cqw}
+    .youtube .logo {width:13.5cqw}
+    .steam h3 {font-size:7.6cqw}
+    .steam .logo {width:11cqw;margin-bottom:1.3cqw}
+    p,.youtube p {font-size:clamp(.85rem,3.45cqw,1.2rem)}
+  }
+</style>

@@ -1,0 +1,217 @@
+---
+import type { Perfil } from '../data/perfiles';
+import { profile } from '../data/trayectoria';
+
+interface Props { perfil: Perfil }
+const { perfil } = Astro.props;
+---
+<div class="contacto-discord">
+  <div>
+    <p class="autor">{perfil.categoria} <span>/</span> {perfil.usuario}</p>
+    <h1>{perfil.nombre}<em>.</em></h1>
+    <p class="resumen">{perfil.resumen}</p>
+    <a class="abrir" href={perfil.url} target="_blank" rel="noreferrer">
+      <img src="/media/perfiles/discord.png" width="26" height="26" alt="" />
+      Abrir Discord <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+  <div class="credencial" data-discord={profile.discordId}>
+    <svg class="sello" viewBox="0 0 100 80" fill="currentColor" aria-hidden="true">
+      <path d="M19 10Q28 5 39 4L42 10Q50 9 58 10L61 4Q72 5 81 10Q97 34 95 62Q85 70 69 75L63 66Q69 64 74 60L72 58Q50 69 28 58L26 60Q31 64 37 66L31 75Q15 70 5 62Q3 34 19 10Z" />
+      <g fill="var(--indigo)">
+        <ellipse cx="34" cy="40" rx="8" ry="9.5" />
+        <ellipse cx="66" cy="40" rx="8" ry="9.5" />
+      </g>
+    </svg>
+    <img class="retrato-discord" src={perfil.imagen} alt={'Avatar de ' + perfil.usuario} width="146" height="146" />
+    <h2>German</h2>
+    <div class="alias-discord">
+      <span>{perfil.usuario}</span>
+      <button type="button" aria-label="Copiar nombre de usuario" title="Copiar nombre de usuario" hidden>
+        <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <rect x="3" y="7" width="14" height="14" rx="2"/>
+          <path d="M7 7V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-2"/>
+        </svg>
+      </button>
+      <span role="status"></span>
+    </div>
+    <div class="presencia">
+      <span>Mi presencia</span>
+      <span id="presencia-discord" role="status">Consultando Discord…</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  const tarjeta = document.querySelector<HTMLElement>('[data-discord]');
+  if (tarjeta) {
+    const nombre = tarjeta.querySelector<HTMLElement>('.alias-discord > span')!;
+    const boton = tarjeta.querySelector('button')!;
+    const aviso = tarjeta.querySelector<HTMLElement>('.alias-discord [role=status]')!;
+    const presencia = tarjeta.querySelector<HTMLElement>('#presencia-discord')!;
+    const retrato = tarjeta.querySelector<HTMLImageElement>('.retrato-discord')!;
+    const estados: Record<string, string> = {
+      online: 'En línea', idle: 'Ausente', dnd: 'No molestar', offline: 'Desconectado',
+    };
+
+    const suplirAvatar = () => { retrato.src = '/media/perfiles/discord.png'; };
+    retrato.addEventListener('error', suplirAvatar, { once: true });
+    if (retrato.complete && !retrato.naturalWidth) suplirAvatar();
+
+    let temporizador: number;
+    if (navigator.clipboard) boton.hidden = false;
+    boton.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(nombre.textContent!.trim());
+        aviso.textContent = 'Copiado';
+      } catch {
+        aviso.textContent = 'No se pudo copiar';
+      }
+      clearTimeout(temporizador);
+      temporizador = window.setTimeout(() => { aviso.textContent = ''; }, 2400);
+    });
+
+    async function actualizar() {
+      try {
+        const respuesta = await fetch('https://api.lanyard.rest/v1/users/' + tarjeta!.dataset.discord,
+          { signal: AbortSignal.timeout(8000), cache: 'no-store' });
+        const { data } = await respuesta.json();
+        if (!respuesta.ok || !estados[data?.discord_status]) throw new Error('Sin estado de Discord');
+        const actividades = data.activities
+          .filter((actividad: { type: number }) => actividad.type !== 4)
+          .map((actividad: { name: string }) => actividad.name);
+        presencia.dataset.estado = data.discord_status;
+        presencia.textContent = [estados[data.discord_status], ...actividades].join(' · ');
+      } catch {
+        delete presencia.dataset.estado;
+        presencia.textContent = 'Estado no disponible';
+      }
+    }
+
+    actualizar();
+    window.setInterval(() => { if (!document.hidden) actualizar(); }, 60000);
+  }
+</script>
+
+<style>
+  .contacto-discord {
+    display: grid;
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: center;
+    margin: clamp(2rem, 4vw, 3.5rem) 0 clamp(2.5rem, 6vw, 5rem);
+  }
+  .autor { font: 500 1rem/1.4 var(--mono); }
+  .autor span { margin-inline: .25rem; color: var(--acento); }
+  h1 { font: 600 clamp(3.6rem, 9vw, 7.2rem)/1 var(--serif); letter-spacing: -.06em; margin-block: 1.4rem; }
+  em { font: inherit; }
+  .resumen { font: clamp(1.25rem, 1.85vw, 1.5rem)/1.4 var(--serif); text-wrap: balance; }
+  .abrir {
+    display: inline-flex;
+    align-items: center;
+    gap: .65rem;
+    margin-top: 1.5rem;
+    padding: .85rem 1.3rem;
+    border-radius: .7rem;
+    background: #30299a;
+    color: white;
+    font-weight: 650;
+  }
+  .abrir:hover { background: #4139c9; }
+  .abrir img { border-radius: 50%; }
+  .credencial {
+    --indigo: #3730cc;
+    background: linear-gradient(120deg, #463fe2, var(--indigo) 82%);
+    color: white;
+    border-radius: clamp(1rem, 2.4vw, 2.1rem);
+    padding: clamp(1.5rem, 3.4vw, 3rem);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+  }
+  .credencial::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(#ffffff4a 19%, transparent 21%) 0 0 / .75rem .75rem;
+    mask: linear-gradient(135deg, black, transparent 31%, transparent 72%, black);
+  }
+  .sello {
+    width: 48%;
+    position: absolute;
+    z-index: -1;
+    top: 8%;
+    right: -9%;
+    transform: rotate(-14deg);
+    color: #837df9;
+  }
+  .retrato-discord {
+    display: block;
+    width: clamp(6.4rem, 11vw, 9rem);
+    height: auto;
+    aspect-ratio: 1;
+    border: 3px solid white;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #30299a;
+  }
+  h2 { font: 800 clamp(2.25rem, 4vw, 3.6rem)/1 Manrope, sans-serif; letter-spacing: -.05em; margin: 1rem 0 .25rem; }
+  .alias-discord { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem; }
+  .alias-discord > span:first-child { font: 500 clamp(1.25rem, 2vw, 1.8rem)/1.3 var(--mono); user-select: all; }
+  button {
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: .5rem;
+    width: 44px;
+    height: 44px;
+    background: transparent;
+    color: white;
+  }
+  button[hidden] { display: none; }
+  button:hover { color: white; background: #ffffff25; }
+  button:focus-visible { outline-color: white; }
+  .presencia {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1.3rem;
+    padding-top: 1.2rem;
+    border-top: 2px dotted #ffffffa8;
+  }
+  .presencia > span:first-child { flex-shrink: 0; }
+  #presencia-discord { text-align: right; }
+  #presencia-discord::before {
+    content: '';
+    display: inline-block;
+    width: .7rem;
+    height: .7rem;
+    background: var(--estado, #d0cede);
+    border-radius: 50%;
+    margin-right: .55rem;
+  }
+  [data-estado="online"] { --estado: #5cf5a6; }
+  [data-estado="idle"] { --estado: #ffe07b; }
+  [data-estado="dnd"] { --estado: #ff908b; }
+  @media (max-width: 760px) {
+    .contacto-discord { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+    h1 { font-size: clamp(3.5rem, 17vw, 6rem); margin-block: .85rem; }
+    .abrir { margin-top: 1rem; }
+    .presencia { font-size: .95rem; }
+  }
+  @media (max-width: 450px) {
+    .presencia { flex-direction: column; gap: .4rem; }
+    #presencia-discord { text-align: left; }
+    .sello { width: 53%; top: 11%; right: -12%; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .credencial { animation: aparecer .6s cubic-bezier(.16,1,.3,1); }
+    .sello { transition: transform .55s cubic-bezier(.16,1,.3,1); }
+    .credencial:is(:hover, :focus-within) .sello { transform: rotate(-7deg) scale(1.08); }
+    .abrir { transition: background .2s; }
+  }
+  @keyframes aparecer { from { opacity: .35; transform: translateY(.8rem) rotate(-2deg); } }
+</style>

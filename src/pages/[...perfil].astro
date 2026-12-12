@@ -3,26 +3,38 @@ import { perfiles, type Perfil } from '../data/perfiles';
 import '../estilo.css';
 import Portada from '../components/Portada.astro';
 import MisPerfiles from '../components/MisPerfiles.astro';
-import EstadisticasGooglePlay from '../components/EstadisticasGooglePlay.astro';
-import FavoritosTwitter from '../components/FavoritosTwitter.astro';
+import Destacados from '../components/Destacados.astro';
+import Recortes from '../components/Recortes.astro';
+import Filmoteca from '../components/Filmoteca.astro';
+import Album from '../components/Album.astro';
+import PerfilWakaTime from '../components/PerfilWakaTime.astro';
+import PerfilGooglePlay from '../components/PerfilGooglePlay.astro';
+import PerfilMultimedia from '../components/PerfilMultimedia.astro';
+import PerfilDiscord from '../components/PerfilDiscord.astro';
+import Partidas from '../components/Partidas.astro';
+import Repositorios from '../components/Repositorios.astro';
+import PerfilColeccion from '../components/PerfilColeccion.astro';
 export function getStaticPaths() {
   return [undefined, ...perfiles].map(perfil => ({ params: { perfil: perfil?.id }, props: { perfil } }));
 }
 interface Props { perfil?: Perfil }
 const { perfil } = Astro.props;
 const titulo = perfil ? perfil.nombre + ' · Germán Bartoli' : 'Sobre mí · Germán Bartoli';
-const peliculas = [
-  { titulo: 'Backrooms: Sin salida', anio: 2026, video: '0HjdiohVOik', descripcion: 'Pasillos amarillos, luces fluorescentes y habitaciones casi idénticas. En los Backrooms, cada intento de encontrar la salida lleva a otro lugar igual de extraño.' },
-  { titulo: 'It', anio: 2017, video: '9jhtucvduSw', descripcion: 'En Derry empiezan a desaparecer chicos. Un grupo de amigos sigue las pistas hasta las alcantarillas, donde un payaso llamado Pennywise conoce el peor miedo de cada uno.' },
-  { titulo: 'It: Capítulo 2', anio: 2019, video: 'jRgIeIY9kMg', descripcion: 'Veintisiete años después, una llamada de Mike reúne a los amigos en Derry. Para cumplir la promesa que hicieron de chicos, tendrán que recordar lo que pasó aquel verano.' },
-  { titulo: 'Matrix', anio: 1999, video: 'D4eJx-0g3Do', descripcion: 'De día, Thomas Anderson escribe software. De noche firma como Neo. Cuando Trinity lo encuentra, la pregunta que lo mantiene despierto empieza a tener respuesta: ¿qué es Matrix?' },
-  { titulo: 'Piratas del Caribe: La maldición de la Perla Negra', anio: 2003, video: '4s67PU-s1kc', descripcion: 'Cuando la tripulación de la Perla Negra se lleva a Elizabeth Swann, el herrero Will Turner busca la ayuda de Jack Sparrow. Jack tiene sus propios motivos para perseguir ese barco.' },
-  { titulo: 'Hotel Transilvania', anio: 2012, video: 'AmTFjiuxgc4', descripcion: 'Drácula prepara el cumpleaños número 118 de su hija Mavis en un hotel reservado para monstruos. Todo va según lo previsto hasta que un mochilero humano cruza la puerta.' },
-];
 const portfolio = 'https://germanbartoli.pages.dev/';
 const cuaderno = '/retro/';
-const colecciones = perfil?.colecciones ?? [];
-const destacados = ['aqw','youtube','steam'].map(id => perfiles.find(p => p.id === id)!);
+const relacionados = perfiles.filter(p => p.categoria === perfil?.categoria && p.id !== perfil?.id);
+const paginas = {
+  wakatime: PerfilWakaTime,
+  chess: Partidas,
+  github: Repositorios,
+  'google-play': PerfilGooglePlay,
+  discord: PerfilDiscord,
+  youtube: PerfilMultimedia,
+  tiktok: PerfilMultimedia,
+  spotify: PerfilMultimedia,
+  'youtube-music': PerfilMultimedia,
+};
+const Pagina = paginas[perfil?.id as keyof typeof paginas] ?? PerfilColeccion;
 ---
 <!doctype html>
 <html lang="es-AR"><head>
@@ -31,64 +43,33 @@ const destacados = ['aqw','youtube','steam'].map(id => perfiles.find(p => p.id =
   <meta name="description" content={perfil?.resumen ?? 'Los perfiles, juegos, videos y proyectos de Germán Bartoli, desde Villa Allende.'}/>
   <link rel="icon" href="/media/favicon.png"/>
   {!perfil && <link rel="preload" as="image" href="/media/german-portada.png" fetchpriority="high"/>}
-</head><body>
+</head><body class:list={{ 'pagina-perfil': perfil }}>
 <a class="saltar" href={perfil ? "#contenido" : "#alias"}>Saltar al contenido</a>
 {perfil && <header><div class="barra"><a class="marca" href="/" aria-label="gb. Germán Bartoli, inicio">gb<span>.</span></a><nav aria-label="Principal"><a href="/#perfiles">Mis perfiles</a><a href="/#peliculas">Películas</a><a href={cuaderno}>Retro</a><a href={portfolio}>Portfolio</a></nav></div></header>}
 <main id="contenido">
 {!perfil ? <>
   <Portada />
   <MisPerfiles />
-  <section><h2>En primer <em>plano.</em></h2>
-    <div class="destacados">{destacados.map(p=><a href={'/'+p.id+'/'}><div class={'visual '+p.id}><img src={p.portada ?? p.imagen} alt="" /></div><small>{p.categoria}</small><h3>{p.nombre}</h3><p>{p.cifras?.at(-1)} · {p.usuario}</p></a>)}</div>
-  </section>
-  <section><h2>Mis <em>favoritos.</em></h2><a class="texto" href="/x/#favoritos">Ver mis favoritos de Twitter</a></section>
-  <section id="peliculas">
-    <h2>Películas <em>favoritas.</em></h2>
-    <div class="rejilla">{peliculas.map(({ titulo, anio, video, descripcion }) => (
-      <article>
-        <a class="pelicula" href={'https://www.youtube.com/watch?v=' + video}
-          data-reproductor={'https://www.youtube-nocookie.com/embed/' + video}
-          data-titulo={titulo} data-descripcion={descripcion}
-          aria-haspopup="dialog">
-          <span class="miniatura">
-            <img src={'https://i.ytimg.com/vi/' + video + '/mqdefault.jpg'} width="320" height="180" loading="lazy" alt="" />
-            <span class="icono-reproducir" aria-hidden="true">▶</span>
-          </span>
-          {anio && <small>{anio}</small>}
-          <h3>{titulo}</h3>
-          <span class="texto">Ver tráiler</span>
-        </a>
-      </article>
-    ))}</div>
-  </section>
-  <section class="album"><h2>Fuera del <em>editor.</em></h2><details><summary>Fotos con el equipo de Fidelitytools</summary><div class="rejilla">{Array.from({length:8},(_,i)=><a href={'/media/equipo/equipo-'+(i+1)+'.jpg'}><img loading="lazy" src={'/media/equipo/equipo-'+(i+1)+'.jpg'} alt={'Con el equipo de Fidelitytools, foto '+(i+1)}/></a>)}</div></details></section>
+  <Destacados />
+  <Recortes />
+  <Filmoteca />
+  <Album />
 </> : <>
-  <a class="volver" href="/#perfiles">Volver a mis perfiles</a>
-  <section class="presentacion"><div><p class="ceja">{perfil.categoria} / {perfil.usuario}</p><h1>{perfil.nombre}<em>.</em></h1><p class="bajada">{perfil.resumen}</p>
-  <a class="texto" href={perfil.url} target="_blank" rel="noreferrer">Ver perfil en {perfil.nombre}</a></div>
-  {(perfil.portada || perfil.imagen) && <img class:list={['foto-perfil',{avatar:!perfil.portada}]} src={perfil.portada ?? perfil.imagen} alt={'Perfil de '+perfil.usuario+' en '+perfil.nombre}/>}</section>
-  {perfil.id === 'google-play' && <EstadisticasGooglePlay />}
-  {perfil.cifras && <ul class="cifras">{perfil.cifras.map(c=><li>{c}</li>)}</ul>}
-  {perfil.id === 'x' && <FavoritosTwitter />}
-  {perfil.id === 'x' && <section><a class="twitter-timeline" data-height="540" data-theme="light" href="https://twitter.com/germanbartoli49">Publicaciones de @germanbartoli49</a><script is:inline async src="https://platform.twitter.com/widgets.js"></script></section>}
-  {perfil.id === 'discord' && <section><h2>Mi presencia</h2><p id="presencia" role="status">Consultando Discord…</p></section>}
-  {perfil.embed &&  <iframe class="integrado" src={perfil.embed} loading="lazy" title={perfil.nombre+' · '+perfil.usuario} allow="encrypted-media; fullscreen; picture-in-picture"></iframe>}
-  {colecciones.length > 0 && <div class="colecciones">
-  {colecciones.reduce((s,c)=>s+c.elementos.length,0)>20 && <label class="buscar">Buscar en {perfil.nombre}<input type="search" id="busqueda" placeholder="Escribí un nombre…" /></label>}
-  {colecciones.length>2 && <nav class="pestanas" aria-label="Colecciones">{colecciones.map((c,i)=><a href={'#coleccion-'+i}>{c.titulo}</a>)}</nav>}
-  <p hidden id="sin-resultados" role="status">Sin coincidencias.</p>
-  {colecciones.map((grupo,i)=><section class="coleccion" id={'coleccion-'+i}><h2>{grupo.titulo} <small>{grupo.elementos.length}</small></h2>
-  <div class:list={['rejilla',{insignias:perfil.id==='google-play' && i===0 || perfil.id==='aqw' && i>0 && grupo.titulo!=='Inventario' || perfil.id==='steam' && i===1}]}>{grupo.elementos.map(item=>
-    <article class:list={[{ 'ficha-progreso': perfil.id === 'google-play' && item.progreso !== undefined }]} data-ficha data-nombre={item.titulo}><div>
-    {item.imagen && <img loading="lazy" src={item.imagen} alt="" />}
-    {item.reproductor ? <button class="mirar" data-titulo={item.titulo} data-reproductor={item.reproductor}>{item.titulo}</button> :
-    item.detalle && (perfil.id==='chess' && grupo.titulo==='Partidas' || grupo.titulo==='Insignias' || perfil.id==='aqw' && item.imagen) ? <details><summary>{item.titulo}</summary><p>{item.detalle}</p></details> : <><h3>{item.titulo}</h3>{item.detalle && <p>{item.detalle}</p>}</>}
-    {item.progreso !== undefined && <progress max="100" value={item.progreso} aria-label={`Progreso de ${item.titulo}`}>{item.progreso} %</progress>}
-    {item.url && <a class="texto" href={item.url} target="_blank" rel="noreferrer">{perfil.id === 'google-play' ? 'Ver juego en Google Play ↗' : 'Abrir original'}</a>}</div></article>)}</div></section>)}</div>}
+  <a class="volver" href="/#perfiles"><span aria-hidden="true">←</span> Volver a mis perfiles</a>
+  <Pagina perfil={perfil} />
+  <aside class="relacionados">
+    <h2>Más de <em>{perfil.categoria.toLowerCase()}.</em></h2>
+    <nav aria-label="Perfiles relacionados">
+      {relacionados.map(p => <a href={'/'+p.id+'/'}>
+        <img width="28" height="28" loading="lazy" src={'/media/perfiles/'+p.id+'.png'} alt=""/>
+        {p.nombre}
+      </a>)}
+    </nav>
+  </aside>
   <div class="pie-perfil"><small>Perfil consultado el {perfil.id === 'google-play' ? '10' : '2'} de diciembre de 2026</small><a href="/#perfiles">Explorar otro perfil</a></div>
 </>}
 </main><footer><a class="marca" href="/" aria-label="gb. Germán Bartoli, inicio">gb<span>.</span></a><a href={cuaderno}>Abrir el cuaderno retro</a></footer>
-<dialog aria-labelledby="titulo-video" closedby="any">
+<dialog id="visor-video" aria-labelledby="titulo-video" closedby="any">
   <div class="ficha-video">
     <div class="cabecera-video"><h2 id="titulo-video"></h2><form method="dialog"><button aria-label="Cerrar" autofocus>×</button></form></div>
     <div id="video"></div>
@@ -96,16 +77,6 @@ const destacados = ['aqw','youtube','steam'].map(id => perfiles.find(p => p.id =
   </div>
 </dialog>
 <script>
-  const presencia = document.querySelector('#presencia');
-  if (presencia) {
-    fetch('https://api.lanyard.rest/v1/users/356865762104705024', {signal: AbortSignal.timeout(8000)})
-      .then(respuesta => respuesta.json())
-      .then(({data}) => {
-        const estados: Record<string,string> = {online:'En línea',idle:'Ausente',dnd:'No molestar',offline:'Desconectado'};
-        presencia.textContent = [estados[data.discord_status], ...data.activities.filter((a: {type:number})=>a.type !== 4).map((a: {name:string})=>a.name)].filter(Boolean).join(' · ');
-      })
-      .catch(() => { presencia.textContent = 'La presencia de Discord no está disponible en este momento.'; });
-  }
   const buscar = document.querySelector<HTMLInputElement>('#busqueda');
   buscar?.addEventListener('input', () => {
     const filtro = buscar.value.trim().toLocaleLowerCase('es');
@@ -120,8 +91,11 @@ const destacados = ['aqw','youtube','steam'].map(id => perfiles.find(p => p.id =
       total += visibles;
     });
     document.querySelector<HTMLElement>('#sin-resultados')!.hidden = total > 0;
+    document.querySelectorAll<HTMLAnchorElement>('[data-grupos] a').forEach(enlace => {
+      enlace.hidden = document.querySelector<HTMLElement>(enlace.hash)?.hidden ?? false;
+    });
   });
-  const dialogo = document.querySelector('dialog')!;
+  const dialogo = document.querySelector<HTMLDialogElement>('#visor-video')!;
   const video = document.querySelector('#video')!;
   document.querySelectorAll<HTMLElement>('[data-reproductor]').forEach(boton => {
     boton.addEventListener('click', evento => {
@@ -129,25 +103,29 @@ const destacados = ['aqw','youtube','steam'].map(id => perfiles.find(p => p.id =
       evento.preventDefault();
       const marco = document.createElement('iframe');
       marco.src = boton.dataset.reproductor!;
-      marco.title = boton instanceof HTMLAnchorElement && boton.dataset.titulo
-        ? 'Tráiler de ' + boton.dataset.titulo
-        : boton.textContent?.trim() || 'Reproductor';
+      marco.title = (boton.dataset.descripcion ? 'Tráiler de ' : '') +
+        (boton.dataset.titulo || boton.textContent?.trim() || 'Reproductor');
       marco.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
       marco.allowFullscreen = true;
       video.replaceChildren(marco);
       dialogo.querySelector('#titulo-video')!.textContent = boton.dataset.titulo || marco.title;
       const pie = dialogo.querySelector<HTMLElement>('.pie-video')!;
-      pie.hidden = !(boton instanceof HTMLAnchorElement);
-      if (boton instanceof HTMLAnchorElement) {
-        const descripcion = document.createElement('p');
-        descripcion.textContent = boton.dataset.descripcion || '';
+      const original = boton instanceof HTMLAnchorElement ? boton.href : boton.dataset.url;
+      pie.hidden = !original;
+      pie.replaceChildren();
+      if (original) {
+        if (boton.dataset.descripcion) {
+          const descripcion = document.createElement('p');
+          descripcion.textContent = boton.dataset.descripcion;
+          pie.append(descripcion);
+        }
         const enlace = document.createElement('a');
         enlace.className = 'texto';
-        enlace.textContent = 'Ver en YouTube';
-        enlace.href = boton.href;
+        enlace.textContent = boton.dataset.descripcion ? 'Ver en YouTube ↗' : 'Abrir original ↗';
+        enlace.href = original;
         enlace.target = '_blank';
         enlace.rel = 'noopener';
-        pie.replaceChildren(descripcion, enlace);
+        pie.append(enlace);
       }
       dialogo.showModal();
     });

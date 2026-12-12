@@ -1,0 +1,218 @@
+---
+const peliculas = [
+  {
+    titulo: 'Backrooms: Sin salida', nombre: 'Backrooms', subtitulo: 'Sin salida',
+    imagen: '/media/cine/backrooms.png', genero: 'Terror', anio: 2026, video: '0HjdiohVOik',
+    descripcion: 'Pasillos amarillos, luces fluorescentes y habitaciones casi idénticas. En los Backrooms, cada intento de encontrar la salida lleva a otro lugar igual de extraño.',
+  },
+  {
+    titulo: 'It', nombre: 'It', subtitulo: '',
+    imagen: '/media/cine/it.png', genero: 'Terror', anio: 2017, video: '9jhtucvduSw',
+    descripcion: 'En Derry empiezan a desaparecer chicos. Un grupo de amigos sigue las pistas hasta las alcantarillas, donde un payaso llamado Pennywise conoce el peor miedo de cada uno.',
+  },
+  {
+    titulo: 'It: Capítulo 2', nombre: 'It', subtitulo: 'Capítulo 2',
+    imagen: '/media/cine/it-2.png', genero: 'Terror', anio: 2019, video: 'jRgIeIY9kMg',
+    descripcion: 'Veintisiete años después, una llamada de Mike reúne a los amigos en Derry. Para cumplir la promesa que hicieron de chicos, tendrán que recordar lo que pasó aquel verano.',
+  },
+  {
+    titulo: 'Matrix', nombre: 'Matrix', subtitulo: '',
+    imagen: '/media/cine/matrix.png', genero: 'Ciencia ficción', anio: 1999, video: 'D4eJx-0g3Do',
+    descripcion: 'De día, Thomas Anderson escribe software. De noche firma como Neo. Cuando Trinity lo encuentra, la pregunta que lo mantiene despierto empieza a tener respuesta: ¿qué es Matrix?',
+  },
+  {
+    titulo: 'Piratas del Caribe: La maldición de la Perla Negra', nombre: 'Piratas del Caribe', subtitulo: 'La maldición de la Perla Negra',
+    imagen: '/media/cine/piratas.png', genero: 'Aventura', anio: 2003, video: '4s67PU-s1kc',
+    descripcion: 'Cuando la tripulación de la Perla Negra se lleva a Elizabeth Swann, el herrero Will Turner busca la ayuda de Jack Sparrow. Jack tiene sus propios motivos para perseguir ese barco.',
+  },
+  {
+    titulo: 'Hotel Transilvania', nombre: 'Hotel', subtitulo: 'Transilvania',
+    imagen: '/media/cine/hotel.png', genero: 'Animación', anio: 2012, video: 'AmTFjiuxgc4',
+    descripcion: 'Drácula prepara el cumpleaños número 118 de su hija Mavis en un hotel reservado para monstruos. Todo va según lo previsto hasta que un mochilero humano cruza la puerta.',
+  },
+];
+const numero = (n: number) => String(n).padStart(2, '0');
+---
+<section id="peliculas" aria-labelledby="titulo-cine" aria-roledescription="carrusel">
+  <div class="perforado" aria-hidden="true"><span>35 mm</span></div>
+  <div class="sala">
+    <div class="funciones">
+      <h2 id="titulo-cine">Películas <em>favoritas.</em></h2>
+      <span class="filete"></span>
+      <div class="mandos">
+        <button aria-label="Película anterior" data-paso="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+        <span><b id="nro-cine">01</b> / {numero(peliculas.length)}</span>
+        <button aria-label="Película siguiente" data-paso="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <div class="pantalla" aria-live="polite">
+      {peliculas.map(({titulo, nombre, subtitulo, genero, anio, imagen, descripcion, video},i) => (
+        <article id={'peli-'+i} aria-label={titulo} inert={i !== 0}>
+          <img loading="lazy" src={imagen} alt="" width="1672" height="941" />
+          <div class="guion">
+            <h3 class:list={{larga:nombre.length>10}}>{nombre} {subtitulo && <em>{subtitulo}</em>}</h3>
+            <div class="datos">{anio}<span>/</span>{genero}<span class="filete"></span></div>
+            <p>{descripcion}</p>
+            <a class="reproducir" href={'https://www.youtube.com/watch?v=' + video}
+              data-reproductor={'https://www.youtube-nocookie.com/embed/' + video}
+              data-titulo={titulo} data-descripcion={descripcion} aria-haspopup="dialog"
+              aria-label={'Ver tráiler de '+titulo}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v18l15-9z"/></svg>
+              Ver tráiler<span class="filete"></span>
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+    <div class="rollo" role="group" aria-label="Elegir película">
+      {peliculas.map(({titulo, imagen, nombre, subtitulo}, i) => (
+        <button aria-pressed={i===0} aria-controls={'peli-'+i} aria-label={titulo}>
+          <img loading="lazy" src={imagen} width="1672" height="941" alt=""/>
+          <span><b>{numero(i+1)}</b>{nombre === 'Piratas del Caribe' ? nombre : nombre + ' ' + subtitulo}</span>
+        </button>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  const cine = document.querySelector<HTMLElement>('#peliculas');
+  if (cine) {
+    const escenas = cine.querySelectorAll<HTMLElement>('article');
+    const botones = cine.querySelectorAll<HTMLButtonElement>('.rollo button');
+    const rollo = cine.querySelector<HTMLElement>('.rollo')!;
+    const pantalla = cine.querySelector<HTMLElement>('.pantalla')!;
+    const reducir = matchMedia('(prefers-reduced-motion: reduce)');
+    let actual = 0;
+    function cambiar(indice: number) {
+      const nuevo = (indice + escenas.length) % escenas.length;
+      if (nuevo === actual) return;
+      escenas[actual].inert = true;
+      botones[actual].setAttribute('aria-pressed', 'false');
+      actual = nuevo;
+      escenas[actual].inert = false;
+      const boton = botones[actual];
+      boton.setAttribute('aria-pressed', 'true');
+      cine!.querySelector('#nro-cine')!.textContent = String(actual + 1).padStart(2, '0');
+      const centro = boton.getBoundingClientRect().left - rollo.getBoundingClientRect().left + boton.offsetWidth/2;
+      rollo.scrollBy({ left: centro - rollo.clientWidth/2, behavior: reducir.matches ? 'instant' : 'smooth' });
+    }
+    botones.forEach((boton,i) => boton.addEventListener('click', () => cambiar(i)));
+    cine.querySelectorAll<HTMLButtonElement>('[data-paso]').forEach(boton =>
+      boton.addEventListener('click', () => cambiar(actual + Number(boton.dataset.paso))));
+    cine.addEventListener('keydown', evento => {
+      if (!['ArrowLeft','ArrowRight'].includes(evento.key)) return;
+      evento.preventDefault();
+      cambiar(actual + (evento.key === 'ArrowRight' ? 1 : -1));
+      if (rollo.contains(document.activeElement)) botones[actual].focus({preventScroll:true});
+      else if (pantalla.contains(document.activeElement)) escenas[actual].querySelector('a')?.focus({preventScroll:true});
+    });
+    let inicio: Touch | undefined;
+    pantalla.addEventListener('touchstart', e => { inicio = e.touches.length === 1 ? e.touches[0] : undefined; });
+    pantalla.addEventListener('touchend', e => {
+      if (!inicio || e.touches.length) return;
+      const dx = inicio.clientX - e.changedTouches[0].clientX;
+      if (Math.abs(dx) > Math.max(45, Math.abs(inicio.clientY - e.changedTouches[0].clientY))) cambiar(actual + Math.sign(dx));
+      inicio = undefined;
+    });
+  }
+</script>
+
+<style>
+  #peliculas {
+    --coral:#ff907b;
+    --blanco:#fff2d9;
+    position:relative;
+    isolation:isolate;
+    background:#0e0c09;
+    color:var(--blanco);
+    margin-inline:calc(50% - 50cqw);
+    padding:clamp(14px,1.3vw,26px) 0 clamp(28px,3vw,54px);
+    overflow:clip;
+    border:0;
+  }
+  #peliculas :focus-visible {outline-color:var(--coral)}
+  .sala { width:min(90%,1330px); margin:auto }
+  .perforado, .funciones, .mandos, .datos, .reproducir {display:flex;align-items:center}
+  .perforado {gap:24px;font:500 .87rem/1 var(--mono);letter-spacing:.32em;text-transform:uppercase}
+  .perforado::before,.perforado::after {
+    content:'';flex:1;height:clamp(9px,1vw,17px);
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 45 16'%3E%3Crect width='16' height='16' fill='%23fff2d9' rx='3'/%3E%3C/svg%3E") repeat-x 0 center / auto 100%;
+  }
+  .perforado::before {transform:scaleX(-1)}
+  .funciones {gap:clamp(16px,2.3vw,48px);margin:clamp(25px,3vw,56px) 0 0}
+  h2,h2 em {margin:0;color:var(--coral);font:italic 550 clamp(2.1rem,4.45vw,5rem)/1.05 var(--serif);letter-spacing:-.065em}
+  .filete {height:1px;flex:1;background:currentColor;opacity:.65}
+  .mandos {gap:clamp(10px,1.6vw,28px);font:500 clamp(.79rem,1.12vw,1rem)/1 var(--mono);letter-spacing:.11em;white-space:nowrap}
+  button {background:none;border:0;padding:0;color:inherit}
+  .mandos button,.reproducir svg {display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;border:1px solid}
+  .mandos svg {width:18px;stroke:currentColor;stroke-width:1.65;fill:none}
+  .pantalla {display:grid;touch-action:pan-y pinch-zoom}
+  /* Al compartir celda, la sinopsis más larga reserva el lugar para todos los títulos. */
+  article {grid-area:1/1}
+  article[inert] {visibility:hidden}
+  article {display:grid;align-items:center;min-height:clamp(430px,34vw,565px);padding-block:clamp(36px,4vw,66px)}
+  article img {position:absolute;inset:0 0 0 auto;width:min(93%,1950px);height:82%;z-index:-2;object-fit:cover;object-position:68% 57%}
+  #peliculas::before {
+    content:'';position:absolute;inset:0;z-index:-1;
+    background:linear-gradient(to bottom,#0e0c09 1%,#0e0c09ef 10%,transparent 30%,transparent 57%,#0e0c09 81%),
+      linear-gradient(90deg,#0e0c09 7%,#0e0c09ef 22%,#0e0c09b0 40%,transparent 73%);
+  }
+  .guion {min-width:0}
+  h3 {font:400 clamp(4rem,8.1vw,8.5rem)/1.12 var(--cartel);letter-spacing:-.02em;text-transform:uppercase;text-shadow:0 3px 22px #0006}
+  h3 em {font:italic 450 .55em/1.1 var(--serif);letter-spacing:-.07em;text-transform:none;color:inherit;margin-left:0}
+  h3.larga {font-size:clamp(3.3rem,5.6vw,6.75rem)}
+  h3.larga em {display:block;margin:.1em 0 0}
+  .datos {max-width:31rem;gap:1.4rem;margin:1.4rem 0 1.05rem;font:500 clamp(.9rem,1.15vw,1.125rem)/1.25 var(--mono);letter-spacing:.16em}
+  p {max-width:min(49ch,49%);font-size:clamp(1rem,1.2vw,1.125rem);line-height:1.52;color:#fff8ed;text-shadow:0 1px 5px #000}
+  .reproducir {gap:1.15rem;margin-top:1.7rem;width:min(100%,380px);font-weight:700;font-size:1.2rem}
+  .reproducir svg {width:58px;height:58px;padding:18px;fill:currentColor}
+  .mandos button:hover,.reproducir:hover {color:var(--coral)}
+  .reproducir:hover svg {color:#100e09;background:var(--coral);border-color:var(--coral)}
+  .rollo {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(10px,1vw,19px);padding:1.25rem 0;border-block:1px solid #fbe9c599}
+  .rollo button {display:flex;flex-direction:column;gap:.8rem;text-align:left;min-width:0}
+  .rollo img {display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;opacity:.8}
+  .rollo span {display:flex;gap:.65rem;font:500 clamp(.68rem,.83vw,.85rem)/1.4 var(--mono);letter-spacing:.03em;text-transform:uppercase}
+  .rollo b {font-weight:400;opacity:.75}
+  .rollo [aria-pressed=true] img {outline:3px solid var(--coral);outline-offset:-3px;opacity:1}
+  .rollo :is([aria-pressed=true],button:hover) {color:var(--coral)}
+  .rollo button:hover img {opacity:1}
+  @media(prefers-reduced-motion:no-preference) {
+    article:not([inert]) img {animation:proyector .7s ease both, acercar 4.8s ease-out both}
+    article:not([inert]) .guion > * {animation:entrada .55s cubic-bezier(.2,.72,.26,1) both}
+    article .guion .datos {animation-delay:60ms}
+    article .guion p {animation-delay:100ms}
+    article .guion a {animation-delay:135ms}
+    .rollo img,.reproducir svg,.mandos button {transition:transform .35s,opacity .35s,background-color .35s}
+    .rollo button:hover img,.mandos button:hover {transform:translateY(-4px)}
+    .reproducir:hover svg {transform:scale(1.08)}
+  }
+  @keyframes proyector {from{opacity:0;filter:brightness(1.7)}to{opacity:1;filter:none}}
+  @keyframes acercar {from{transform:scale(1.045)}to{transform:scale(1)}}
+  @keyframes entrada {from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:none}}
+  @media(max-width:960px) {
+    .rollo {display:flex;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-color:var(--coral) transparent;scrollbar-width:thin;padding-inline:6px}
+    .rollo button {flex:0 0 clamp(138px,27vw,190px);scroll-snap-align:center}
+    p {max-width:58%}
+  }
+  @media(max-width:700px) {
+    #peliculas::before {background:linear-gradient(#0e0c09 4%,#0e0c0966 19%,transparent 31%,#0e0c09e8 51%,#0e0c09 62%)}
+    .funciones {justify-content:space-between;position:relative}
+    .funciones .filete,.mandos span {display:none}
+    .mandos {gap:6px}
+    .perforado {font-size:.72rem;gap:12px}
+    h2,h2 em {font-size:clamp(1.9rem,7.6vw,2.6rem)}
+    article img {width:100%;top:4%;height:49%;object-position:72% center}
+    article {align-items:end;min-height:0;padding:clamp(145px,38vw,220px) 0 1.5rem}
+    h3 {font-size:clamp(3.8rem,14.8vw,6rem)}
+    h3 em {display:block;margin:0;font-size:.6em}
+    h3.larga {font-size:clamp(2.2rem,9.5vw,4.5rem)}
+    h3.larga em {font-size:.62em}
+    .datos {gap:1rem;margin:1rem 0 .75rem}
+    p {max-width:100%;font-size:1rem}
+    .reproducir {margin-top:1.25rem;font-size:1rem}
+    .reproducir svg {width:46px;height:46px;padding:14px}
+    .rollo {gap:12px;padding-block:1rem}
+    .rollo button {gap:.5rem}
+  }
+</style>

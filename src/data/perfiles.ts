@@ -8,8 +8,7 @@ import videos from './videos.json';
 import tiktok from './tiktok.json';
 import repos from './repos.json';
 import listas from './listas.json';
-import actividad from './actividad.json';
-import { experience, education, profile } from './trayectoria';
+import { profile } from './trayectoria';
 
 export interface Ficha {
   titulo: string;
@@ -155,21 +154,6 @@ export const perfiles: Perfil[] = [
     url: 'https://www.chess.com/member/bartoligerman497',
     imagen: ajedrez.avatar,
     cifras: [ajedrez.partidas.length + ' partidas'],
-    colecciones: [
-      lista('Ritmos', ajedrez.ritmos),
-      lista(
-        'Partidas',
-        ajedrez.partidas.map((p) => ({
-          ...p,
-          titulo:
-            new Date(p.fecha * 1000).toLocaleDateString('es-AR', {
-              timeZone: 'UTC',
-            }) +
-            ' · ' +
-            p.titulo,
-        })),
-      ),
-    ],
   },
   {
     id: 'youtube',
@@ -256,16 +240,6 @@ export const perfiles: Perfil[] = [
     categoria: 'Desarrollo',
     resumen: 'Mi experiencia como desarrollador de software.',
     url: profile.linkedin,
-    colecciones: [
-      lista(
-        'Experiencia',
-        experience.map((v) => ({
-          titulo: v.title,
-          detalle: v.date + ' · ' + v.role + ' — ' + v.text,
-          url: v.url,
-        })),
-      ),
-    ],
   },
   {
     id: 'wakatime',
@@ -274,15 +248,6 @@ export const perfiles: Perfil[] = [
     categoria: 'Desarrollo',
     resumen: 'El tiempo que paso programando, por lenguaje y entorno.',
     url: profile.wakatime,
-    colecciones: actividad.map((g) =>
-      lista(
-        g.label,
-        g.items.map((i) => ({
-          titulo: i.name,
-          detalle: i.percent + ' % · ' + Math.round(i.seconds / 3600) + ' h',
-        })),
-      ),
-    ),
   },
   {
     id: 'platzi',
@@ -291,14 +256,6 @@ export const perfiles: Perfil[] = [
     categoria: 'Desarrollo',
     resumen: 'Mi formación en desarrollo e inglés.',
     url: profile.platzi,
-    colecciones: [
-      lista(
-        'Formación',
-        education
-          .filter((x) => x.place.includes('Platzi'))
-          .map((x) => ({ titulo: x.title, detalle: x.place + ' · ' + x.date })),
-      ),
-    ],
   },
   {
     id: 'instagram',
@@ -307,7 +264,6 @@ export const perfiles: Perfil[] = [
     categoria: 'Redes',
     resumen: 'Mi perfil y las fotos que comparto en Instagram.',
     url: 'https://www.instagram.com/germanbartoli497/',
-    embed: 'https://www.instagram.com/germanbartoli497/embed/',
   },
   {
     id: 'x',

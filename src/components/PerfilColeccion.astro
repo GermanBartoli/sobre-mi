@@ -1,0 +1,239 @@
+---
+import type { Perfil } from '../data/perfiles';
+import { experience, education } from '../data/trayectoria';
+import FavoritosTwitter from './FavoritosTwitter.astro';
+
+interface Props { perfil: Perfil }
+const { perfil } = Astro.props;
+const { id, nombre, usuario, imagen, portada, cifras, resumen, url } = perfil;
+const arte: Record<string,string> = {
+  steam: 'juegos', 'league-of-legends': 'liga', lichess: 'ajedrez',
+  platzi: 'formacion', instagram: 'redes', x: 'escritura', aqw: 'marcoss',
+};
+const formacion = education.filter(curso => curso.place.includes('Platzi'));
+const grupos = perfil.colecciones ?? [];
+const buscable = grupos.some(grupo => grupo.elementos.length > 20);
+const ilustracion = id === 'linkedin' ? '/media/german-portfolio.jpg' : '/media/arte/' + arte[id] + '.png';
+const icono = '/media/perfiles/' + id + '.png';
+---
+<div class:list={['perfil',id]}>
+  <div class="cabecera">
+    <div class="identidad">
+      <div class="cuenta">
+        <img src={imagen || icono} data-alternativa={icono} width="44" height="44" alt="" />
+        <strong>{usuario}</strong>
+      </div>
+      <h1>{id==='aqw' ? <>AdventureQuest <em>Worlds.</em></> :
+        id==='league-of-legends' ? <>League of <em>Legends.</em></> :
+        id==='x' ? <>X <em>/ Twitter.</em></> : <>{nombre}<em>.</em></>}</h1>
+      <p>{resumen}</p>
+      <a href={url} class="boton" target="_blank" rel="noreferrer">Ver mi perfil en {nombre}</a>
+    </div>
+    <img class="ilustracion" src={ilustracion} alt="" fetchpriority="high" />
+  </div>
+
+  {cifras && <ul class="marcas">
+    {cifras.map(cifra => <li>{cifra}</li>)}
+  </ul>}
+
+  {id === 'linkedin' && <section id="coleccion-0">
+    <h2>Experiencia <em>profesional.</em></h2>
+    {experience.map(trabajo => (
+      <article class="experiencia">
+        <div><small>{trabajo.date}</small><h3><a href={trabajo.url} target="_blank" rel="noreferrer">{trabajo.title}</a></h3></div>
+        <div><strong>{trabajo.role}</strong><p>{trabajo.text}</p></div>
+      </article>
+    ))}
+  </section>}
+
+  {id === 'platzi' && <section id="coleccion-0">
+    <h2>Mi <em>formación.</em></h2>
+    <div class="estudios">
+      {formacion.map(curso => <a href={curso.url} target="_blank" rel="noreferrer">
+        <small>{curso.date}</small><h3>{curso.title}</h3><p>{curso.place}</p>
+      </a>)}
+    </div>
+  </section>}
+
+  {id==='x' && <>
+    <FavoritosTwitter />
+    <section class="publicaciones">
+      <a class="twitter-timeline" data-height="540" data-theme="light" href="https://twitter.com/germanbartoli49">Publicaciones de {usuario}</a>
+      <script is:inline async src="https://platform.twitter.com/widgets.js"></script>
+    </section>
+  </>}
+  {id==='instagram' && <section class="instagram-fotos">
+    <h2>Mis <em>retratos.</em></h2>
+    <div class="fotos">
+      <a href="/media/german.jpeg" aria-label="Ampliar el retrato en blanco y negro">
+        <img src="/media/german.jpeg" width="896" height="1195" alt="Germán Bartoli de traje en blanco y negro" loading="lazy"/>
+      </a>
+      <a href="/media/german-portfolio.jpg" aria-label="Ampliar el retrato en la mesa">
+        <img src="/media/german-portfolio.jpg" width="3024" height="2984" alt="Germán Bartoli sonriendo frente a una mesa" loading="lazy"/>
+      </a>
+    </div>
+    <a class="texto" href={url} target="_blank" rel="noreferrer">Ver las publicaciones de {usuario}</a>
+  </section>}
+
+  {grupos.length>0 && <div class="colecciones">
+    {buscable && <div class="herramientas">
+      <label>
+        <svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+        </svg>
+        <input type="search" id="busqueda" aria-label={'Buscar en '+nombre} placeholder={id==='aqw'?'Buscar equipo, insignias y objetos':'Buscar juegos e insignias'} />
+      </label>
+      <nav aria-label="Colecciones" data-grupos>{grupos.map((g,i) =>
+        <a href={'#coleccion-'+i}>{g.titulo}</a>)}</nav>
+    </div>}
+    <p hidden id="sin-resultados" role="status">Sin coincidencias.</p>
+    {grupos.map(({titulo,elementos},i) => {
+      const medallas = id==='steam' && i===1 || id==='aqw' && i>0 && titulo!=='Inventario';
+      const equipo = id==='aqw' && i===0;
+      return (
+        <section class="coleccion" id={'coleccion-'+i}>
+          <h2>{titulo} <em>{elementos.length}</em></h2>
+          <div class:list={{equipo}}>
+            {equipo && <a href={portada} aria-label="Ampliar la captura original de Marcoss13">
+              <img src={portada} loading="lazy" alt="Marcoss13 y su equipo en AdventureQuest Worlds" width="715" height="455"/>
+            </a>}
+            <div class:list={['items',{medallas, inventario:titulo==='Inventario', actividad:titulo==='Últimas partidas'}]}>
+              {elementos.map(item => <article data-ficha data-nombre={item.titulo + ' ' + (item.detalle || '')}>
+                {medallas ? <details>
+                  <summary>
+                    <img loading="lazy" src={item.imagen} alt="" width="86" height="86"/>
+                    {item.titulo}
+                  </summary>
+                  <p>{item.detalle}</p>
+                </details> : <>
+                  {item.imagen && <img loading="lazy" src={item.imagen} alt="" width="184" height="69"/>}
+                  <div><h3>{item.titulo}</h3><p>{item.detalle}</p></div>
+                </>}
+              </article>)}
+            </div>
+          </div>
+          {elementos.length > 36 && <button class="boton" hidden data-ampliar>Mostrar más</button>}
+        </section>
+      );
+    })}
+  </div>}
+</div>
+<script>
+  const avatar = document.querySelector<HTMLImageElement>('.cuenta [data-alternativa]');
+  if (avatar) {
+    const reemplazar = () => { avatar.src = avatar.dataset.alternativa!; };
+    if (avatar.complete && !avatar.naturalWidth) reemplazar();
+    else avatar.addEventListener('error', reemplazar, {once:true});
+  }
+  const filtro = document.querySelector<HTMLInputElement>('.colecciones #busqueda');
+  for (const boton of document.querySelectorAll<HTMLButtonElement>('[data-ampliar]')) {
+    const grupo = boton.closest('section')!;
+    const fichas = grupo.querySelectorAll<HTMLElement>('[data-ficha]');
+    let limite = 36;
+    function ajustar() {
+      const buscando = !!filtro?.value.trim();
+      fichas.forEach((ficha,i) => ficha.classList.toggle('reservada', !buscando && i >= limite));
+      boton.hidden = buscando || limite >= fichas.length;
+      boton.textContent = 'Mostrar más (' + (fichas.length - limite) + ')';
+    }
+    boton.addEventListener('click', () => {
+      const primera = fichas[limite];
+      limite += 36;
+      ajustar();
+      primera.tabIndex = -1;
+      primera.focus({preventScroll:true});
+      primera.scrollIntoView({block:'nearest'});
+    });
+    filtro?.addEventListener('input', ajustar);
+    ajustar();
+  }
+</script>
+<style>
+  .cabecera {display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:4%;padding:clamp(22px,3vw,45px) 0 clamp(34px,4vw,72px)}
+  .identidad {min-width:0}
+  .cuenta {display:flex;align-items:center;gap:.85rem;font-size:clamp(1rem,1.5vw,1.3rem)}
+  .cuenta img {border-radius:50%;object-fit:contain}
+  .ilustracion {display:block;width:100%;height:auto;mix-blend-mode:multiply}
+  .linkedin .ilustracion {max-height:400px;object-fit:cover;object-position:50% 40%;mix-blend-mode:normal}
+  .aqw .ilustracion {mix-blend-mode:normal;aspect-ratio:1.5;object-fit:cover}
+  h1 {font:650 clamp(3.25rem,7.3vw,7.2rem)/1 var(--serif);margin:1.4rem 0;letter-spacing:-.073em}
+  .aqw h1 {font-size:clamp(2.3rem,5.35vw,5.45rem)}
+  .league-of-legends h1 {font-size:clamp(3.15rem,6.6vw,6.5rem)}
+  h1 em,h2 em {font-family:var(--serif);font-weight:500}
+  .identidad p {font-size:clamp(1.06rem,1.4vw,1.25rem);max-width:39ch;line-height:1.45}
+  .identidad .boton {margin-top:1rem;font-size:1.04rem}
+  .marcas {display:flex;gap:clamp(1rem,4vw,4rem);flex-wrap:wrap;list-style:none;padding:0;margin:0 0 2.4rem;font:italic 550 clamp(1.55rem,2.55vw,2.3rem)/1.12 var(--serif);color:var(--acento);letter-spacing:-.05em}
+  h2 {font:600 clamp(2rem,3.9vw,3.6rem)/1.1 var(--serif);letter-spacing:-.055em;margin-bottom:1.9rem}
+  .experiencia {display:grid;grid-template-columns:1fr 2.3fr;gap:2rem;margin-top:2.75rem}
+  small {font:500 .875rem/1.4 var(--mono);letter-spacing:.04em;color:var(--acento)}
+  .experiencia h3,.estudios h3 {font:570 clamp(1.7rem,2.4vw,2.3rem)/1.18 var(--serif);letter-spacing:-.05em;margin:.6rem 0}
+  .experiencia h3 a {text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px}
+  .experiencia p {white-space:pre-line;line-height:1.72;max-width:71ch;margin-top:1rem}
+  .estudios,.fotos {display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:2rem}
+  .estudios a {padding:1.6rem 2rem;background:var(--panel);border-left:4px solid var(--acento)}
+  .estudios a:last-child {background:#e1ebe3;border-color:#297767}
+  .instagram-fotos {text-align:center}
+  .fotos {align-items:center;gap:0;max-width:56rem;margin:3rem auto 2.5rem}
+  .fotos a {display:block;background:white;padding:4% 4% 8%;transform:rotate(-4deg);box-shadow:0 .5rem 1.3rem #35220925}
+  .fotos a+a {transform:rotate(5deg) translateX(-3%)}
+  .fotos img {width:100%;height:auto;display:block}
+  .publicaciones {max-width:52rem;margin:2.5rem auto}
+  .publicaciones a {color:var(--acento);text-decoration:underline}
+  .herramientas {display:flex;align-items:center;gap:1.5rem 3rem;margin-bottom:2rem;flex-wrap:wrap}
+  label {position:relative;flex:1 1 22rem;max-width:32rem}
+  label svg {position:absolute;left:1rem;top:calc(50% - 11px)}
+  input {padding-left:3rem;background:transparent;border-radius:2rem;border-color:#a6988b}
+  nav {gap:.9rem 1.4rem;flex:2 1 32rem}
+  nav a {color:var(--acento);font-weight:600}
+  nav a:hover {text-decoration:underline;text-underline-offset:.28rem}
+  .coleccion {padding-block:1.65rem;scroll-margin-top:.75rem}
+  .coleccion h2 em {font-size:.58em}
+  .equipo {display:grid;grid-template-columns:1fr 1.2fr;gap:4%;align-items:center}
+  .equipo img {width:100%;height:auto;display:block}
+  .items {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6rem}
+  .items article {min-width:0;overflow-wrap:anywhere}
+  .items article:not([hidden],.reservada) {display:flex;align-items:center;gap:1rem}
+  .items :global(.reservada) {display:none}
+  .items h3 {font-size:1.15rem;letter-spacing:-.025em}
+  .items p {margin-top:.18rem;color:var(--suave)}
+  .equipo h3 {color:var(--acento);font:500 .85rem/1.3 var(--mono);text-transform:uppercase;letter-spacing:.08em}
+  .equipo p {color:var(--tinta);font-weight:600}
+  .inventario {grid-template-columns:repeat(auto-fill,minmax(min(205px,100%),1fr))}
+  .inventario h3 {font-size:1rem}
+  .medallas {grid-template-columns:repeat(auto-fill,minmax(min(145px,100%),1fr));gap:1.8rem 1rem}
+  .medallas article:not([hidden],.reservada) {align-items:start}
+  details {width:100%;text-align:center}
+  summary {list-style:none;line-height:1.3;font-weight:600}
+  summary::-webkit-details-marker {display:none}
+  summary::after {content:' +';font-weight:400;color:var(--acento)}
+  details[open] summary::after {content:' −'}
+  summary img {display:block;margin:0 auto .85rem;object-fit:contain;border-radius:.5rem}
+  details p {padding:.7rem;font-size:.9rem;background:var(--panel)}
+  [data-ampliar] {margin:2.2rem auto 0;display:flex}
+  .actividad article {padding:1.1rem;background:var(--panel);border-radius:.25rem}
+  @media(prefers-reduced-motion:no-preference) {
+    .ilustracion {animation:imprimir .72s cubic-bezier(.21,.67,.25,1)}
+    summary img,.estudios a,.fotos a {transition:transform .4s}
+    summary:hover img,.estudios a:hover {transform:translateY(-5px)}
+    .fotos a:is(:hover,:focus-visible) {transform:rotate(0) scale(1.045);z-index:1}
+  }
+  @keyframes imprimir {from{opacity:0;transform:translateY(14px) scale(.975)}}
+  @media(max-width:940px) {
+    .steam .items:not(.medallas),.equipo {grid-template-columns:1fr;gap:1.25rem}
+    .experiencia {grid-template-columns:1fr 1.8fr}
+    .equipo img {max-width:650px}
+  }
+  @media(max-width:730px) {
+    .cabecera,.experiencia,.estudios,.actividad {grid-template-columns:1fr;gap:1.5rem}
+    .cabecera {padding-bottom:2rem}
+    h1 {font-size:clamp(3rem,13vw,5.3rem)}
+    .aqw h1 {font-size:clamp(2.15rem,10.1vw,4.85rem)}
+    .ilustracion {width:min(100%,380px);margin:auto}
+    .marcas {gap:1rem 1.4rem;margin-bottom:1.7rem}
+    .marcas li {font-size:clamp(1.2rem,5vw,2rem)}
+    .medallas,.inventario {grid-template-columns:repeat(auto-fill,minmax(min(130px,100%),1fr));gap:1.45rem .85rem}
+    .steam .items:not(.medallas) article img {width:38%;height:auto}
+    nav {gap:.75rem 1rem}
+    .experiencia {gap:.75rem}
+  }
+</style>
