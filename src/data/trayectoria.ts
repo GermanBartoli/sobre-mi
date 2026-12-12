@@ -6,7 +6,7 @@ export const profile = {
   github: 'https://github.com/GermanBartoli',
   linkedin: 'https://www.linkedin.com/in/germanbartoli/',
   wakatime: 'https://wakatime.com/@GermanBartoli',
-  platzi: 'https://platzi.com/p/germanbartoli/',
+  platzi: 'https://platzi.com/p/GermanBartoli/',
 };
 
 export const experience = [
@@ -22,7 +22,7 @@ export const experience = [
     title: 'DevSpirit',
     role: 'Desarrollo de software',
     text: 'Como freelancer full-time, desarrollé desde cero un software a medida para un instituto educativo: gestión de profesores y alumnos, pagos, documentación, inscripción a materias y calificaciones. Modelé la base de datos, implementé el acceso a los datos y participé en la migración del sistema anterior. También colaboré en la interfaz de usuario y su integración con el backend.',
-    url: 'https://sistemasisi.com/',
+    url: 'https://germanbartoli.pages.dev/proyectos/Academic-System-DevSpirit/',
   },
 ];
 

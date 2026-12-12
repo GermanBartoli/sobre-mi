@@ -33,7 +33,7 @@ const destacados = ['aqw','youtube','steam'].map(id => perfiles.find(p => p.id =
   {!perfil && <link rel="preload" as="image" href="/media/german-portada.png" fetchpriority="high"/>}
 </head><body>
 <a class="saltar" href={perfil ? "#contenido" : "#alias"}>Saltar al contenido</a>
-{perfil && <header><div class="barra"><a class="marca" href="/" aria-label="Germán Bartoli, inicio">gb<span>.</span></a><nav aria-label="Principal"><a href="/#perfiles">Mis perfiles</a><a href="/#peliculas">Películas</a><a href={cuaderno}>Retro</a><a href={portfolio}>Portfolio</a></nav></div></header>}
+{perfil && <header><div class="barra"><a class="marca" href="/" aria-label="gb. Germán Bartoli, inicio">gb<span>.</span></a><nav aria-label="Principal"><a href="/#perfiles">Mis perfiles</a><a href="/#peliculas">Películas</a><a href={cuaderno}>Retro</a><a href={portfolio}>Portfolio</a></nav></div></header>}
 <main id="contenido">
 {!perfil ? <>
   <Portada />
@@ -49,7 +49,7 @@ const destacados = ['aqw','youtube','steam'].map(id => perfiles.find(p => p.id =
         <a class="pelicula" href={'https://www.youtube.com/watch?v=' + video}
           data-reproductor={'https://www.youtube-nocookie.com/embed/' + video}
           data-titulo={titulo} data-descripcion={descripcion}
-          aria-haspopup="dialog" aria-label={'Ver tráiler de ' + titulo}>
+          aria-haspopup="dialog">
           <span class="miniatura">
             <img src={'https://i.ytimg.com/vi/' + video + '/mqdefault.jpg'} width="320" height="180" loading="lazy" alt="" />
             <span class="icono-reproducir" aria-hidden="true">▶</span>
@@ -87,7 +87,7 @@ const destacados = ['aqw','youtube','steam'].map(id => perfiles.find(p => p.id =
     {item.url && <a class="texto" href={item.url} target="_blank" rel="noreferrer">{perfil.id === 'google-play' ? 'Ver juego en Google Play ↗' : 'Abrir original'}</a>}</div></article>)}</div></section>)}</div>}
   <div class="pie-perfil"><small>Perfil consultado el {perfil.id === 'google-play' ? '10' : '2'} de diciembre de 2026</small><a href="/#perfiles">Explorar otro perfil</a></div>
 </>}
-</main><footer><a class="marca" href="/" aria-label="Germán Bartoli, inicio">gb<span>.</span></a><a href={cuaderno}>Abrir el cuaderno retro</a></footer>
+</main><footer><a class="marca" href="/" aria-label="gb. Germán Bartoli, inicio">gb<span>.</span></a><a href={cuaderno}>Abrir el cuaderno retro</a></footer>
 <dialog aria-labelledby="titulo-video" closedby="any">
   <div class="ficha-video">
     <div class="cabecera-video"><h2 id="titulo-video"></h2><form method="dialog"><button aria-label="Cerrar" autofocus>×</button></form></div>
@@ -129,7 +129,9 @@ const destacados = ['aqw','youtube','steam'].map(id => perfiles.find(p => p.id =
       evento.preventDefault();
       const marco = document.createElement('iframe');
       marco.src = boton.dataset.reproductor!;
-      marco.title = boton.getAttribute('aria-label') || boton.textContent?.trim() || 'Reproductor';
+      marco.title = boton instanceof HTMLAnchorElement && boton.dataset.titulo
+        ? 'Tráiler de ' + boton.dataset.titulo
+        : boton.textContent?.trim() || 'Reproductor';
       marco.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
       marco.allowFullscreen = true;
       video.replaceChildren(marco);
