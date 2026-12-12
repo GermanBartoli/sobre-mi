@@ -65,8 +65,9 @@ const numero = (n: number) => String(n).padStart(2, '0');
       ))}
     </div>
     <div class="rollo" role="group" aria-label="Elegir película">
-      {peliculas.map(({titulo, imagen, nombre, subtitulo}, i) => (
-        <button aria-pressed={i===0} aria-controls={'peli-'+i} aria-label={titulo}>
+      {peliculas.map(({imagen, nombre, subtitulo}, i) => (
+        <button aria-pressed={i===0} aria-controls={'peli-'+i}
+          aria-description={nombre === 'Piratas del Caribe' ? subtitulo : undefined}>
           <img loading="lazy" src={imagen} width="1672" height="941" alt=""/>
           <span><b>{numero(i+1)}</b>{nombre === 'Piratas del Caribe' ? nombre : nombre + ' ' + subtitulo}</span>
         </button>
@@ -159,7 +160,7 @@ const numero = (n: number) => String(n).padStart(2, '0');
       linear-gradient(90deg,#0e0c09 7%,#0e0c09ef 22%,#0e0c09b0 40%,transparent 73%);
   }
   .guion {min-width:0}
-  h3 {font:400 clamp(4rem,8.1vw,8.5rem)/1.12 var(--cartel);letter-spacing:-.02em;text-transform:uppercase;text-shadow:0 3px 22px #0006}
+  h3 {font:400 clamp(4rem,8.1vw,8.5rem)/1.12 var(--cartel);letter-spacing:-.02em;text-transform:uppercase;text-shadow:0 1px 3px #0e0c09a8,0 3px 22px #0006}
   h3 em {font:italic 450 .55em/1.1 var(--serif);letter-spacing:-.07em;text-transform:none;color:inherit;margin-left:0}
   h3.larga {font-size:clamp(3.3rem,5.6vw,6.75rem)}
   h3.larga em {display:block;margin:.1em 0 0}

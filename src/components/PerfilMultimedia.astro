@@ -108,7 +108,8 @@ function fotoDestacada(imagen = '') {
       {elementos.map((item, indice) => (
         <article data-ficha data-nombre={item.titulo}>
           <a class="pieza" href={item.url} data-reproductor={item.reproductor} data-titulo={item.titulo}
-            aria-label={'Reproducir ' + item.titulo} aria-haspopup="dialog">
+            aria-label={listas ? undefined : 'Reproducir ' + item.titulo}
+            aria-description={listas ? 'Reproducir lista' : undefined} aria-haspopup="dialog">
             {listas ? <>
               <span class="numero">{String(indice + 1).padStart(3, '0')}</span>
               <span class="play" aria-hidden="true"></span>
