@@ -380,7 +380,12 @@ dialog {
   background: var(--fondo);
   color: var(--tinta);
 }
+dialog:modal {
+  overscroll-behavior: contain;
+}
 dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
   background: rgb(9 10 9 / 84%);
 }
 .cabecera-video, .pie-video {

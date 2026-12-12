@@ -14,9 +14,11 @@ let anterior = '';
 sorpresa?.addEventListener('click', () => {
   const opciones = Array.from(document.querySelectorAll<HTMLAnchorElement>('nav a:not([aria-current])')).filter(a => a.href !== anterior);
   const elegida = opciones[Math.floor(Math.random() * opciones.length)];
-  const destino = document.querySelector<HTMLAnchorElement>('#destino');
+  const destino = document.querySelector<HTMLOutputElement>('#destino');
   if (!destino || !elegida) return;
   anterior = elegida.href;
-  destino.href = elegida.href;
-  destino.textContent = 'Abrir ' + elegida.textContent;
+  const enlace = document.createElement('a');
+  enlace.href = elegida.href;
+  enlace.textContent = 'Abrir ' + elegida.textContent;
+  destino.replaceChildren(enlace);
 });

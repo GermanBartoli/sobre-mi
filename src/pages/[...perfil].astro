@@ -30,8 +30,9 @@ const destacados = ['aqw','youtube','steam'].map(id => perfiles.find(p => p.id =
   <meta name="theme-color" content="#f8f6f1"/><title>{titulo}</title>
   <meta name="description" content={perfil?.resumen ?? 'Los perfiles, juegos, videos y proyectos de Germán Bartoli, desde Villa Allende.'}/>
   <link rel="icon" href="/media/favicon.png"/>
+  {!perfil && <link rel="preload" as="image" href="/media/german-portada.png" fetchpriority="high"/>}
 </head><body>
-<a class="saltar" href="#contenido">Saltar al contenido</a>
+<a class="saltar" href={perfil ? "#contenido" : "#alias"}>Saltar al contenido</a>
 {perfil && <header><div class="barra"><a class="marca" href="/" aria-label="Germán Bartoli, inicio">gb<span>.</span></a><nav aria-label="Principal"><a href="/#perfiles">Mis perfiles</a><a href="/#peliculas">Películas</a><a href={cuaderno}>Retro</a><a href={portfolio}>Portfolio</a></nav></div></header>}
 <main id="contenido">
 {!perfil ? <>
@@ -87,11 +88,11 @@ const destacados = ['aqw','youtube','steam'].map(id => perfiles.find(p => p.id =
   <div class="pie-perfil"><small>Perfil consultado el {perfil.id === 'google-play' ? '10' : '2'} de diciembre de 2026</small><a href="/#perfiles">Explorar otro perfil</a></div>
 </>}
 </main><footer><a class="marca" href="/" aria-label="Germán Bartoli, inicio">gb<span>.</span></a><a href={cuaderno}>Abrir el cuaderno retro</a></footer>
-<dialog aria-labelledby="titulo-video">
+<dialog aria-labelledby="titulo-video" closedby="any">
   <div class="ficha-video">
     <div class="cabecera-video"><h2 id="titulo-video"></h2><form method="dialog"><button aria-label="Cerrar" autofocus>×</button></form></div>
     <div id="video"></div>
-    <div class="pie-video" hidden><p></p><a class="texto" target="_blank" rel="noopener">Ver en YouTube</a></div>
+    <div class="pie-video" hidden></div>
   </div>
 </dialog>
 <script>
@@ -136,16 +137,30 @@ const destacados = ['aqw','youtube','steam'].map(id => perfiles.find(p => p.id =
       const pie = dialogo.querySelector<HTMLElement>('.pie-video')!;
       pie.hidden = !(boton instanceof HTMLAnchorElement);
       if (boton instanceof HTMLAnchorElement) {
-        pie.querySelector('p')!.textContent = boton.dataset.descripcion || '';
-        pie.querySelector('a')!.href = boton.href;
+        const descripcion = document.createElement('p');
+        descripcion.textContent = boton.dataset.descripcion || '';
+        const enlace = document.createElement('a');
+        enlace.className = 'texto';
+        enlace.textContent = 'Ver en YouTube';
+        enlace.href = boton.href;
+        enlace.target = '_blank';
+        enlace.rel = 'noopener';
+        pie.replaceChildren(descripcion, enlace);
       }
       dialogo.showModal();
     });
   });
-  let inicioEnFondo = false;
-  dialogo.addEventListener('pointerdown', evento => { inicioEnFondo = evento.target === dialogo; });
-  dialogo.addEventListener('click', evento => {
-    if (inicioEnFondo && evento.target === dialogo) dialogo.close();
-  });
+  if (!('closedBy' in HTMLDialogElement.prototype)) {
+    const fuera = (evento: PointerEvent) => {
+      const borde = dialogo.getBoundingClientRect();
+      return evento.clientX < borde.left || evento.clientX > borde.right ||
+        evento.clientY < borde.top || evento.clientY > borde.bottom;
+    };
+    let inicioEnFondo = false;
+    dialogo.addEventListener('pointerdown', evento => { inicioEnFondo = fuera(evento); });
+    dialogo.addEventListener('pointerup', evento => {
+      if (inicioEnFondo && fuera(evento)) dialogo.close();
+    });
+  }
   dialogo.addEventListener('close', () => video.replaceChildren());
 </script></body></html>
