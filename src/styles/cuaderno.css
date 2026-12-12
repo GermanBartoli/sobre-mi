@@ -42,3 +42,7 @@ footer { border-top: 1px solid var(--linea); margin-top: 3rem; padding: 1.4rem 0
 }
 @media (max-width: 650px) { .portada { grid-template-columns: 1fr; gap: 2rem; }.postal { max-width: min(78%,320px); }.atajos { margin-top: 1rem; }nav { gap: .15rem; }nav a { padding: .4rem .62rem; }.volver, header>span { font-size: .85rem; } }
 .experimentos { margin-bottom: 2.5rem; }.experimentos output { margin-top: .8rem; }
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-group(root) { animation-duration: .3s; }
+}
