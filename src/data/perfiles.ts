@@ -110,7 +110,7 @@ export const perfiles: Perfil[] = [
     nombre: 'Steam',
     usuario: 'KillerBiss',
     categoria: 'Juegos',
-    resumen: 'Mi colección de insignias y los juegos de mi actividad reciente.',
+    resumen: 'Mis Steam Replay, mis juegos recientes y mi colección de insignias.',
     url: 'https://steamcommunity.com/id/KillerBiss',
     imagen: steam.avatar,
     cifras: [steam.insignias.length + ' insignias', 'Desde 2013'],

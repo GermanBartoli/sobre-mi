@@ -13,7 +13,7 @@ const fichas = (indices: number[]) => indices.map(i => enlaces[i]);
 <!doctype html>
 <html lang="es-AR"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="description" content="El cuaderno personal de Germán Bartoli. Fotos, juegos, música, proyectos y pruebas desde Córdoba."/><link rel="canonical" href={new URL(Astro.url.pathname, 'https://germanbartoli-sobre-mi.pages.dev')}/><link rel="icon" href="/media/favicon.png"/><title>{titulo} · El cuaderno de Germán Bartoli</title></head>
 <body><a class="salto" href="#contenido">Saltar al contenido</a><div class="hoja">
-<header><a href="/retro/" class="firma">gb<span>.</span></a><span>Cuaderno personal</span><a class="volver" href="/">Volver a Sobre mí</a></header>
+<header><a href="/retro/" class="firma">gb<span>.</span></a><span>Cuaderno personal</span><a class="volver" href="/">Inicio</a></header>
 <nav aria-label="Secciones del cuaderno">{paginas.map(([clave,nombre]) => <a href={ruta(clave)} aria-current={id === clave ? 'page' : undefined}>{nombre}</a>)}</nav>
 <main id="contenido">
 {!id ? <>

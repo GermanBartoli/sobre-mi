@@ -4,6 +4,7 @@ import '../estilo.css';
 import Portada from '../components/Portada.astro';
 import MisPerfiles from '../components/MisPerfiles.astro';
 import Destacados from '../components/Destacados.astro';
+import SteamReplay from '../components/SteamReplay.astro';
 import Recortes from '../components/Recortes.astro';
 import Filmoteca from '../components/Filmoteca.astro';
 import Album from '../components/Album.astro';
@@ -45,12 +46,13 @@ const Pagina = paginas[perfil?.id as keyof typeof paginas] ?? PerfilColeccion;
   {!perfil && <link rel="preload" as="image" href="/media/german-portada.png" fetchpriority="high"/>}
 </head><body class:list={{ 'pagina-perfil': perfil }}>
 <a class="saltar" href={perfil ? "#contenido" : "#alias"}>Saltar al contenido</a>
-{perfil && <header><div class="barra"><a class="marca" href="/" aria-label="gb. Germán Bartoli, inicio">gb<span>.</span></a><nav aria-label="Principal"><a href="/#perfiles">Mis perfiles</a><a href="/#peliculas">Películas</a><a href={cuaderno}>Retro</a><a href={portfolio}>Portfolio</a></nav></div></header>}
+{perfil && <header><div class="barra"><a class="marca" href="/" aria-label="gb. Germán Bartoli, inicio">gb<span>.</span></a><nav aria-label="Principal"><a href="/">Inicio</a><a href="/#perfiles">Mis perfiles</a><a href="/#peliculas">Películas</a><a href={cuaderno}>Retro</a><a href={portfolio}>Portfolio</a></nav></div></header>}
 <main id="contenido">
 {!perfil ? <>
   <Portada />
   <MisPerfiles />
   <Destacados />
+  <SteamReplay />
   <Recortes />
   <Filmoteca />
   <Album />

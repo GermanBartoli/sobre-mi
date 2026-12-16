@@ -1,6 +1,7 @@
 ---
 import type { Perfil } from '../data/perfiles';
 import { experience, education } from '../data/trayectoria';
+import SteamReplay from './SteamReplay.astro';
 import FavoritosTwitter from './FavoritosTwitter.astro';
 
 interface Props { perfil: Perfil }
@@ -35,6 +36,8 @@ const icono = '/media/perfiles/' + id + '.png';
   {cifras && <ul class="marcas">
     {cifras.map(cifra => <li>{cifra}</li>)}
   </ul>}
+
+  {id === 'steam' && <SteamReplay />}
 
   {id === 'linkedin' && <section id="coleccion-0">
     <h2>Experiencia <em>profesional.</em></h2>

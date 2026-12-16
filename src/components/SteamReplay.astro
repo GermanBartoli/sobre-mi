@@ -1,0 +1,38 @@
+---
+const resumenes = [
+  { anio: 2026, sesiones: 490, juegos: 47, nuevos: 22, logros: 96, racha: 29 },
+  { anio: 2025, sesiones: 466, juegos: 29, nuevos: 7, logros: 55, racha: 25 },
+  { anio: 2024, sesiones: 416, juegos: 29, nuevos: 8, logros: 108, racha: 18 },
+  { anio: 2023, sesiones: 393, juegos: 32, nuevos: 15, logros: 72, racha: 21 },
+];
+---
+<section id="steam-replay" aria-labelledby="titulo-replay">
+  <h2 class="titulo-editorial" id="titulo-replay">Mis Steam <em>Replay.</em></h2>
+  <div class="resumenes">
+    {resumenes.map(({ anio, sesiones, juegos, nuevos, logros, racha }) => (
+      <a href={`https://store.steampowered.com/replay/76561198096304489/${anio}`} target="_blank" rel="noreferrer">
+        <img src={`/media/steam-replay/${anio}.png`} width="1200" height="628" loading="lazy" fetchpriority="low" decoding="async"
+          alt={`KillerBiss jugó ${juegos} títulos, ${nuevos} nuevos, en ${sesiones} sesiones y consiguió ${logros} logros.`} />
+        <div class="pie">
+          <strong>Ver Replay {anio} <span aria-hidden="true">↗</span></strong>
+          <small>Racha de {racha} días</small>
+        </div>
+      </a>
+    ))}
+  </div>
+</section>
+
+<style>
+  #steam-replay {scroll-margin-top:1.5rem}
+  :global(.perfil) #steam-replay {padding-bottom:clamp(2.5rem,5vw,4.5rem)}
+  :global(.perfil) #titulo-replay {font-size:clamp(2rem,3.9vw,3.6rem)}
+  .resumenes {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.5rem,3vw,2.5rem) 2%}
+  img {display:block;width:100%;height:auto}
+  .pie {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.25rem .75rem;padding:.7rem 0;border-bottom:1px solid var(--linea)}
+  strong {font-size:clamp(1rem,1.5vw,1.2rem)}
+  span {color:var(--acento)}
+  a:is(:hover,:focus-visible) strong {text-decoration:underline;text-underline-offset:.25em}
+  @media (max-width:760px) {
+    .resumenes {grid-template-columns:1fr}
+  }
+</style>

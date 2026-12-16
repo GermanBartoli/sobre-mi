@@ -335,6 +335,12 @@ body:has([data-reproductor*='tiktok']) dialog iframe {
     font-size: 0.875rem;
   }
 }
+@media (max-width: 355px) {
+  .barra nav {
+    gap: 0.25rem;
+    font-size: 0.8rem;
+  }
+}
 [hidden] {display:none!important}
 .titulo-editorial {
   font: 600 clamp(2.8rem,6.1vw,5.8rem)/1.06 var(--serif);
