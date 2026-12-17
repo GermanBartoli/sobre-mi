@@ -222,7 +222,9 @@ form p { color:var(--secundario) }
   th:nth-child(n+5),td:nth-child(n+5) { font-size:12px }
   th,td,th:nth-child(n) { padding-inline:7px }
   th:nth-child(2),td:nth-child(2) { padding-inline:3px }
-  .pings { grid-template-columns:1fr; gap:1px; font-size:12px }
+  td:nth-child(2) { padding-block:0 }
+  tbody button { scroll-margin-block:68px calc(80px + env(safe-area-inset-bottom)) }
+  .pings { grid-template-columns:1fr; gap:1px; font-size:12px; line-height:1.2 }
   .pings>div { display:flex; align-items:center; justify-content:space-between; gap:2px; max-width:47px; width:100%; margin:auto }
   .pings svg { width:14px; height:14px }
   .pings strong { margin:0 }
