@@ -1,0 +1,23 @@
+<section id="internet" aria-labelledby="titulo-internet">
+  <a href="/velocidades-de-internet/">
+    <div>
+      <h2 id="titulo-internet" class="titulo-editorial">Mis velocidades de <em>internet.</em></h2>
+      <span>Ver historial de Speedtest <span aria-hidden="true">→</span></span>
+    </div>
+    <svg viewBox="0 0 200 112" fill="none" aria-hidden="true">
+      <path d="M10 100a90 90 0 0 1 180 0" stroke="var(--linea)" stroke-width="9" />
+      <path d="M10 100a90 90 0 0 1 153-64" stroke="currentColor" stroke-width="9" />
+      <path d="M94 94 165 35 106 106Z" fill="currentColor" />
+      <circle cx="100" cy="100" r="9" fill="currentColor"/>
+    </svg>
+  </a>
+</section>
+
+<style>
+  #internet { padding-block: 0; scroll-margin-top: 2rem }
+  a { display:flex; align-items:center; justify-content:space-between; gap:1rem; border-block:1px solid var(--linea); padding:clamp(1.6rem,4vw,3.4rem) 0 }
+  h2 { font-size:clamp(2.1rem,4.6vw,4rem); margin-bottom:.85rem }
+  span { font-weight:650; color:var(--acento) }
+  svg { width:clamp(74px,14vw,160px); flex:none; color:var(--acento) }
+  a:is(:hover,:focus-visible) span { text-decoration:underline; text-underline-offset:.3em }
+</style>

@@ -1,0 +1,128 @@
+---
+import '../styles/velocidades.css';
+
+const trazos = {
+  descarga: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v12m-5-5 5 5 5-5',
+  subida: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 18V6m-5 5 5-5 5 5',
+  ping: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M10 6 6 10h11M14 18l4-4H7',
+  lupa: 'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6',
+  telefono: 'M7 2h10v20H7zM11 19h2',
+  tablet: 'M2 5h20v14H2zM19 12h.1',
+  navegador: 'M2 4h20v16H2zM5 7h.1m2.5 0h.1m2.5 0h.1',
+  wifi: 'M2 8q10-8 20 0M5 12q7-6 14 0M8 16q4-4 8 0M12 19v.5',
+  movil: 'M4 20v-2m5 2v-6m5 6V9m5 11V4',
+  nota: 'M4 2h16v20H4zM8 7h8m-8 5h8m-8 5h5',
+  compartir: 'M2 20c1-9 5-12 12-12V3l8 9-8 8v-5q-7-1-12 5Z',
+  quitar: 'M3 6h18M9 3h6M5 6l2 15h10l2-15',
+  cerrar: 'M5 5l14 14M5 19 19 5',
+  antes: 'm15 5-7 7 7 7',
+  primera: 'M5 5v14M18 5l-7 7 7 7',
+  importar: 'M4 15v5h16v-5M12 16V3m-5 5 5-5 5 5',
+  tema: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 2a10 10 0 0 0 0 20Z',
+  info: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 11v6m0-10v.2',
+  servidor: 'M3 3h18v8H3zM3 13h18v8H3zM6 7h1m-1 10h1',
+  conexiones: 'M3 5h14m-3-3 3 3-3 3M3 12h19m-3-3 3 3-3 3M3 19h14m-3-3 3 3-3 3',
+};
+const columnas = [
+  ['fecha','Fecha y hora'], ['ping','Ping','ms'], ['descarga','Descarga','Mbps'],
+  ['subida','Subida','Mbps'], ['servidor','Servidor / Ciudad'], ['proveedor','Proveedor']
+];
+---
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <meta name="description" content="Mi historial de Speedtest desde 2018. Explorá las velocidades de descarga, subida y el ping de cada prueba."/>
+  <title>Mis velocidades de internet · Germán Bartoli</title>
+  <link rel="icon" href="/media/favicon.png"/>
+</head>
+<body>
+  <svg class="simbolos" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    {Object.entries(trazos).map(([nombre,d]) => <symbol id={'i-'+nombre} viewBox="0 0 24 24"><path d={d} /></symbol>)}
+  </svg>
+  <header class="cabecera">
+    <nav aria-label="Principal">
+      <a class="inicio" href="/#internet" aria-label="gb. Volver a Sobre mí">gb<span>.</span></a>
+      <span class="titulo">Mis velocidades de internet</span>
+      <button id="tema" aria-label="Modo claro" aria-pressed="false" title="Cambiar tema"><svg><use href="#i-tema"/></svg></button>
+      <button id="importar" class="contorno" aria-label="Importar CSV"><svg><use href="#i-importar"/></svg> Importar<span> CSV</span></button>
+    </nav>
+  </header>
+  <main>
+    <a class="medir" href="https://www.speedtest.net/es" target="_blank" rel="noopener noreferrer"
+      aria-label="GO · Hacer una prueba en Speedtest (abre otra pestaña)" title="Medir mi velocidad en Speedtest">GO</a>
+    <div class="encabezado">
+      <h1>Historial de resultados</h1>
+      <button id="ayuda" aria-label="Información sobre las mediciones" title="Acerca de los datos"><svg><use href="#i-info"/></svg></button>
+    </div>
+    <p id="estado" role="status">Cargando mediciones…</p>
+    <div id="historial" hidden>
+      <section aria-label="Evolución de la velocidad">
+        <div class="opciones">
+          <div role="group" aria-label="Velocidad">
+            {['descarga','subida'].map((nombre,i) => <button data-metrica={nombre} aria-pressed={i===0?'true':'false'}>
+              <svg class={nombre}><use href={'#i-'+nombre}/></svg>{i?'Subida':'Descarga'}
+            </button>)}
+          </div>
+          <div role="group" aria-label="Origen">
+            <button data-filtro="todos" aria-pressed="true">Todos los resultados</button>
+            <button data-filtro="web" aria-pressed="false" title="Incluye navegadores estimados según el consumo de datos">Solo web</button>
+          </div>
+          <span class="indicacion"><svg><use href="#i-lupa"/></svg> Arrastrá para ampliar</span>
+          <button id="restablecer" hidden>Restablecer zoom</button>
+          <button id="exportar" title="Exportar resultados en CSV" aria-label="Exportar resultados en CSV"><svg><use href="#i-compartir"/></svg></button>
+        </div>
+        <div class="grafico">
+          <canvas tabindex="0" aria-label="Mediciones en Mbps. Recorré los puntos con las flechas, abrí el detalle con Enter y restablecé el zoom con Escape."></canvas>
+          <div class="pista" role="status" hidden></div>
+        </div>
+        <div class="leyenda">
+          {['Teléfono', 'Tablet', 'Navegador'].map((nombre,i) =>
+            <button data-equipo={nombre} aria-pressed="false">
+              <svg class={['telefono','tablet','navegador'][i]}><use href={'#i-'+['telefono','tablet','navegador'][i]}/></svg>{nombre}
+            </button>)}
+        </div>
+      </section>
+      <table aria-label="Mediciones de internet">
+        <thead><tr>
+          {columnas.map(([campo,nombre,unidad]) => <th scope="col">
+            <button data-orden={campo}>{unidad && <svg class={campo}><use href={'#i-'+campo}/></svg>}
+              <span>{nombre}</span>{unidad && <small>{unidad}</small>}
+            </button>
+          </th>)}
+          <th scope="col">Acciones</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+      <nav class="paginacion" aria-label="Paginación de resultados">
+        <label>Filas<span> por página</span>
+          <select id="cantidad">{[10,25,50,100,0].map(n=><option value={n} selected={n===50}>{n || 'Todas'}</option>)}</select>
+        </label>
+        <div>
+          {['Primera página','Página anterior','Página siguiente','Última página'].map((texto,i) => <>
+            {i === 2 && <output id="rango"></output>}
+            <button aria-label={texto} title={texto} data-paso={i}><svg><use href={i===0||i===3?'#i-primera':'#i-antes'}/></svg></button>
+          </>)}
+        </div>
+        <label><span>Página </span><input type="number" aria-label="Número de página" min="1" id="pagina"/> de <span id="paginas"></span></label>
+      </nav>
+    </div>
+  </main>
+  <dialog id="detalle" aria-label="Detalle de la medición" closedby="any"></dialog>
+  <dialog id="panel" aria-labelledby="titulo-panel" closedby="any">
+    <div class="fila">
+      <h2 id="titulo-panel"></h2>
+      <button aria-label="Cerrar" data-cerrar><svg><use href="#i-cerrar"/></svg></button>
+    </div>
+    <form id="formulario" method="dialog">
+      <div id="contenido"></div>
+      <label id="clave">Clave de edición<input type="password" name="clave" autocomplete="current-password"/></label>
+      <p role="status" id="mensaje"></p>
+      <button class="contorno" type="submit"></button>
+    </form>
+  </dialog>
+  <div id="aviso" role="status" hidden></div>
+  <script src="../scripts/velocidades.js"></script>
+</body>
+</html>

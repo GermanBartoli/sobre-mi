@@ -22,6 +22,14 @@
 
 Elegí una tarjeta en **Mis perfiles** para abrir su página y recorrer las colecciones. Entre los destacados están AQW, YouTube y Steam.
 
+## Mis velocidades de internet
+
+En [el historial de Speedtest](https://germanbartoli-sobre-mi.pages.dev/velocidades-de-internet/) podés alternar entre descarga y subida, ampliar un período arrastrando y abrir cada medición. Elegí **Todas** en el selector de filas para recorrer el historial completo.
+
+Para actualizarlo, descargá el CSV de [Speedtest](https://www.speedtest.net/results), elegí **Importar CSV** e ingresá la misma clave de edición de Favoritos. Podés importar el archivo completo cada vez. El navegador descarta las direcciones IP y las coordenadas antes de enviar los datos. Las notas se guardan solo en el navegador. Al quitar una prueba, podés deshacer la última baja desde **Importar CSV** en la misma pestaña.
+
+Las pruebas están en la tabla `velocidades_internet` de la base D1 vinculada como `GENERAL`. El esquema se encuentra en [bd/velocidades.sql](bd/velocidades.sql). Para probar el importador y la API con una base temporal, ejecutá `node --test tests/velocidades.test.js` con Node 24 o posterior.
+
 ## Cuaderno personal
 
 El [cuaderno personal](https://germanbartoli-sobre-mi.pages.dev/retro/) reúne otra parte del recorrido. También podés visitar el [portfolio de proyectos](https://germanbartoli.pages.dev/).
