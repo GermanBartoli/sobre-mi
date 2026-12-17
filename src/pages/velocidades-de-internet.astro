@@ -87,7 +87,7 @@ const columnas = [
       <table aria-label="Mediciones de internet">
         <thead><tr>
           {columnas.map(([campo,nombre,unidad]) => <th scope="col">
-            <button data-orden={campo}>{unidad && <svg class={campo}><use href={'#i-'+campo}/></svg>}
+            <button data-orden={campo} title={campo === 'ping' ? 'Ordenar por ping en reposo' : undefined}>{unidad && <svg class={campo}><use href={'#i-'+campo}/></svg>}
               <span>{nombre}</span>{unidad && <small>{unidad}</small>}
             </button>
           </th>)}

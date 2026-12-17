@@ -61,7 +61,7 @@ function mostrarTabla(numero = 1) {
         <span>${f.dia} <small>${f.hora}${f.curva_descarga || f.curva_subida
           ? '<svg class="onda" role="img" aria-label="Con curvas de velocidad" viewBox="0 0 24 16"><path d="M1 9h4l3-7 5 12 4-9 2 4h4"/></svg>' : ''}</small></span>
       </button></td>
-      <td>${f.ping ?? '—'}</td>
+      <td><div class="pings">${pings(f)}</div></td>
       <td>${f.descarga.toFixed(2)}</td>
       <td>${f.subida.toFixed(2)}</td>
       <td>${escapar(f.servidor)}<small>${escapar(f.ciudad_servidor)}</small></td>
@@ -128,51 +128,54 @@ function curva(serie, campo, titulo) {
 
 function velocidad(f, campo, titulo) {
   const mb = f['mb_' + campo];
-  const consumo = mb > 0 ? `<small>Datos usados<b>${mb.toFixed(1)} MB</b></small>` : '';
+  const consumo = mb > 0 ? mb.toFixed(1) + ' MB' : '—';
   return `<div class="velocidad">
     <h3>${icono(campo)} ${titulo} <small>Mbps</small></h3>
-    <div><strong>${f[campo].toFixed(2)}</strong>${consumo}</div>
+    <div><strong>${f[campo].toFixed(2)}</strong><small>Datos usados<b>${consumo}</b></small></div>
     ${curva(f['curva_' + campo], campo, titulo)}
   </div>`;
 }
 
+function pings(f, detalleCompleto = false) {
+  const medicion = (nombre, clase, valor, min, max, jitter) => `
+    <div title="Ping en ${nombre.toLowerCase()}">
+      <span>${icono(clase)} <span class="nombre-ping">${nombre}</span></span>
+      <strong>${valor ?? '—'}</strong>
+      ${detalleCompleto ? `<small>Mín. ${min ?? '—'}</small>
+        <small>Máx. ${max ?? '—'}</small>
+        <small>Jitter ${jitter ?? '—'}</small>` : ''}
+    </div>`;
+  return [
+    medicion('Reposo','ping',f.ping,f.ping_min,f.ping_max,f.jitter),
+    medicion('Descarga','descarga',f.ping_descarga,f.descarga_min,f.descarga_max,f.jitter_descarga),
+    medicion('Subida','subida',f.ping_subida,f.subida_min,f.subida_max,f.jitter_subida)
+  ].join('');
+}
+
 function latencias(f) {
-  const ping = (nombre, clase, valor, min, max, jitter) => {
-    if (valor == null && min == null && max == null && jitter == null) return '';
-    return `<div><span>${icono(clase)} ${nombre}</span><strong>${valor ?? '—'}</strong>
-      ${min == null ? '' : '<small>Mín. ' + min + '</small>'}
-      ${max == null ? '' : '<small>Máx. ' + max + '</small>'}
-      ${jitter == null ? '' : '<small>Jitter ' + jitter + '</small>'}</div>`;
-  };
-  const mediciones = [
-    ping('Reposo','ping',f.ping,f.ping_min,f.ping_max,f.jitter),
-    ping('Descarga','descarga',f.ping_descarga,f.descarga_min,f.descarga_max,f.jitter_descarga),
-    ping('Subida','subida',f.ping_subida,f.subida_min,f.subida_max,f.jitter_subida)
-  ].filter(Boolean);
-  const perdida = f.perdida_paquetes == null ? '' : `
-    <div class="perdida"><h3>Pérdida de paquetes <small>%</small></h3>
-    <strong>${f.perdida_paquetes.toFixed(2)}</strong></div>`;
-  if (!mediciones.length && !perdida) return '';
   return `<section><h2>Latencia</h2>
-    ${mediciones.length ? '<h3>Ping <small>ms</small></h3><div class="latencias">' + mediciones.join('') + '</div>' : ''}
-    ${perdida}</section>`;
+    <h3>Ping <small>ms</small></h3>
+    <div class="latencias">${pings(f, true)}</div>
+    <div class="perdida"><h3>Pérdida de paquetes <small>%</small></h3>
+      <strong>${f.perdida_paquetes?.toFixed(2) ?? '—'}</strong>
+    </div>
+  </section>`;
 }
 
 function abrirDetalle(f) {
   seleccion = f;
-  const latencia = latencias(f);
   const dato = (simbolo, nombre, valor) => `<div>${icono(simbolo)}<div>${escapar(nombre)}<small>${escapar(valor)}</small></div></div>`;
   detalle.innerHTML = `
     <div class="fila"><div class="origen">${tipo(f)} ${f.dia} · ${f.hora}</div>
       ${acciones(f)}${boton('cerrar','Cerrar detalle')}</div>
-    <div class="columnas${latencia ? '' : ' sin-latencia'}">
+    <div class="columnas">
       <section><h2>Velocidad</h2>${velocidad(f,'descarga','Descarga')}${velocidad(f,'subida','Subida')}</section>
-      ${latencia}
+      ${latencias(f)}
       <section><h2>Conexiones</h2><div class="conexiones">
         ${dato(iconoRed(f),red(f),f.proveedor)}
         ${dato(equipos[f.equipo],'Dispositivo',f.etiqueta)}
         ${dato('servidor',f.ciudad_servidor || 'Servidor',f.servidor)}
-        ${f.conexiones ? dato('conexiones','Conexiones',f.conexiones) : ''}
+        ${dato('conexiones','Conexiones',f.conexiones)}
       </div></section>
     </div>
     <p class="texto-nota" hidden></p><p role="status"></p>`;
@@ -297,7 +300,7 @@ buscar('#tema').onclick = evento => {
   grafico.dibujar();
 };
 buscar('#ayuda').onclick = () => abrirPanel('Acerca de las mediciones', `
-  <p>Los valores provienen de mis pruebas de Speedtest. La ciudad corresponde al servidor. El detalle muestra las métricas disponibles para cada prueba. Las curvas reproducen la forma de los gráficos de las capturas de Speedtest.</p>
+  <p>Los valores provienen de mis pruebas de Speedtest. La ciudad corresponde al servidor. El ping se mide en milisegundos en reposo, durante la descarga y durante la subida. Un guion indica que falta el dato. Las curvas reproducen la forma de los gráficos de las capturas de Speedtest.</p>
   <p>El CSV no identifica el dispositivo. Cuando falta ese dato, el gráfico y el filtro web estiman navegador si ambos consumos son cero y teléfono si hay tráfico registrado. El detalle señala las estimaciones.</p>
   <p>Arrastrá sobre el gráfico para ampliar un período. Con el teclado, usá las flechas para recorrer pruebas, Enter para abrirlas y Escape para volver.</p>`, '');
 
