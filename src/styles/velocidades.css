@@ -89,6 +89,7 @@ tbody tr { height:108px; cursor:pointer; border-bottom:1px solid var(--cabecera)
 tbody tr:is(:hover,:focus-within) { background:var(--resalte) }
 td:nth-child(6),.fecha,.acciones,.fila>button { color:var(--secundario) }
 .fecha { text-align:left; gap:13px }
+.onda { margin-left:.35em; width:1.15em; height:1em; color:var(--bajada) }
 .tipo { display:grid; gap:4px }
 .tipo svg { width:19px; height:17px }
 .acciones button,.fila>button { width:34px }
@@ -108,7 +109,17 @@ body:has(dialog[open]) { overflow:hidden }
 .fila { gap:8px }
 .origen { font-size:14px; gap:12px; color:var(--secundario) }
 .fila .acciones,#panel .fila button { margin-left:auto }
-.columnas { display:grid; grid-template-columns:25% 37% 38%; margin-top:14px }
+.columnas { display:grid; grid-template-columns:28% 34% 38%; margin-top:14px }
+.columnas.sin-latencia { grid-template-columns:38% 62% }
+.velocidad + .velocidad { margin-top:16px }
+.velocidad>div { display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between; gap:4px 10px }
+.velocidad>div small { font-size:13px; margin-left:17px }
+.velocidad b { display:block; color:var(--texto); font-weight:500 }
+.columnas .velocidad strong { margin-bottom:0 }
+.curva { display:block; width:calc(100% - 20px); height:44px; margin:8px 2px 0 18px; stroke-width:1.8; overflow:visible }
+.perdida { margin-top:25px }
+.perdida strong { margin-left:0 }
+
 .columnas section { padding:0 clamp(12px,2.5vw,34px); border-left:1px solid #777 }
 .columnas section:first-child { padding-left:0; border:0 }
 .columnas section:last-child { padding-right:0 }
@@ -151,7 +162,8 @@ form p { color:var(--secundario) }
   .opciones [role=group] { gap:12px }
   .columnas { grid-template-columns:36% 64%; gap:18px 0 }
   .columnas section:last-child { grid-column:1/-1; border:0; padding:18px 0 0; border-top:1px solid var(--divisor) }
-  .conexiones { grid-template-columns:repeat(4,1fr) }
+  .sin-latencia section:last-child { grid-column:2; border-left:1px solid #777; border-top:0; padding:0 0 0 20px }
+  .sin-latencia .conexiones { grid-template-columns:repeat(2,minmax(0,1fr)) }
 }
 @media(max-width:800px) {
   .cabecera nav { gap:10px; height:58px; padding:0 7px }
@@ -216,7 +228,12 @@ form p { color:var(--secundario) }
   .columnas section,.columnas section:last-child { border:0; border-top:1px solid var(--divisor); padding:15px 0 0; margin-top:14px }
   .columnas section:first-child { display:grid; grid-template-columns:1fr 1fr; padding:0 }
   .columnas section:first-child h2 { grid-column:1/-1 }
-  .columnas section:first-child strong { grid-row:3; margin-bottom:0 }
+  .velocidad + .velocidad { margin:0 }
+  .velocidad>div small { font-size:12px }
+  .curva { height:32px; width:calc(100% - 24px) }
+  .perdida { margin-top:15px }
+  .perdida h3 { margin-bottom:3px }
+  .sin-latencia section:last-child { border-left:0; padding-left:0 }
   .latencias,.conexiones { font-size:12px; gap:12px 5px }
   .latencias small { margin:5px 0 0 12px; font-size:12px }
   .conexiones svg { width:26px; height:26px; padding:4px }
@@ -225,6 +242,7 @@ form p { color:var(--secundario) }
 @media(max-width:360px) {
   th,td,th:nth-child(n) { padding-inline:3px }
   .acciones button { width:24px }
+  .onda { width:.9em; margin-left:2px }
   .fecha { gap:2px; font-size:12px }
   th button { font-size:11px }
   .titulo { font-size:12px }

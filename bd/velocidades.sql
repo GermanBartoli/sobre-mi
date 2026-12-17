@@ -21,6 +21,11 @@ CREATE TABLE IF NOT EXISTS velocidades_internet (
   ping_subida REAL,
   subida_min REAL,
   subida_max REAL,
+  jitter_descarga REAL,
+  jitter_subida REAL,
+  perdida_paquetes REAL CHECK (perdida_paquetes BETWEEN 0 AND 100),
+  curva_descarga TEXT,
+  curva_subida TEXT,
   oculta INTEGER NOT NULL DEFAULT 0,
   UNIQUE (fecha, descarga, subida, servidor, conexion, repeticion)
 );

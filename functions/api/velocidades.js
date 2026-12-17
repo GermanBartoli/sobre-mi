@@ -2,7 +2,8 @@ import { numerarRepeticiones, validarMedicion } from '../../src/scripts/medicion
 
 const consulta = `SELECT fecha, descarga, subida, ping, conexion, servidor, mb_descarga, mb_subida,
     proveedor, ciudad_servidor, dispositivo, conexiones, ping_min, ping_max, jitter,
-    ping_descarga, descarga_min, descarga_max, ping_subida, subida_min, subida_max
+    ping_descarga, descarga_min, descarga_max, ping_subida, subida_min, subida_max,
+    jitter_descarga, jitter_subida, perdida_paquetes, curva_descarga, curva_subida
   FROM velocidades_internet WHERE oculta = 0 ORDER BY fecha DESC, rowid ASC`;
 
 // Una sola sentencia atómica para toda la exportación. Reimportar respeta las bajas y los detalles.
@@ -15,6 +16,11 @@ const insertar = `INSERT INTO velocidades_internet
 
 export async function onRequestGet({ env }) {
   const { results } = await env.GENERAL.prepare(consulta).all();
+  for (const fila of results) {
+    for (const campo of ['curva_descarga', 'curva_subida']) {
+      if (fila[campo]) fila[campo] = JSON.parse(fila[campo]);
+    }
+  }
   return Response.json(results, { headers: { 'Cache-Control': 'no-store' } });
 }
 

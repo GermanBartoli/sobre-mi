@@ -58,7 +58,8 @@ function mostrarTabla(numero = 1) {
     <tr data-indice="${i}">
       <td><button class="fecha" title="Ver detalle de la prueba">
         <span class="tipo" title="${f.etiqueta} · ${red(f)}">${tipo(f)}</span>
-        <span>${f.dia} <small>${f.hora}</small></span>
+        <span>${f.dia} <small>${f.hora}${f.curva_descarga || f.curva_subida
+          ? '<svg class="onda" role="img" aria-label="Con curvas de velocidad" viewBox="0 0 24 16"><path d="M1 9h4l3-7 5 12 4-9 2 4h4"/></svg>' : ''}</small></span>
       </button></td>
       <td>${f.ping ?? '—'}</td>
       <td>${f.descarga.toFixed(2)}</td>
@@ -112,30 +113,66 @@ cantidad.onchange = () => { mostrarTabla(); enfocarTabla(); };
 pagina.onchange = () => { mostrarTabla(+pagina.value); enfocarTabla(); };
 pagina.onkeydown = evento => { if (evento.key === 'Enter') pagina.blur(); };
 
+// El eje vertical conserva las posiciones del trazo en la captura, sin atribuirles Mbps instantáneos.
+function curva(serie, campo, titulo) {
+  if (!Array.isArray(serie) || serie.length < 2 ||
+      !serie.every(y => Number.isFinite(y) && y >= 0 && y <= 44)) return '';
+  const puntos = serie.map((y,x) => x + ',' + y).join(' ');
+  const descripcion = 'Curva de ' + titulo.toLowerCase() + ' reconstruida desde la captura de Speedtest';
+  return `<svg role="img" class="curva ${campo}" aria-label="${descripcion}"
+    viewBox="0 0 ${serie.length-1} 44" preserveAspectRatio="none">
+    <title>${descripcion}</title>
+    <polyline points="${puntos}" vector-effect="non-scaling-stroke" />
+  </svg>`;
+}
+
+function velocidad(f, campo, titulo) {
+  const mb = f['mb_' + campo];
+  const consumo = mb > 0 ? `<small>Datos usados<b>${mb.toFixed(1)} MB</b></small>` : '';
+  return `<div class="velocidad">
+    <h3>${icono(campo)} ${titulo} <small>Mbps</small></h3>
+    <div><strong>${f[campo].toFixed(2)}</strong>${consumo}</div>
+    ${curva(f['curva_' + campo], campo, titulo)}
+  </div>`;
+}
+
+function latencias(f) {
+  const ping = (nombre, clase, valor, min, max, jitter) => {
+    if (valor == null && min == null && max == null && jitter == null) return '';
+    return `<div><span>${icono(clase)} ${nombre}</span><strong>${valor ?? '—'}</strong>
+      ${min == null ? '' : '<small>Mín. ' + min + '</small>'}
+      ${max == null ? '' : '<small>Máx. ' + max + '</small>'}
+      ${jitter == null ? '' : '<small>Jitter ' + jitter + '</small>'}</div>`;
+  };
+  const mediciones = [
+    ping('Reposo','ping',f.ping,f.ping_min,f.ping_max,f.jitter),
+    ping('Descarga','descarga',f.ping_descarga,f.descarga_min,f.descarga_max,f.jitter_descarga),
+    ping('Subida','subida',f.ping_subida,f.subida_min,f.subida_max,f.jitter_subida)
+  ].filter(Boolean);
+  const perdida = f.perdida_paquetes == null ? '' : `
+    <div class="perdida"><h3>Pérdida de paquetes <small>%</small></h3>
+    <strong>${f.perdida_paquetes.toFixed(2)}</strong></div>`;
+  if (!mediciones.length && !perdida) return '';
+  return `<section><h2>Latencia</h2>
+    ${mediciones.length ? '<h3>Ping <small>ms</small></h3><div class="latencias">' + mediciones.join('') + '</div>' : ''}
+    ${perdida}</section>`;
+}
+
 function abrirDetalle(f) {
   seleccion = f;
-  const velocidad = (campo, titulo) => `<h3>${icono(campo)} ${titulo} <small>Mbps</small></h3><strong>${f[campo].toFixed(2)}</strong>`;
-  const ping = (nombre, clase, valor, min, max, jitter) => `
-    <div><span>${icono(clase)} ${nombre}</span><strong>${valor ?? '—'}</strong>
-    <small>Mín. ${min ?? '—'}</small><small>Máx. ${max ?? '—'}</small>
-    <small>Jitter ${jitter ?? '—'}</small></div>`;
+  const latencia = latencias(f);
   const dato = (simbolo, nombre, valor) => `<div>${icono(simbolo)}<div>${escapar(nombre)}<small>${escapar(valor)}</small></div></div>`;
   detalle.innerHTML = `
     <div class="fila"><div class="origen">${tipo(f)} ${f.dia} · ${f.hora}</div>
       ${acciones(f)}${boton('cerrar','Cerrar detalle')}</div>
-    <div class="columnas">
-      <section><h2>Velocidad</h2>${velocidad('descarga','Descarga')}${velocidad('subida','Subida')}</section>
-      <section><h2>Latencia</h2><h3>Ping <small>ms</small></h3><div class="latencias">
-        ${ping('Reposo','ping',f.ping,f.ping_min,f.ping_max,f.jitter)}
-        ${ping('Descarga','descarga',f.ping_descarga,f.descarga_min,f.descarga_max)}
-        ${ping('Subida','subida',f.ping_subida,f.subida_min,f.subida_max)}
-      </div></section>
+    <div class="columnas${latencia ? '' : ' sin-latencia'}">
+      <section><h2>Velocidad</h2>${velocidad(f,'descarga','Descarga')}${velocidad(f,'subida','Subida')}</section>
+      ${latencia}
       <section><h2>Conexiones</h2><div class="conexiones">
         ${dato(iconoRed(f),red(f),f.proveedor)}
         ${dato(equipos[f.equipo],'Dispositivo',f.etiqueta)}
         ${dato('servidor',f.ciudad_servidor || 'Servidor',f.servidor)}
-        ${dato('conexiones','Conexiones',f.conexiones)}
-        ${f.mb_descarga || f.mb_subida ? dato('descarga','Descargados',f.mb_descarga+' MB') + dato('subida','Subidos',f.mb_subida+' MB') : ''}
+        ${f.conexiones ? dato('conexiones','Conexiones',f.conexiones) : ''}
       </div></section>
     </div>
     <p class="texto-nota" hidden></p><p role="status"></p>`;
@@ -260,7 +297,7 @@ buscar('#tema').onclick = evento => {
   grafico.dibujar();
 };
 buscar('#ayuda').onclick = () => abrirPanel('Acerca de las mediciones', `
-  <p>Los valores provienen de mis pruebas de Speedtest. La ciudad corresponde al servidor. Un guion indica que el dato no está disponible.</p>
+  <p>Los valores provienen de mis pruebas de Speedtest. La ciudad corresponde al servidor. El detalle muestra las métricas disponibles para cada prueba. Las curvas reproducen la forma de los gráficos de las capturas de Speedtest.</p>
   <p>El CSV no identifica el dispositivo. Cuando falta ese dato, el gráfico y el filtro web estiman navegador si ambos consumos son cero y teléfono si hay tráfico registrado. El detalle señala las estimaciones.</p>
   <p>Arrastrá sobre el gráfico para ampliar un período. Con el teclado, usá las flechas para recorrer pruebas, Enter para abrirlas y Escape para volver.</p>`, '');
 
@@ -290,9 +327,12 @@ buscar('#importar').onclick = () => {
 };
 
 buscar('#exportar').onclick = () => {
-  const campos = ['Fecha','Hora','Ping (ms)','Descarga (Mbps)','Subida (Mbps)','Servidor','Ciudad del servidor','Proveedor','Conexión','Dispositivo','MB descargados','MB subidos','Ping en descarga (ms)','Ping en subida (ms)','Jitter (ms)'];
+  const campos = ['Fecha','Hora','Ping (ms)','Descarga (Mbps)','Subida (Mbps)','Servidor','Ciudad del servidor','Proveedor','Conexión','Dispositivo','MB descargados','MB subidos','Ping en descarga (ms)','Ping en subida (ms)','Jitter en reposo (ms)',
+    'Mín. en reposo (ms)','Máx. en reposo (ms)','Mín. en descarga (ms)','Máx. en descarga (ms)',
+    'Jitter en descarga (ms)','Mín. en subida (ms)','Máx. en subida (ms)','Jitter en subida (ms)','Pérdida de paquetes (%)'];
   const filas = visibles.map(f => [f.dia,f.hora,f.ping,f.descarga,f.subida,f.servidor,f.ciudad_servidor,
-    f.proveedor,red(f),f.etiqueta,f.mb_descarga,f.mb_subida,f.ping_descarga,f.ping_subida,f.jitter]);
+    f.proveedor,red(f),f.etiqueta,f.mb_descarga,f.mb_subida,f.ping_descarga,f.ping_subida,f.jitter,
+    f.ping_min,f.ping_max,f.descarga_min,f.descarga_max,f.jitter_descarga,f.subida_min,f.subida_max,f.jitter_subida,f.perdida_paquetes]);
   const csv = [campos,...filas].map(fila => fila.map(valor =>
     '"' + String(valor ?? '').replaceAll('"','""') + '"').join(';')).join('\r\n');
   const enlace = document.createElement('a');

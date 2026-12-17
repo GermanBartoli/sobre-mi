@@ -23,6 +23,7 @@ function entorno() {
   };
   const env = { GENERAL, CLAVE_FAVORITOS: 'prueba' };
   return {
+    bd,
     leer: async () => (await onRequestGet({ env })).json(),
     enviar: (datos, clave = 'prueba') => onRequestPost({
       env, request: new Request('https://ejemplo.invalid/api/velocidades', {
@@ -63,4 +64,21 @@ test('conserva coincidencias, incorpora novedades, permite quitar y deshacer sin
   assert.equal((await leer()).length, 2);
   assert.equal(await cambios({ accion: 'restaurar', fila }), 1);
   assert.equal((await leer()).length, 3);
+});
+
+test('preserva curvas, jitter y pérdida cero al volver a importar el historial', async () => {
+  const { enviar, leer, bd } = entorno();
+  const lote = { accion: 'importar', filas: [fila, { ...fila, fecha: '2025-01-01T08:30' }] };
+  await enviar(lote);
+  bd.prepare(`UPDATE velocidades_internet SET curva_descarga='[31,9.1,5]', curva_subida='[35,7,6]',
+    jitter_descarga=18, jitter_subida=17, perdida_paquetes=0 WHERE fecha=?`).run(fila.fecha);
+  await enviar(lote);
+  const [completa, parcial] = await leer();
+  assert.deepEqual(completa.curva_descarga, [31, 9.1, 5]);
+  assert.deepEqual(completa.curva_subida, [35, 7, 6]);
+  assert.equal(completa.perdida_paquetes, 0);
+  assert.equal(completa.jitter_descarga, 18);
+  assert.equal(completa.jitter_subida, 17);
+  assert.equal(parcial.curva_descarga, null);
+  assert.equal(parcial.perdida_paquetes, null);
 });
