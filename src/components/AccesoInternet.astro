@@ -1,23 +1,41 @@
 <section id="internet" aria-labelledby="titulo-internet">
-  <a href="/velocidades-de-internet/">
-    <div>
-      <h2 id="titulo-internet" class="titulo-editorial">Mis velocidades de <em>internet.</em></h2>
-      <span>Ver historial de Speedtest <span aria-hidden="true">→</span></span>
+  <div>
+    <h2 id="titulo-internet" class="titulo-editorial">Mis velocidades de <em>internet.</em></h2>
+    <p>Personal Fibra · Córdoba · <time datetime="2026-12-17T14:08:00-03:00">17 dic 2026</time></p>
+    <dl>
+      <div><dt>Descarga</dt><dd>946,77 <small>Mbps</small></dd></div>
+      <div><dt>Subida</dt><dd>760,71 <small>Mbps</small></dd></div>
+      <div><dt>Ping</dt><dd>1 <small>ms</small></dd></div>
+    </dl>
+    <div class="enlaces">
+      <a href="/velocidades-de-internet/#2026-12-17T14:08/946.77/760.71">Ver esta prueba <span aria-hidden="true">→</span></a>
+      <a href="/velocidades-de-internet/">Ver historial de Speedtest <span aria-hidden="true">→</span></a>
     </div>
-    <svg viewBox="0 0 200 112" fill="none" aria-hidden="true">
-      <path d="M10 100a90 90 0 0 1 180 0" stroke="var(--linea)" stroke-width="9" />
-      <path d="M10 100a90 90 0 0 1 153-64" stroke="currentColor" stroke-width="9" />
-      <path d="M94 94 165 35 106 106Z" fill="currentColor" />
-      <circle cx="100" cy="100" r="9" fill="currentColor"/>
-    </svg>
+  </div>
+  <a class="captura" href="/media/speedtest-2026-12-17.png" aria-label="Ampliar la captura de Speedtest">
+    <img src="/media/speedtest-2026-12-17.png" width="750" height="400" loading="lazy" decoding="async"
+      alt="Ping de 1 ms en reposo, 36 ms en descarga y 59 ms en subida." />
   </a>
 </section>
 
 <style>
-  #internet { padding-block: 0; scroll-margin-top: 2rem }
-  a { display:flex; align-items:center; justify-content:space-between; gap:1rem; border-block:1px solid var(--linea); padding:clamp(1.6rem,4vw,3.4rem) 0 }
+  #internet { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:clamp(1.5rem,4vw,4rem); border-block:1px solid var(--linea); padding-block:clamp(1.6rem,4vw,3.4rem); scroll-margin-top:2rem }
   h2 { font-size:clamp(2.1rem,4.6vw,4rem); margin-bottom:.85rem }
-  span { font-weight:650; color:var(--acento) }
-  svg { width:clamp(74px,14vw,160px); flex:none; color:var(--acento) }
-  a:is(:hover,:focus-visible) span { text-decoration:underline; text-underline-offset:.3em }
+  p, dt, small { color:var(--suave); font-size:.9rem }
+  dl { display:flex; gap:clamp(1.4rem,3.5vw,3.5rem); margin:1.6rem 0 1rem }
+  dd { font-size:clamp(1.5rem,2.6vw,2.3rem); font-weight:650; line-height:1.35; letter-spacing:-.045em; margin:0 }
+  small { font-weight:500; letter-spacing:normal }
+  .enlaces { display:flex; flex-wrap:wrap; column-gap:1.5rem }
+  .enlaces a { display:flex; gap:.35rem; align-items:center; min-height:44px; font-weight:650; color:var(--acento) }
+  .enlaces a:is(:hover,:focus-visible) { text-decoration:underline; text-underline-offset:.3em }
+  .captura { cursor:zoom-in }
+  img { display:block; width:100%; height:auto; border-radius:2.5% / 4.7% }
+  @media (max-width:1050px) {
+    small { display:block }
+  }
+  @media (max-width:820px) {
+    #internet { grid-template-columns:1fr }
+    dl { justify-content:space-between; gap:.6rem }
+    dd { font-size:clamp(1.4rem,6vw,2rem) }
+  }
 </style>
