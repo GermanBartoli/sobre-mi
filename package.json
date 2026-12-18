@@ -19,7 +19,7 @@
     "@emnapi/runtime": "1.11.3",
     "@emnapi/wasi-threads": "2.3.0",
     "@oxc-project/types": "0.163.0",
-    "@tybys/wasm-util": "0.11.0",
+    "@tybys/wasm-util": "0.11.2",
     "picomatch": "4.0.7",
     "chokidar": "6.0.1",
     "commander": "15.1.0",
@@ -29,6 +29,6 @@
     "h3": "2.1.1",
     "nanoid": "6.0.2",
     "rolldown": "1.5.1",
-    "sax": "1.6.2"
+    "sax": "2.0.0"
   }
 }
