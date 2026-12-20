@@ -1,0 +1,170 @@
+---
+import videos from '../data/videos.json';
+
+const ruta = '/media/youtube-recap/2026/';
+const historias = [
+  ['Mi año en YouTube', 'En 2026 pasé de los armados de PC a las teorías de los Backrooms, con bastante League of Legends en el medio.'],
+  ['1.791 canales', 'Vi cinco veces la cantidad de canales que ve un espectador promedio de YouTube.'],
+  ['Mis canales favoritos', 'SOMOS BUBBLE, HYBRADGE, ElOjoNinja, GerTwo y midudev, en ese orden.'],
+  ['SOMOS BUBBLE', 'Vi 49 videos y quedé entre el 2 % de espectadores que más vieron el canal.'],
+  ['Un día conmigo', 'A la mañana, novedades de tecnología y hardware. A la tarde, cuando más miraba, juegos competitivos y directos. A la noche, terror y música lofi.'],
+  ['Mis etapas', 'En febrero me enganché con los mods de Resident Evil 4 y las pruebas de la RTX 5090. En julio llegaron las teorías de los Backrooms y en agosto, las guías de Shyvana y Sylas para jugar en solitario.'],
+  ['¿Te acordás?', '¿Qué género dominó mis noches de juego? El terror psicológico. Y entre los temas que miré fuera de los juegos apareció la vida en casas rodantes.'],
+  ['20 temas distintos', 'Entre ellos, programación, diseño digital, relojes, cámaras de iPhone, consolas retro, AdventureQuest Worlds, Counter-Strike y tutoriales de League of Legends.'],
+  ['Mis cinco intereses', 'Juegos competitivos, armado de PC, historias de supervivencia y terror, análisis de fútbol y documentales sobre la vida en casas rodantes.'],
+  ['Mis artistas', 'Escuché 780 minutos de Daniel Rosenfeld. Le siguieron slxughter, UdieNnx, QMIIR y Newdrive. Mis insignias de oyente destacado fueron para Maggie Lindemann (enero), slxughter (septiembre) y alixe. (diciembre).'],
+  ['Mis canciones', 'Escuché 365 minutos de «envy (super slowed)» de slxughter. Completaron los primeros cinco puestos «VISION», «TIKI TIKI (Slowed)», «BORTE» y «HUEGO (Slowed)».'],
+  ['El resumen de 2026', 'SOMOS BUBBLE encabezó mis canales y los juegos competitivos fueron mi principal interés.'],
+  ['Un viaje al pasado', 'Así cambiaron mis gustos en YouTube entre 2024 y 2026.'],
+  ['2024 · Competencia', 'Miraba las mejores jugadas de profesionales, reseñas de accesorios para iPhone y partidas de League of Legends.'],
+  ['2025 · Exploración', 'Me interesaron el armado de PC, el misterio, el terror y la música lofi para concentrarme.'],
+  ['2026 · Estrategia', 'Seguí estrategias de jugadores profesionales, pruebas de rendimiento de hardware y análisis de películas de terror.'],
+  ['Tres años en perspectiva', 'YouTube eligió 2024 como mi año más competitivo, 2025 como el de mayor exploración y 2026 como el de mayor concentración.'],
+];
+const destacados = [
+  ['Primera subida', 'J3ttohtvu_c'],
+  ['Video más visto', 'iV-prt7IcSw'],
+  ['Directo más visto', 'yUOCQkaZOmE'],
+].map(([etiqueta, id]) => ({ etiqueta, id, titulo: videos.find(v => v.id === id)!.titulo }));
+---
+<section id="recap" aria-labelledby="titulo-recap">
+  <div class="fila">
+    <h2 id="titulo-recap" class="titulo-editorial">YouTube Recap <em>2026.</em></h2>
+    <div class="controles">
+      <button aria-label="Historias anteriores">←</button>
+      <button aria-label="Historias siguientes">→</button>
+    </div>
+  </div>
+  <p class="intro">Este año vi <strong>1.791 canales</strong>. Abrí cualquiera de las {historias.length} historias para recorrer mi resumen.</p>
+  <div class="historias">
+    {historias.map(([titulo, detalle], i) => {
+      const numero = String(i + 1).padStart(2, '0');
+      const captura = [1, 7, 13].includes(i + 1);
+      const imagen = ruta + numero + (captura ? '.jpg' : '.png');
+      return <a href={imagen} data-detalle={detalle} aria-haspopup="dialog">
+        <img src={imagen} alt="" width={captura ? 396 : 750} height={captura ? 705 : 1333} loading="lazy" decoding="async" />
+        <small>{numero}</small> <strong>{titulo}</strong>
+      </a>;
+    })}
+  </div>
+  <div class="canal">
+    <div>
+      <h3>Mi canal en 2026</h3>
+      <p>Subí <strong>3 videos</strong> y sumé <strong>5 suscriptores</strong>. Mi canal recibió <strong>491 vistas</strong>, 10 horas de reproducción y 10 Me gusta.</p>
+      <dl>
+        {destacados.map(({etiqueta, id, titulo}) => <div>
+          <dt>{etiqueta}</dt>
+          <dd><a href={'https://www.youtube.com/watch?v=' + id} target="_blank" rel="noreferrer">{titulo} ↗</a></dd>
+        </div>)}
+      </dl>
+      <details>
+        <summary>Comunidad y audiencia</summary>
+        <p>Hice 4 publicaciones en Comunidad, recibí 3 comentarios y marqué 6 con un corazón.</p>
+        <p>Los grupos que más miraron mis videos fueron los de 25 a 34, 35 a 44 y 18 a 24 años. Los días de mayor actividad fueron lunes, domingo y martes.</p>
+        <small>Resumen de YouTube Creators del 3 de diciembre de 2026.</small>
+      </details>
+    </div>
+    <div class="postales">
+      {['vertical', 'cuadrado'].map((formato, i) => <a href={ruta + 'canal-' + formato + '.png'} target="_blank" rel="noreferrer">
+        <img src={ruta + 'canal-' + formato + '.png'} alt={'Resumen del canal de German Bartoli en formato ' + formato}
+          width="1080" height={i ? 1080 : 1920} loading="lazy" />
+        Ver original {i ? '1:1' : '9:16'} ↗
+      </a>)}
+    </div>
+  </div>
+  <dialog id="visor-recap" aria-labelledby="nombre-historia" closedby="any">
+    <div class="fila">
+      <span aria-live="polite" id="nombre-historia"></span>
+      <form method="dialog"><button aria-label="Cerrar historia" autofocus>×</button></form>
+    </div>
+    <img alt="" />
+    <div class="fila">
+      <button aria-label="Historia anterior">←</button>
+      <a class="texto" download>Descargar imagen</a>
+      <button aria-label="Historia siguiente">→</button>
+    </div>
+    <p aria-live="polite"></p>
+  </dialog>
+</section>
+
+<script>
+  const recap = document.querySelector('#recap');
+  if (recap) {
+    const tira = recap.querySelector<HTMLElement>('.historias')!;
+    const historias = tira.querySelectorAll('a');
+    const visor = recap.querySelector('dialog')!;
+    const foto = visor.querySelector('img')!;
+    let actual = 0;
+    function mostrar(indice: number) {
+      actual = (indice + historias.length) % historias.length;
+      const historia = historias[actual];
+      visor.querySelector('span')!.textContent = `${actual + 1} / ${historias.length} · ${historia.querySelector('strong')!.textContent}`;
+      visor.querySelector('p')!.textContent = historia.dataset.detalle!;
+      visor.querySelector('a')!.href = foto.src = historia.href;
+    }
+    historias.forEach((historia, i) => historia.addEventListener('click', evento => {
+      if (evento.ctrlKey || evento.metaKey || evento.shiftKey || evento.altKey) return;
+      evento.preventDefault();
+      mostrar(i);
+      visor.showModal();
+    }));
+    recap.querySelectorAll('.controles button').forEach((boton, i) => {
+      boton.addEventListener('click', () => {
+        const paso = historias[1].offsetLeft - historias[0].offsetLeft;
+        tira.scrollBy({ left: (i ? 1 : -1) * paso * Math.max(1, Math.floor(tira.clientWidth / paso)) });
+      });
+    });
+    visor.querySelectorAll('.fila > button').forEach((boton, i) => {
+      boton.addEventListener('click', () => mostrar(actual + (i ? 1 : -1)));
+    });
+    visor.addEventListener('keydown', evento => {
+      if (evento.key === 'ArrowLeft') mostrar(actual - 1);
+      if (evento.key === 'ArrowRight') mostrar(actual + 1);
+    });
+    let inicio = 0;
+    foto.addEventListener('touchstart', evento => inicio = evento.touches[0].clientX);
+    foto.addEventListener('touchend', evento => {
+      const distancia = evento.changedTouches[0].clientX - inicio;
+      if (Math.abs(distancia) > 50) mostrar(actual + (distancia < 0 ? 1 : -1));
+    });
+  }
+</script>
+
+<style>
+  #recap {border-top:1px solid var(--linea);padding:2rem 0 3rem;scroll-margin-top:1rem}
+  #titulo-recap {font-size:clamp(2.15rem,4.9vw,4.4rem);margin:0}
+  .fila,.controles {display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+  button {width:44px;height:44px;border:1px solid var(--linea);border-radius:50%;background:transparent;color:inherit;font-size:1.45rem}
+  button:hover {color:white;background:var(--acento)}
+  .intro {margin:1rem 0 1.5rem;color:var(--suave)}
+  .historias {display:grid;grid-auto-flow:column;grid-auto-columns:clamp(185px,19%,240px);gap:1rem;overflow:auto;scroll-snap-type:x mandatory;padding:.3rem .25rem 1rem;scrollbar-color:var(--acento) var(--panel);scrollbar-width:thin}
+  .historias a {scroll-snap-align:start;line-height:1.25}
+  .historias small {font: .85rem var(--mono);color:var(--acento);margin-right:.35rem}
+  img {display:block;width:100%;height:auto}
+  .historias img,.postales img {margin-bottom:.75rem;border-radius:5px}
+  .historias img {aspect-ratio:9/16;object-fit:contain}
+  .historias a:hover img,.postales a:hover img {outline:2px solid var(--acento)}
+  .canal {display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:5%;margin-top:2.5rem}
+  h3 {font:600 clamp(2rem,3.2vw,3rem)/1.15 var(--serif);letter-spacing:-.05em}
+  .canal p {margin:.75rem 0}
+  dl div {display:grid;grid-template-columns:8.5rem 1fr;padding:.65rem 0;border-top:1px solid var(--linea)}
+  dt {color:var(--suave)}
+  dd {margin:0;font-weight:600}
+  .postales {display:grid;grid-template-columns:9fr 16fr;align-items:end;gap:1rem;text-align:center;font-size:.9rem}
+  summary,.postales a {font-weight:650;color:var(--acento)}
+  dialog {width:min(100% - 1.5rem,510px);padding:.65rem 1rem 1rem}
+  dialog img {height:60dvh;object-fit:contain;margin:.6rem auto;touch-action:pan-y pinch-zoom}
+  dialog span {font-weight:700}
+  dialog p {font-size:.95rem;margin-top:.7rem}
+  @media(prefers-reduced-motion:no-preference) {.historias {scroll-behavior:smooth}}
+  @media(max-width:850px) {
+    .canal {grid-template-columns:1fr;gap:1.5rem}
+    .postales {max-width:520px}
+  }
+  @media(max-width:550px) {
+    .historias {grid-auto-columns:65%}
+    dl div {grid-template-columns:1fr;gap:.2rem}
+    .postales {gap:.6rem;font-size:.8rem}
+    dialog img {height:52dvh}
+  }
+</style>

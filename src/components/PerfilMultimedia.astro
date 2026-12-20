@@ -1,4 +1,5 @@
 ---
+import YouTubeRecap from './YouTubeRecap.astro';
 import type { Perfil } from '../data/perfiles';
 
 interface Props { perfil: Perfil }
@@ -36,6 +37,7 @@ function fotoDestacada(imagen = '') {
         <a class="externo" href={perfil.url} target="_blank" rel="noreferrer">
           {enlace} <span aria-hidden="true">↗</span>
         </a>
+        {youtube && <a class="texto" href="#recap">YouTube Recap 2026 ↓</a>}
         {clips && primero?.url && <a class="texto" href={primero.url} target="_blank" rel="noreferrer">
           Abrir clip en TikTok <span aria-hidden="true">↗</span>
         </a>}
@@ -81,6 +83,8 @@ function fotoDestacada(imagen = '') {
       </figcaption>
     </figure>}
   </div>
+
+  {youtube && <YouTubeRecap />}
 
   {spotify && <section id="seleccion">
     <div class="titular">
