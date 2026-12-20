@@ -70,7 +70,7 @@ const Pagina = paginas[perfil?.id as keyof typeof paginas] ?? PerfilColeccion;
       </a>)}
     </nav>
   </aside>
-  <div class="pie-perfil"><small>Perfil consultado el {perfil.id === 'google-play' ? '10' : '2'} de diciembre de 2026</small><a href="/#perfiles">Explorar otro perfil</a></div>
+  <div class="pie-perfil"><small>Perfil consultado el {perfil.fechaConsulta ?? '2 de diciembre de 2026'}</small><a href="/#perfiles">Explorar otro perfil</a></div>
 </>}
 </main><footer><a class="marca" href="/" aria-label="gb. Germán Bartoli, inicio">gb<span>.</span></a><a href={cuaderno}>Abrir el cuaderno retro</a></footer>
 <dialog id="visor-video" aria-labelledby="titulo-video" closedby="any">

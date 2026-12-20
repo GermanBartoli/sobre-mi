@@ -8,6 +8,7 @@ interface Props { perfil: Perfil }
 const { perfil } = Astro.props;
 const { id, nombre, usuario, imagen, portada, cifras, resumen, url } = perfil;
 const arte: Record<string,string> = {
+  roblox: 'roblox', 'epic-games': 'juegos',
   steam: 'juegos', 'league-of-legends': 'liga', lichess: 'ajedrez',
   platzi: 'formacion', instagram: 'redes', x: 'escritura', aqw: 'marcoss',
 };
@@ -158,6 +159,7 @@ const icono = '/media/perfiles/' + id + '.png';
   .cuenta img {border-radius:50%;object-fit:contain}
   .ilustracion {display:block;width:100%;height:auto;mix-blend-mode:multiply}
   .linkedin .ilustracion {max-height:400px;object-fit:cover;object-position:50% 40%;mix-blend-mode:normal}
+  .roblox .ilustracion {aspect-ratio:1.65;object-fit:cover;mix-blend-mode:normal}
   .aqw .ilustracion {mix-blend-mode:normal;aspect-ratio:1.5;object-fit:cover}
   h1 {font:650 clamp(3.25rem,7.3vw,7.2rem)/1 var(--serif);margin:1.4rem 0;letter-spacing:-.073em}
   .aqw h1 {font-size:clamp(2.3rem,5.35vw,5.45rem)}

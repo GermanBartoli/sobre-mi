@@ -28,6 +28,7 @@ export interface Perfil {
   usuario: string;
   categoria: string;
   resumen: string;
+  fechaConsulta?: string;
   url: string;
   imagen?: string;
   portada?: string;
@@ -52,6 +53,7 @@ const categorias = [
 export const perfiles: Perfil[] = [
   {
     id: 'google-play',
+    fechaConsulta: '10 de diciembre de 2026',
     nombre: 'Google Play Games',
     usuario: 'KillerBiss',
     categoria: 'Juegos',
@@ -154,6 +156,31 @@ export const perfiles: Perfil[] = [
     url: 'https://www.chess.com/member/bartoligerman497',
     imagen: ajedrez.avatar,
     cifras: [ajedrez.partidas.length + ' partidas'],
+  },
+  {
+    id: 'roblox',
+    nombre: 'Roblox',
+    usuario: 'Marcoss13',
+    categoria: 'Juegos',
+    resumen: 'En Roblox me encontrás como @KillerMarcoss13. Creé mi cuenta en abril de 2020.',
+    url: 'https://www.roblox.com/users/1578285825/profile',
+    fechaConsulta: '20 de diciembre de 2026',
+  },
+  {
+    id: 'epic-games',
+    nombre: 'Epic Games',
+    usuario: 'KillerBiss',
+    categoria: 'Juegos',
+    resumen: 'Mis logros y mi progreso en los juegos de Epic Games.',
+    url: 'https://store.epicgames.com/u/c8298311fdbb4f77b7a729a3152b3638',
+    fechaConsulta: '20 de diciembre de 2026',
+    cifras: ['31 logros', '310 de EXP'],
+    colecciones: [
+      lista('Juegos', [
+        { titulo: 'Rocket League', detalle: '31 de 88 logros · 35 %' },
+        { titulo: 'Absolute Drift', detalle: '0 de 20 logros · 0 %' },
+      ]),
+    ],
   },
   {
     id: 'youtube',
