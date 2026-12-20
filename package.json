@@ -13,7 +13,7 @@
   "overrides": {
     "css-what": "8.1.0",
     "@astrojs/compiler-rs": "0.6.0",
-    "@babel/parser": "8.1.8",
+    "@babel/parser": "8.1.9",
     "@babel/types": "8.1.8",
     "@emnapi/core": "1.11.3",
     "@emnapi/runtime": "1.11.3",
@@ -26,7 +26,7 @@
     "css-select": "7.0.0",
     "css-tree": "3.2.1",
     "mdn-data": "2.39.0",
-    "h3": "2.1.1",
+    "h3": "2.1.2",
     "nanoid": "6.0.2",
     "rolldown": "1.5.1",
     "sax": "2.0.0"
