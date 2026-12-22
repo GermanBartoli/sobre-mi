@@ -11,6 +11,7 @@
     "astro": "7.5.3"
   },
   "overrides": {
+    "magicast": "0.6.0",
     "css-what": "8.1.0",
     "@astrojs/compiler-rs": "0.6.0",
     "@babel/parser": "8.1.9",
@@ -19,7 +20,7 @@
     "@emnapi/runtime": "1.11.3",
     "@emnapi/wasi-threads": "2.3.0",
     "@oxc-project/types": "0.164.0",
-    "@tybys/wasm-util": "0.11.2",
+    "@tybys/wasm-util": "0.11.3",
     "picomatch": "4.0.7",
     "chokidar": "6.0.1",
     "commander": "15.1.0",
