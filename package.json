@@ -11,6 +11,7 @@
     "astro": "7.5.3"
   },
   "overrides": {
+    "diff": "10.0.1",
     "magicast": "0.6.0",
     "css-what": "8.1.0",
     "@astrojs/compiler-rs": "0.6.0",
@@ -29,7 +30,7 @@
     "mdn-data": "2.39.0",
     "h3": "2.1.2",
     "nanoid": "6.0.2",
-    "rolldown": "1.5.1",
+    "rolldown": "1.6.0",
     "sax": "2.0.0",
     "satteri": "0.12.0"
   }
