@@ -5,7 +5,15 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build"
+    "build": "astro build",
+    "test": "bun test --isolate --no-env-file --no-install ./tests/",
+    "test:node": "node --test tests/*.test.js",
+    "cobertura": "bun run test --coverage",
+    "verificar": "bun run --parallel lint check cobertura",
+    "lint": "bun lint --no-script",
+    "fmt": "bun fmt --no-script --changed=HEAD \"**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}\"",
+    "fmt:check": "bun run fmt --check",
+    "check": "bun check --no-script -p tsconfig.pruebas.json"
   },
   "dependencies": {
     "astro": "7.5.3"
