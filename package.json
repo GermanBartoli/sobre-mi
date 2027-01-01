@@ -16,7 +16,7 @@
     "check": "bun check --no-script -p tsconfig.pruebas.json"
   },
   "dependencies": {
-    "astro": "7.5.5"
+    "astro": "7.5.8"
   },
   "overrides": {
     "diff": "10.0.1",
